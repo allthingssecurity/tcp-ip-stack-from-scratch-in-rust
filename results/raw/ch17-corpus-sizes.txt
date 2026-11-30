@@ -1,0 +1,11 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 21:39 UTC
+lane0/icmp a1: 22 files, mean 67 bytes, max 518
+lane0/icmp b1: 17 files, mean 293 bytes, max 2180
+lane0/udp a1: 30 files, mean 67 bytes, max 308
+lane0/udp b1: 17 files, mean 277 bytes, max 749
+lane1/frag a1: 267 files, mean 2981 bytes, max 8183
+lane1/frag b1: 189 files, mean 6347 bytes, max 39016
+lane2/stack a1: 959 files, mean 3028 bytes, max 8192
+lane2/stack b1: 1055 files, mean 5208 bytes, max 12171
+lim: 36
+lim: 1600

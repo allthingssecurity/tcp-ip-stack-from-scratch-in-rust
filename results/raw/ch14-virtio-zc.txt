@@ -1,0 +1,12 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 15:02 UTC
+steer attached to ens4 (Skb), frames for 10.128.0.47 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens4
+rping: bind ens4 queue 0 zero-copy: Invalid argument (os error 22) (the driver refused zero-copy; virtio_net on Google Cloud does, gve needs rx = tx queues <= half the maximum: ethtool -L IFACE rx 1 tx 1; or use :copy)
+ens4: steer attached, target 10.128.0.47
+  redirected to AF_XDP                0
+  passed, not ours                    0
+  passed, no socket                   0
+steer detached from ens4
+[ 2962.217275] virtio_net virtio1 ens4: left promiscuous mode
+[ 3010.470409] virtio_net virtio1 ens4: entered promiscuous mode
+[ 3015.502039] virtio_net virtio1 ens4: left promiscuous mode

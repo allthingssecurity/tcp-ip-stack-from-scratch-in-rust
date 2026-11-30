@@ -1,0 +1,106 @@
+# VM tcp-n2, n2-standard-2 (first tcp-n2: gVNIC, default queue count), kernel 7.0.0-1018-gcp, 2026-11-29 11:30 UTC
+== ethtool -i ens4
+driver: gve
+version: 1.0.0
+firmware-version: 
+expansion-rom-version: 
+bus-info: 0000:00:04.0
+supports-statistics: yes
+supports-test: no
+supports-eeprom-access: no
+supports-register-dump: no
+supports-priv-flags: yes
+== ethtool -l ens4
+Channel parameters for ens4:
+Pre-set maximums:
+RX:		1
+TX:		1
+Other:		n/a
+Combined:	n/a
+Current hardware settings:
+RX:		1
+TX:		1
+Other:		n/a
+Combined:	n/a
+== ethtool -g ens4
+Ring parameters for ens4:
+Pre-set maximums:
+RX:			2048
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			2048
+TX push buff len:	n/a
+Current hardware settings:
+RX:			1024
+RX Mini:		n/a
+RX Jumbo:		n/a
+TX:			1024
+RX Buf Len:		2048
+CQE Size:		n/a
+TX Push:		off
+RX Push:		off
+TX push buff len:	n/a
+TCP data split:		n/a
+== ip -d link show ens4
+2: ens4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1460 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether 42:01:0a:80:00:28 brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 68 maxmtu 1460 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 parentbus pci parentdev 0000:00:04.0 
+    altname enp0s4
+== ip addr
+2: ens4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1460 qdisc fq_codel state UP group default qlen 1000
+    altname enp0s4
+    inet 10.128.0.40/32 metric 100 scope global dynamic ens4
+       valid_lft 3387sec preferred_lft 3387sec
+== ip route
+default via 10.128.0.1 dev ens4 proto dhcp src 10.128.0.40 metric 100 
+10.128.0.1 dev ens4 proto dhcp scope link src 10.128.0.40 metric 100 
+169.254.169.254 via 10.128.0.1 dev ens4 proto dhcp src 10.128.0.40 metric 100 
+== ip route show table local
+local 10.128.0.40 dev ens4 proto kernel scope host src 10.128.0.40 
+local 127.0.0.0/8 dev lo proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo proto kernel scope link src 127.0.0.1 
+== ip neigh
+10.128.0.1 dev ens4 lladdr 42:01:0a:80:00:01 DELAY 
+== nproc 2
+== modinfo gve
+filename:       /lib/modules/7.0.0-1018-gcp/kernel/drivers/net/ethernet/google/gve/gve.ko.zst
+version:        1.0.0
+description:    Google Virtual NIC Driver
+== dmesg gve
+[    3.377950] gve 0000:00:04.0: Driver is running with GQI QPL queue format.
+[    3.377954] gve 0000:00:04.0: MAC addr: 42:01:0a:80:00:28
+[    3.377978] gve 0000:00:04.0: TX queues 1, RX queues 1
+[    3.377980] gve 0000:00:04.0: Max TX queues 1, Max RX queues 1
+[    3.386692] gve 0000:00:04.0: GVE version 1.0.0
+[    3.386696] gve 0000:00:04.0: GVE queue format 2
+[    3.412869] gve 0000:00:04.0 ens4: renamed from eth0
+[    9.124984] gve 0000:00:04.0 ens4: Device link is up.
+[   11.121822] gve 0000:00:04.0 ens4: Device link is up.
+== ethtool -k (xdp-relevant)
+rx-checksumming: on
+	tx-checksum-ipv4: off [fixed]
+	tx-checksum-ip-generic: on
+	tx-checksum-ipv6: off [fixed]
+tcp-segmentation-offload: on
+	tx-tcp-segmentation: on
+	tx-tcp-ecn-segmentation: on
+	tx-tcp-mangleid-segmentation: off
+	tx-tcp6-segmentation: on
+	tx-tcp-accecn-segmentation: off [fixed]
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+tx-fcoe-segmentation: off [fixed]
+tx-gre-segmentation: off [fixed]
+tx-gre-csum-segmentation: off [fixed]
+tx-ipxip4-segmentation: off [fixed]
+tx-ipxip6-segmentation: off [fixed]
+tx-udp_tnl-segmentation: off [fixed]
+tx-udp_tnl-csum-segmentation: off [fixed]
+tx-tunnel-remcsum-segmentation: off [fixed]
+tx-sctp-segmentation: off [fixed]
+tx-esp-segmentation: off [fixed]
+tx-udp-segmentation: off [fixed]
+== ethtool --show-priv-flags
+Private flags for ens4:
+report-stats: off

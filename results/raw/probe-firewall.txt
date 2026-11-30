@@ -1,0 +1,7 @@
+# Mac (gcloud), no VM, 2026-11-29 12:35 UTC: narrow ingress rule made by code/lab/alias-ip.sh, then deleted
+NAME                  DIRECTION  SOURCE_RANGES   TARGET_TAGS  ALLOWED
+rnet-lab-from-client  INGRESS    10.128.0.41/32  rnet-lab     icmp,tcp:7000-7999,udp:7000-7999
+default-allow-icmp
+default-allow-internal
+default-allow-rdp
+default-allow-ssh

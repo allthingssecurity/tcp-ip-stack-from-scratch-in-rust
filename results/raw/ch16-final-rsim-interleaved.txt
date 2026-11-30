@@ -1,0 +1,5 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 10:40 UTC
+O: in 55.8 s
+N: in 61.4 s
+O: in 55.5 s
+N: in 61.8 s

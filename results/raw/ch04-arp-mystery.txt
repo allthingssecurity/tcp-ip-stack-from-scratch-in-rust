@@ -1,0 +1,43 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 13:56 UTC
+== arp-after-nat.sh
+with nat-up  1: time=0.129 ms
+with nat-up  2: time=0.101 ms
+with nat-up  3: time=0.101 ms
+with nat-up  4: time=1001.297 ms
+with nat-up  5: time=0.104 ms
+with nat-up  6: time=0.119 ms
+with nat-up  7: time=0.102 ms
+with nat-up  8: time=0.095 ms
+with nat-up  9: time=0.144 ms
+with nat-up 10: time=0.103 ms
+without       1: time=0.095 ms
+without       2: time=0.096 ms
+without       3: time=0.097 ms
+without       4: time=0.428 ms
+without       5: time=0.092 ms
+without       6: time=0.101 ms
+without       7: time=0.097 ms
+without       8: time=0.100 ms
+without       9: time=0.169 ms
+without      10: time=0.092 ms
+== carrier.sh
+gap 0.2s: carrier    4 ms, operstate up    8 ms, tx_dropped +0, time=0.122 ms
+gap 0.2s: carrier    4 ms, operstate up    8 ms, tx_dropped +0, time=0.101 ms
+gap 0.2s: carrier    5 ms, operstate up   10 ms, tx_dropped +0, time=0.102 ms
+gap 0.2s: carrier    4 ms, operstate up    7 ms, tx_dropped +0, time=0.095 ms
+gap 0.2s: carrier    4 ms, operstate up    7 ms, tx_dropped +0, time=0.094 ms
+gap 0.9s: carrier    5 ms, operstate up    9 ms, tx_dropped +0, time=0.106 ms
+gap 0.9s: carrier    5 ms, operstate up   10 ms, tx_dropped +0, time=0.099 ms
+gap 0.9s: carrier    5 ms, operstate up    9 ms, tx_dropped +0, time=0.105 ms
+gap 0.9s: carrier    6 ms, operstate up   11 ms, tx_dropped +0, time=0.099 ms
+gap 0.9s: carrier    5 ms, operstate up   10 ms, tx_dropped +0, time=0.121 ms
+gap 1.0s: carrier    6 ms, operstate up   11 ms, tx_dropped +0, time=0.095 ms
+gap 1.0s: carrier    5 ms, operstate up   11 ms, tx_dropped +0, time=0.104 ms
+gap 1.0s: carrier    5 ms, operstate up   11 ms, tx_dropped +0, time=0.096 ms
+gap 1.0s: carrier    4 ms, operstate up    9 ms, tx_dropped +0, time=0.096 ms
+gap 1.0s: carrier    6 ms, operstate up   10 ms, tx_dropped +0, time=0.099 ms
+gap 1.5s: carrier    5 ms, operstate up    9 ms, tx_dropped +0, time=0.099 ms
+gap 1.5s: carrier      ms, operstate up      ms, tx_dropped +0, time=0.098 ms
+gap 1.5s: carrier    5 ms, operstate up    9 ms, tx_dropped +0, time=0.098 ms
+gap 1.5s: carrier    6 ms, operstate up   10 ms, tx_dropped +0, time=0.094 ms
+gap 1.5s: carrier    5 ms, operstate up   10 ms, tx_dropped +0, time=0.096 ms

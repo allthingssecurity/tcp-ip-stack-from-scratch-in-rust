@@ -1,0 +1,9 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 10:56 UTC
+50 connections: per request, tcp_schedule calls 3.99, timer index operations 1.998, ready set operations 3.99; frames 2.00; requests in all 20000
+.400 connections: per request, tcp_schedule calls 3.94, timer index operations 1.980, ready set operations 3.94; frames 2.00; requests in all 20000
+.1 connections: per request, tcp_schedule calls 4.00, timer index operations 2.000, ready set operations 4.00; frames 2.00; requests in all 20000
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+== instructions per request (cachegrind)
+one_connection: 20000 requests, 23375 instructions each, 1932 of them in tcp_schedule, tcp_poll and BTree code
+fifty_connections: 20000 requests, 22072 instructions each, 2834 of them in tcp_schedule, tcp_poll and BTree code
+four_hundred_connections: 20000 requests, 23528 instructions each, 3759 of them in tcp_schedule, tcp_poll and BTree code

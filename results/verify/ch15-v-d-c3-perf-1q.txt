@@ -1,0 +1,33 @@
+# VM v-d-c3, c3-standard-8, kernel 7.0.0-1018-gcp, 2026-11-30 08:35 UTC
+rhttpd: 402 connections, 7567817 requests
+     7.54%  [.] <rnet::stack::Stack>::tcp_schedule
+     3.16%  [.] <alloc::collections::btree::map::BTreeMap<(rnet::time::Instant, rnet::socket::Handle), alloc::collections::btree::set_val::SetValZST>>::insert
+     3.11%  [.] rhttpd::connection::{closure#0}
+     2.83%  [.] <core::future::poll_fn::PollFn<<rnet::exec::Net>::timeout<<rnet::exec::tcp::TcpStream>::read::{closure#0}>::{closure#0}::{closure#0}> as core::future::future::Future>::poll
+     2.69%  [.] rhttpd::parse
+     2.27%  [.] <rnet::stack::Stack>::deliver::<rnet::dev::net::NetTx>
+     2.22%  [.] <alloc::collections::btree::map::BTreeMap<(rnet::time::Instant, rnet::socket::Handle), alloc::collections::btree::set_val::SetValZST>>::remove::<(rnet::time::Instant, rnet::socket::Handle)>
+     2.13%  [.] <rnet::tcp::cc::Cubic as rnet::tcp::cc::CongestionControl>::cwnd
+     2.01%  [.] <rnet::exec::timer::Sleep as core::future::future::Future>::poll
+     2.01%  [.] <rnet::tcp::tcb::TcpSocket>::recv
+     1.98%  [.] <rnet::exec::timer::Sleep as core::ops::drop::Drop>::drop
+     1.98%  [.] <rnet::ipv4::Ipv4Header>::write
+     1.82%  [.] rnet::tcp::segment::write
+     1.79%  [k] handle_softirqs
+     1.69%  [.] <core::str::pattern::CharSearcher as core::str::pattern::Searcher>::next_match
+     1.64%  [k] bpf_prog_e278005f62d6cd30_steer
+     1.62%  [.] <rnet::tcp::tcb::TcpSocket>::data_room
+     1.46%  [.] 0x000000000000099a
+                          0x1
+     1.29%  [.] <rnet::tcp::tcb::TcpSocket>::rtx_ready
+     1.23%  [.] <rnet::exec::task::TaskWaker as alloc::task::Wake>::wake_by_ref
+     1.17%  [.] <rnet::exec::Reactor>::wait_for
+     1.16%  [.] <rnet::tcp::tcb::TcpSocket>::pipe
+     1.08%  [.] <rnet::stack::Stack>::tcp_after::<rnet::dev::net::NetTx>
+                       0x94872b008b7047
+     1.02%  [k] gve_xsk_tx_dqo
+     1.02%  [.] <rnet::eth::Frame>::parse
+     0.98%  [.] 0x00000000001a166e
+     0.98%  [k] gve_rx_xsk_dqo
+     0.97%  [.] <rnet::tcp::tcb::TcpSocket>::header
+END

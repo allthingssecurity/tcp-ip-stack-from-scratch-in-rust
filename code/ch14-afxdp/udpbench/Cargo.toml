@@ -1,0 +1,14 @@
+# A UDP echo load generator and a kernel UDP echo server, on the kernel's
+# own sockets: the measuring tool of chapter 14. std only.
+[package]
+name = "udpbench"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+
+[workspace]
+resolver = "3"
+
+[profile.release]
+debug = "line-tables-only"

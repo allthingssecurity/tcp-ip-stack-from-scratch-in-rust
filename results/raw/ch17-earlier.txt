@@ -1,0 +1,30 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:26 UTC
+# sh earlier.sh (chapters 6 to 12 run.sh after the TCP changes); outputs in ~/code/ch17-defence/out/earlier/
+== ch06-handshake 
+exit 0
+== ch07-seq 
+exit 0
+== ch08-retransmit 1 2 3
+exit 0
+== ch09-window 
+exit 0
+== ch10-close 
+exit 0
+== ch11-congestion 2
+exit 0
+== ch12-sack 1 2 7
+exit 0
+earlier done
+# Compared with results/raw/chNN-run.txt, numbers masked (diff of the shapes), by the ch17 writer:
+# ch06: same lines; one trace line in a different order (timing), the HTTP Date/ETag.
+# ch07: same; part 2's random data (md5) and which of the kernel's ACKs ride on data differ (timing).
+# ch08 parts 1-3: same.
+# ch09: rnet's side the same (probes, windows). Part 2: the kernel's send buffer on tcp2 was tb522240, not
+#   tb1253376, so the client's sendall blocked for 15 s and ss shows ESTAB where the quoted run shows FIN-WAIT-1:
+#   the kernel's buffer autotuning on this VM, not rnet.
+# ch10: same states and segments; rflow's "CLOSE-WAIT -> gone" / "TIME-WAIT -> gone" lines (not quoted in the
+#   chapter) are missing; one delayed ACK rides differently (timing).
+# ch11 part 2: same.
+# ch12 part 1: same. Part 2: in sack=on runs 1 and 2 the nftables rule dropped five segments (three in a row:
+#   SACK blocks {148070225:148071673}{148073121:148074569}{148076017:...} above ack 148065881), not four, so rnet
+#   retransmitted five, each hole once, in one round trip; part 7: same.

@@ -1,0 +1,86 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 13:04 UTC
+
+$ sysctl net.ipv4.tcp_available_congestion_control
+net.ipv4.tcp_available_congestion_control = reno cubic bbr
+
+$ nproc
+2
+
+$ tc -n b qdisc show dev ifb0
+qdisc netem 8008: root refcnt 2 limit 10000 delay 20ms loss 1%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C cubic -t 15 -J (loss 1%, run 1)
+RESULT cc=cubic loss=1% run=1 sender_cc=cubic received_mbit=7.6 sent_mbit=8.4 retransmits=101 seconds=15.02 cpu_sender=0.1%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C cubic -t 15 -J (loss 1%, run 2)
+RESULT cc=cubic loss=1% run=2 sender_cc=cubic received_mbit=8.2 sent_mbit=9.4 retransmits=108 seconds=15.02 cpu_sender=0.1%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C cubic -t 15 -J (loss 1%, run 3)
+RESULT cc=cubic loss=1% run=3 sender_cc=cubic received_mbit=7.5 sent_mbit=7.8 retransmits=88 seconds=15.02 cpu_sender=0.1%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C reno -t 15 -J (loss 1%, run 1)
+RESULT cc=reno loss=1% run=1 sender_cc=reno received_mbit=6.8 sent_mbit=7.0 retransmits=94 seconds=15.02 cpu_sender=0.1%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C reno -t 15 -J (loss 1%, run 2)
+RESULT cc=reno loss=1% run=2 sender_cc=reno received_mbit=6.8 sent_mbit=7.0 retransmits=91 seconds=15.02 cpu_sender=0.1%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C reno -t 15 -J (loss 1%, run 3)
+RESULT cc=reno loss=1% run=3 sender_cc=reno received_mbit=6.9 sent_mbit=7.1 retransmits=95 seconds=15.02 cpu_sender=0.1%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C bbr -t 15 -J (loss 1%, run 1)
+RESULT cc=bbr loss=1% run=1 sender_cc=bbr received_mbit=572.9 sent_mbit=575.0 retransmits=7408 seconds=15.02 cpu_sender=3.6%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C bbr -t 15 -J (loss 1%, run 2)
+RESULT cc=bbr loss=1% run=2 sender_cc=bbr received_mbit=557.5 sent_mbit=558.7 retransmits=7313 seconds=15.02 cpu_sender=3.5%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C bbr -t 15 -J (loss 1%, run 3)
+RESULT cc=bbr loss=1% run=3 sender_cc=bbr received_mbit=576.4 sent_mbit=578.7 retransmits=7639 seconds=15.02 cpu_sender=3.5%
+
+$ tc -n b -s qdisc show dev ifb0
+qdisc netem 8008: root refcnt 2 limit 10000 delay 20ms loss 1%
+ Sent 3444419567 bytes 2275468 pkt (dropped 22990, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+
+$ tc -n b qdisc show dev ifb0
+qdisc netem 8009: root refcnt 2 limit 10000 delay 20ms
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C cubic -t 15 -J (loss 0%, run 1)
+RESULT cc=cubic loss=0% run=1 sender_cc=cubic received_mbit=1273.3 sent_mbit=1275.0 retransmits=0 seconds=15.02 cpu_sender=28.6%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C cubic -t 15 -J (loss 0%, run 2)
+RESULT cc=cubic loss=0% run=2 sender_cc=cubic received_mbit=1270.6 sent_mbit=1272.3 retransmits=1 seconds=15.02 cpu_sender=28.7%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C cubic -t 15 -J (loss 0%, run 3)
+RESULT cc=cubic loss=0% run=3 sender_cc=cubic received_mbit=1285.4 sent_mbit=1287.2 retransmits=9 seconds=15.02 cpu_sender=27.0%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C reno -t 15 -J (loss 0%, run 1)
+RESULT cc=reno loss=0% run=1 sender_cc=reno received_mbit=1253.4 sent_mbit=1255.1 retransmits=0 seconds=15.02 cpu_sender=27.4%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C reno -t 15 -J (loss 0%, run 2)
+RESULT cc=reno loss=0% run=2 sender_cc=reno received_mbit=1264.8 sent_mbit=1266.5 retransmits=0 seconds=15.02 cpu_sender=28.4%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C reno -t 15 -J (loss 0%, run 3)
+RESULT cc=reno loss=0% run=3 sender_cc=reno received_mbit=1264.9 sent_mbit=1266.6 retransmits=1 seconds=15.02 cpu_sender=28.3%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C bbr -t 15 -J (loss 0%, run 1)
+RESULT cc=bbr loss=0% run=1 sender_cc=bbr received_mbit=1203.1 sent_mbit=1205.2 retransmits=0 seconds=15.02 cpu_sender=16.0%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C bbr -t 15 -J (loss 0%, run 2)
+RESULT cc=bbr loss=0% run=2 sender_cc=bbr received_mbit=1198.7 sent_mbit=1200.3 retransmits=0 seconds=15.02 cpu_sender=16.8%
+
+$ ip netns exec a iperf3 -c 10.0.3.2 -C bbr -t 15 -J (loss 0%, run 3)
+RESULT cc=bbr loss=0% run=3 sender_cc=bbr received_mbit=1162.7 sent_mbit=1164.3 retransmits=0 seconds=15.02 cpu_sender=14.4%
+
+$ tc -n b -s qdisc show dev ifb0
+qdisc netem 8009: root refcnt 2 limit 10000 delay 20ms
+ Sent 21946021234 bytes 14498427 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+
+$ summary: Mbit/s received, mean, min and max of 3 runs
+ loss cc         mean      min      max  retransmits per run
+   1% cubic       7.8      7.5      8.2  101 108 88
+   1% reno        6.8      6.8      6.9  94 91 95
+   1% bbr       568.9    557.5    576.4  7408 7313 7639
+   0% cubic    1276.4   1270.6   1285.4  0 1 9
+   0% reno     1261.0   1253.4   1264.9  0 0 1
+   0% bbr      1188.2   1162.7   1203.1  0 0 0

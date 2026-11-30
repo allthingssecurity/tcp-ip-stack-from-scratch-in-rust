@@ -1,0 +1,2 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 14:51 UTC
+sent 64 flows x 100 datagrams to 10.128.0.45:9

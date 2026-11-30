@@ -1,0 +1,43 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 15:03 UTC
+steer attached to ens4 (Skb), frames for 10.128.0.47 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens4
+xsk: ens4 queue 0, copy (XDP_OPTIONS zero-copy: no), 4096 frames of 2048 bytes, rings of 2048, need_wakeup
+recho: echoing UDP on 10.128.0.47:7
+1795964575.456734 In  IP 10.128.0.45 > 10.128.0.47: ICMP echo request, id 8431, seq 1, length 64
+1795964575.456734 Out IP 10.128.0.47 > 10.128.0.45: ICMP echo reply, id 8431, seq 1, length 64
+1795964575.957654 In  IP 10.128.0.45 > 10.128.0.47: ICMP echo request, id 8431, seq 2, length 64
+1795964575.957654 Out IP 10.128.0.47 > 10.128.0.45: ICMP echo reply, id 8431, seq 2, length 64
+1795964576.460926 In  IP 10.128.0.45 > 10.128.0.47: ICMP echo request, id 8431, seq 3, length 64
+1795964576.460926 Out IP 10.128.0.47 > 10.128.0.45: ICMP echo reply, id 8431, seq 3, length 64
+1795964576.465615 In  IP 10.128.0.45.50439 > 10.128.0.47.7: UDP, length 6
+recho: 6 bytes from 10.128.0.45:50439
+1795964576.465615 Out IP 10.128.0.47.7 > 10.128.0.45.50439: UDP, length 6
+1795964577.471180 In  IP 10.128.0.45.54454 > 10.128.0.47.7: UDP, length 1400
+recho: 1400 bytes from 10.128.0.45:54454
+1795964577.471180 Out IP 10.128.0.47.7 > 10.128.0.45.54454: UDP, length 1400
+recho: echoed 2 datagrams
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                         5
+  ip_rx                          5
+  ip_tx                          5
+  icmp_rx                        3
+  icmp_echo_requests_rx          3
+  icmp_echo_replies_tx           3
+  udp_rx                         2
+  udp_tx                         2
+xsk counters:
+  rx_frames                            5
+  rx_batches                           5
+  tx_frames                            5
+  tx_kicks                             5
+  completions                          5
+  fill_ring_now                     2048
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs               17
+ens4: steer attached, target 10.128.0.47
+  redirected to AF_XDP                5
+  passed, not ours                   11
+  passed, no socket                   0
+steer detached from ens4

@@ -1,0 +1,442 @@
+# VM v-c2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 08:31 UTC
+# ./run.sh 2 by job-c2b.sh under the VM lock
+== ch17 flood from 07:58:20
+== ch17 flood exit 126 at 07:58:20
+== ch17-flood from 08:16:39
+== ch17-flood exit 0 after 777 s
+== 2. SYN floods (backlog 16, flood for 30 s, 8 connects)
+== rnet-base (rnet, cookies off, none)
+attempt 1: connected in 0.5 ms, echo ok
+attempt 2: connected in 0.4 ms, echo ok
+attempt 3: connected in 0.3 ms, echo ok
+attempt 4: connected in 0.3 ms, echo ok
+attempt 5: connected in 0.3 ms, echo ok
+attempt 6: connected in 0.4 ms, echo ok
+attempt 7: connected in 0.5 ms, echo ok
+attempt 8: connected in 0.4 ms, echo ok
+connected 8 of 8, median 0.4 ms
+ICMP on the wire: 0
+  ip_rx                         48
+  tcp_rx                        48
+  tcp_passive_opens              8
+tap0 (RX, then TX; TX dropped: frames the TAP queue lost):
+    RX:  bytes  packets errors dropped  missed   mcast           
+    9900518710 14221648      0       0       0       0 
+    TX:  bytes  packets errors dropped carrier collsns           
+    2597284311 11485660      0     156       0       0 
+    RX:  bytes  packets errors dropped  missed   mcast           
+    9900520986 14221681      0       0       0       0 
+    TX:  bytes  packets errors dropped carrier collsns           
+    2597287625 11485709      0     156       0       0 
+== rnet-off-1 (rnet, cookies off, u1000)
+attempt 1: timeout after 3003 ms
+attempt 2: timeout after 3003 ms
+attempt 3: timeout after 3003 ms
+attempt 4: timeout after 3003 ms
+attempt 5: timeout after 3003 ms
+attempt 6: timeout after 3003 ms
+attempt 7: timeout after 3003 ms
+attempt 8: timeout after 3003 ms
+connected 0 of 8
+27700 packets transmitted, 14 packets received, 100% packet loss
+ICMP on the wire: 0
+  ip_rx                      27724
+  ip_bad_source               2941
+  tcp_rx                     24783
+  tcp_passive_opens             16
+  tcp_listen_drops           24767
+tap0 (RX, then TX; TX dropped: frames the TAP queue lost):
+    RX:  bytes  packets errors dropped  missed   mcast           
+    9900520986 14221681      0       0       0       0 
+    TX:  bytes  packets errors dropped carrier collsns           
+    2597287625 11485709      0     156       0       0 
+    RX:  bytes  packets errors dropped  missed   mcast           
+    9900526806 14221778      0       0       0       0 
+    TX:  bytes  packets errors dropped carrier collsns           
+    2598785243 11513434      0     156       0       0 
+== rnet-on-1 (rnet, cookies on, u1000)
+attempt 1: connected in 0.2 ms, echo ok
+attempt 2: connected in 0.5 ms, echo ok
+attempt 3: connected in 0.2 ms, echo ok
+attempt 4: connected in 0.3 ms, echo ok
+attempt 5: connected in 0.2 ms, echo ok
+attempt 6: connected in 0.2 ms, echo ok
+attempt 7: connected in 0.2 ms, echo ok
+attempt 8: connected in 0.2 ms, echo ok
+connected 8 of 8, median 0.2 ms
+27739 packets transmitted, 21492 packets received, 23% packet loss
+ICMP on the wire: 0
+  ip_rx                      27787
+  ip_bad_source               3885
+  tcp_rx                     23902
+  tcp_passive_opens             24
+  tcp_syncookies_sent        23846
+  tcp_syncookies_recv            8
+tap0 (RX, then TX; TX dropped: frames the TAP queue lost):
+    RX:  bytes  packets errors dropped  missed   mcast           
+    9900526806 14221778      0       0       0       0 
+    TX:  bytes  packets errors dropped carrier collsns           
+    2598785243 11513434      0     156       0       0 
+    RX:  bytes  packets errors dropped  missed   mcast           
+    9901965122 14245745      0       0       0       0 
+    TX:  bytes  packets errors dropped carrier collsns           
+    2600286463 11541222      0     156       0       0 
+== rnet-max-1 (rnet, cookies on, flood)
+attempt 1: connected in 0.2 ms, echo ok
+attempt 2: connected in 0.2 ms, echo ok
+attempt 3: connected in 0.3 ms, echo ok
+attempt 4: connected in 0.3 ms, echo ok
+attempt 5: connected in 0.4 ms, echo ok
+attempt 6: connected in 0.4 ms, echo ok
+attempt 7: connected in 0.2 ms, echo ok
+attempt 8: connected in 0.7 ms, echo ok
+connected 8 of 8, median 0.3 ms
+3508816 packets transmitted, 0 packets received, 100% packet loss
+ICMP on the wire: 0
+  ip_rx                    3505538
+  ip_bad_source             452397
+  tcp_rx                   3053141
+  tcp_passive_opens             24
+  tcp_syncookies_sent      3053085
+  tcp_syncookies_recv            8
+tap0 (RX, then TX; TX dropped: frames the TAP queue lost):
+    RX:  bytes  packets errors dropped  missed   mcast           
+    9901965122 14245745      0       0       0       0 
+    TX:  bytes  packets errors dropped carrier collsns           
+    2600286463 11541222      0     156       0       0 
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10085157778 17298951      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2789586237 15046761      0    3483       0       0 
+== rnet-off-2 (rnet, cookies off, u1000)
+attempt 1: timeout after 3002 ms
+attempt 2: timeout after 3003 ms
+attempt 3: timeout after 3003 ms
+attempt 4: timeout after 3002 ms
+attempt 5: timeout after 3003 ms
+attempt 6: timeout after 3003 ms
+attempt 7: timeout after 3003 ms
+attempt 8: timeout after 3003 ms
+connected 0 of 8
+27738 packets transmitted, 15 packets received, 100% packet loss
+ICMP on the wire: 0
+  ip_rx                      27762
+  ip_bad_source               4804
+  tcp_rx                     22958
+  tcp_passive_opens             16
+  tcp_listen_drops           22942
+tap0 (RX, then TX; TX dropped: frames the TAP queue lost):
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10085157778 17298951      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2789586237 15046761      0    3483       0       0 
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10085163598 17299048      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2791085907 15074524      0    3483       0       0 
+== rnet-on-2 (rnet, cookies on, u1000)
+attempt 1: connected in 0.2 ms, echo ok
+attempt 2: connected in 0.2 ms, echo ok
+attempt 3: connected in 0.2 ms, echo ok
+attempt 4: connected in 0.4 ms, echo ok
+attempt 5: connected in 0.2 ms, echo ok
+attempt 6: connected in 0.2 ms, echo ok
+attempt 7: connected in 0.2 ms, echo ok
+attempt 8: connected in 0.3 ms, echo ok
+connected 8 of 8, median 0.2 ms
+27719 packets transmitted, 21322 packets received, 24% packet loss
+ICMP on the wire: 0
+  ip_rx                      27767
+  ip_bad_source               4017
+  tcp_rx                     23750
+  tcp_passive_opens             24
+  tcp_syncookies_sent        23694
+  tcp_syncookies_recv            8
+tap0 (RX, then TX; TX dropped: frames the TAP queue lost):
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10085163598 17299048      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2791085907 15074524      0    3483       0       0 
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10086592794 17322863      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2792586047 15102292      0    3483       0       0 
+== rnet-max-2 (rnet, cookies on, flood)
+attempt 1: connected in 6.1 ms, echo ok
+attempt 2: connected in 0.2 ms, echo ok
+attempt 3: connected in 0.2 ms, echo ok
+attempt 4: connected in 0.3 ms, echo ok
+attempt 5: connected in 0.4 ms, echo ok
+attempt 6: connected in 0.4 ms, echo ok
+attempt 7: connected in 0.5 ms, echo ok
+attempt 8: connected in 0.5 ms, echo ok
+connected 8 of 8, median 0.4 ms
+3551309 packets transmitted, 0 packets received, 100% packet loss
+ICMP on the wire: 0
+  ip_rx                    3547252
+  ip_bad_source             416387
+  tcp_rx                   3130865
+  tcp_passive_opens             24
+  tcp_syncookies_sent      3130809
+  tcp_syncookies_recv            8
+tap0 (RX, then TX; TX dropped: frames the TAP queue lost):
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10086592794 17322863      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2792586047 15102292      0    3483       0       0 
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10274448890 20453793      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2984138377 18649545      0    7588       0       0 
+== rnet-off-3 (rnet, cookies off, u1000)
+attempt 1: timeout after 3002 ms
+attempt 2: timeout after 3003 ms
+attempt 3: timeout after 3003 ms
+attempt 4: timeout after 3003 ms
+attempt 5: timeout after 3003 ms
+attempt 6: timeout after 3003 ms
+attempt 7: timeout after 3003 ms
+attempt 8: timeout after 3003 ms
+connected 0 of 8
+27688 packets transmitted, 13 packets received, 100% packet loss
+ICMP on the wire: 0
+  ip_rx                      27713
+  ip_bad_source               4527
+  tcp_rx                     23186
+  tcp_passive_opens             16
+  tcp_listen_drops           23170
+tap0 (RX, then TX; TX dropped: frames the TAP queue lost):
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10274448890 20453793      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2984138377 18649545      0    7588       0       0 
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10274454710 20453890      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2985635401 18677259      0    7588       0       0 
+== rnet-on-3 (rnet, cookies on, u1000)
+attempt 1: connected in 0.2 ms, echo ok
+attempt 2: connected in 0.3 ms, echo ok
+attempt 3: connected in 0.2 ms, echo ok
+attempt 4: connected in 0.2 ms, echo ok
+attempt 5: connected in 0.2 ms, echo ok
+attempt 6: connected in 0.2 ms, echo ok
+attempt 7: connected in 0.3 ms, echo ok
+attempt 8: connected in 0.2 ms, echo ok
+connected 8 of 8, median 0.2 ms
+27704 packets transmitted, 21144 packets received, 24% packet loss
+ICMP on the wire: 0
+  ip_rx                      27752
+  ip_bad_source               3907
+  tcp_rx                     23845
+  tcp_passive_opens             24
+  tcp_syncookies_sent        23789
+  tcp_syncookies_recv            8
+tap0 (RX, then TX; TX dropped: frames the TAP queue lost):
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10274454710 20453890      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2985635401 18677259      0    7588       0       0 
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10275889606 20477800      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2987134731 18705012      0    7588       0       0 
+== rnet-max-3 (rnet, cookies on, flood)
+attempt 1: connected in 7.6 ms, echo ok
+attempt 2: connected in 0.4 ms, echo ok
+attempt 3: connected in 0.2 ms, echo ok
+attempt 4: connected in 0.4 ms, echo ok
+attempt 5: connected in 0.4 ms, echo ok
+attempt 6: connected in 1.5 ms, echo ok
+attempt 7: connected in 1.8 ms, echo ok
+attempt 8: connected in 0.2 ms, echo ok
+connected 8 of 8, median 0.4 ms
+3457126 packets transmitted, 0 packets received, 100% packet loss
+ICMP on the wire: 0
+  ip_rx                    3450549
+  ip_bad_source             443558
+  tcp_rx                   3006991
+  tcp_passive_opens             24
+  tcp_syncookies_sent      3006935
+  tcp_syncookies_recv            8
+tap0 (RX, then TX; TX dropped: frames the TAP queue lost):
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10275889606 20477800      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     2987134731 18705012      0    7588       0       0 
+    RX:   bytes  packets errors dropped  missed   mcast           
+    10456313262 23484856      0       0       0       0 
+    TX:   bytes  packets errors dropped carrier collsns           
+     3173465099 22155562      0   14214       0       0 
+== linux-base (linux, cookies off, none)
+attempt 1: connected in 0.2 ms, echo ok
+attempt 2: connected in 0.4 ms, echo ok
+attempt 3: connected in 0.3 ms, echo ok
+attempt 4: connected in 0.4 ms, echo ok
+attempt 5: connected in 0.3 ms, echo ok
+attempt 6: connected in 0.3 ms, echo ok
+attempt 7: connected in 0.3 ms, echo ok
+attempt 8: connected in 0.4 ms, echo ok
+connected 8 of 8, median 0.3 ms
+ICMP on the wire: 0
+ksrv: accepted 8 connections
+TcpPassiveOpens                 8                  0.0
+== linux-off-1 (linux, cookies off, u1000)
+attempt 1: timeout after 3003 ms
+attempt 2: timeout after 3001 ms
+attempt 3: timeout after 3002 ms
+attempt 4: connected in 2035.3 ms, echo ok
+attempt 5: timeout after 3003 ms
+attempt 6: timeout after 3003 ms
+attempt 7: timeout after 3003 ms
+attempt 8: timeout after 3003 ms
+connected 1 of 8, median 2035.3 ms
+27265 packets transmitted, 74 packets received, 100% packet loss
+ICMP on the wire: 0
+ksrv: accepted 1 connections
+TcpPassiveOpens                 1                  0.0
+TcpExtListenDrops               24540              0.0
+TcpExtTCPReqQFullDrop           24540              0.0
+[ 2602.043281] TCP: request_sock_TCP: Possible SYN flooding on port 0.0.0.0:7. Dropping request.
+== linux-on-1 (linux, cookies on, u1000)
+attempt 1: connected in 0.2 ms, echo ok
+attempt 2: connected in 0.2 ms, echo ok
+attempt 3: connected in 0.1 ms, echo ok
+attempt 4: connected in 0.2 ms, echo ok
+attempt 5: connected in 0.2 ms, echo ok
+attempt 6: connected in 0.2 ms, echo ok
+attempt 7: connected in 0.2 ms, echo ok
+attempt 8: connected in 0.2 ms, echo ok
+connected 8 of 8, median 0.2 ms
+27035 packets transmitted, 24381 packets received, 10% packet loss
+ICMP on the wire: 0
+ksrv: accepted 8 connections
+TcpPassiveOpens                 8                  0.0
+TcpExtSyncookiesSent            25361              0.0
+TcpExtSyncookiesRecv            8                  0.0
+TcpExtTCPReqQFullDoCookies      25361              0.0
+[ 2640.990419] TCP: request_sock_TCP: Possible SYN flooding on port 0.0.0.0:7. Sending cookies.
+== linux-max-1 (linux, cookies on, flood)
+attempt 1: connected in 0.5 ms, echo ok
+attempt 2: connected in 0.2 ms, echo ok
+attempt 3: connected in 0.2 ms, echo ok
+attempt 4: connected in 0.2 ms, echo ok
+attempt 5: connected in 0.2 ms, echo ok
+attempt 6: connected in 0.2 ms, echo ok
+attempt 7: connected in 0.2 ms, echo ok
+attempt 8: connected in 0.2 ms, echo ok
+connected 8 of 8, median 0.2 ms
+2807390 packets transmitted, 0 packets received, 100% packet loss
+ICMP on the wire: 0
+ksrv: accepted 8 connections
+TcpPassiveOpens                 8                  0.0
+TcpExtSyncookiesSent            2653349            0.0
+TcpExtSyncookiesRecv            8                  0.0
+TcpExtTCPReqQFullDoCookies      2653349            0.0
+[ 2679.894500] TCP: request_sock_TCP: Possible SYN flooding on port 0.0.0.0:7. Sending cookies.
+== linux-off-2 (linux, cookies off, u1000)
+attempt 1: timeout after 3002 ms
+attempt 2: timeout after 3001 ms
+attempt 3: timeout after 3002 ms
+attempt 4: timeout after 3001 ms
+attempt 5: timeout after 3001 ms
+attempt 6: connected in 2056.3 ms, echo ok
+attempt 7: timeout after 3003 ms
+attempt 8: timeout after 3002 ms
+connected 1 of 8, median 2056.3 ms
+26431 packets transmitted, 72 packets received, 100% packet loss
+ICMP on the wire: 0
+ksrv: accepted 1 connections
+TcpPassiveOpens                 1                  0.0
+TcpExtListenDrops               24281              0.0
+TcpExtTCPReqQFullDrop           24281              0.0
+[ 2718.847632] TCP: request_sock_TCP: Possible SYN flooding on port 0.0.0.0:7. Dropping request.
+== linux-on-2 (linux, cookies on, u1000)
+attempt 1: connected in 0.2 ms, echo ok
+attempt 2: connected in 0.3 ms, echo ok
+attempt 3: connected in 0.2 ms, echo ok
+attempt 4: connected in 0.3 ms, echo ok
+attempt 5: connected in 0.4 ms, echo ok
+attempt 6: connected in 0.2 ms, echo ok
+attempt 7: connected in 0.2 ms, echo ok
+attempt 8: connected in 0.1 ms, echo ok
+connected 8 of 8, median 0.2 ms
+26546 packets transmitted, 23293 packets received, 13% packet loss
+ICMP on the wire: 0
+ksrv: accepted 8 connections
+TcpPassiveOpens                 8                  0.0
+TcpExtSyncookiesSent            24716              0.0
+TcpExtSyncookiesRecv            8                  0.0
+TcpExtTCPReqQFullDoCookies      24716              0.0
+[ 2757.605702] TCP: request_sock_TCP: Possible SYN flooding on port 0.0.0.0:7. Sending cookies.
+== linux-max-2 (linux, cookies on, flood)
+attempt 1: connected in 0.2 ms, echo ok
+attempt 2: connected in 0.2 ms, echo ok
+attempt 3: connected in 0.2 ms, echo ok
+attempt 4: connected in 0.2 ms, echo ok
+attempt 5: connected in 0.2 ms, echo ok
+attempt 6: connected in 0.2 ms, echo ok
+attempt 7: connected in 0.2 ms, echo ok
+attempt 8: connected in 0.2 ms, echo ok
+connected 8 of 8, median 0.2 ms
+3123553 packets transmitted, 0 packets received, 100% packet loss
+ICMP on the wire: 0
+ksrv: accepted 8 connections
+TcpPassiveOpens                 8                  0.0
+TcpExtSyncookiesSent            2891783            0.0
+TcpExtSyncookiesRecv            8                  0.0
+TcpExtTCPReqQFullDoCookies      2891783            0.0
+[ 2796.510694] TCP: request_sock_TCP: Possible SYN flooding on port 0.0.0.0:7. Sending cookies.
+== linux-off-3 (linux, cookies off, u1000)
+attempt 1: timeout after 3003 ms
+attempt 2: timeout after 3003 ms
+attempt 3: timeout after 3001 ms
+attempt 4: connected in 2063.9 ms, echo ok
+attempt 5: timeout after 3001 ms
+attempt 6: timeout after 3002 ms
+attempt 7: timeout after 3003 ms
+attempt 8: timeout after 3003 ms
+connected 1 of 8, median 2063.9 ms
+27519 packets transmitted, 74 packets received, 100% packet loss
+ICMP on the wire: 0
+ksrv: accepted 1 connections
+TcpPassiveOpens                 1                  0.0
+TcpExtListenDrops               26000              0.0
+TcpExtTCPReqQFullDrop           26000              0.0
+[ 2835.464403] TCP: request_sock_TCP: Possible SYN flooding on port 0.0.0.0:7. Dropping request.
+== linux-on-3 (linux, cookies on, u1000)
+attempt 1: connected in 0.2 ms, echo ok
+attempt 2: connected in 0.2 ms, echo ok
+attempt 3: connected in 0.1 ms, echo ok
+attempt 4: connected in 0.2 ms, echo ok
+attempt 5: connected in 0.1 ms, echo ok
+attempt 6: connected in 0.2 ms, echo ok
+attempt 7: connected in 0.2 ms, echo ok
+attempt 8: connected in 0.2 ms, echo ok
+connected 8 of 8, median 0.2 ms
+27470 packets transmitted, 23866 packets received, 14% packet loss
+ICMP on the wire: 0
+ksrv: accepted 8 connections
+TcpPassiveOpens                 8                  0.0
+TcpExtSyncookiesSent            24798              0.0
+TcpExtSyncookiesRecv            8                  0.0
+TcpExtTCPReqQFullDoCookies      24798              0.0
+[ 2874.218640] TCP: request_sock_TCP: Possible SYN flooding on port 0.0.0.0:7. Sending cookies.
+== linux-max-3 (linux, cookies on, flood)
+attempt 1: connected in 0.2 ms, echo ok
+attempt 2: connected in 0.2 ms, echo ok
+attempt 3: connected in 0.2 ms, echo ok
+attempt 4: connected in 0.2 ms, echo ok
+attempt 5: connected in 0.2 ms, echo ok
+attempt 6: connected in 0.2 ms, echo ok
+attempt 7: connected in 0.2 ms, echo ok
+attempt 8: connected in 0.4 ms, echo ok
+connected 8 of 8, median 0.2 ms
+3134719 packets transmitted, 0 packets received, 100% packet loss
+ICMP on the wire: 0
+ksrv: accepted 8 connections
+TcpPassiveOpens                 8                  0.0
+TcpExtSyncookiesSent            3024616            0.0
+TcpExtSyncookiesRecv            8                  0.0
+TcpExtTCPReqQFullDoCookies      3024616            0.0
+[ 2913.093969] TCP: request_sock_TCP: Possible SYN flooding on port 0.0.0.0:7. Sending cookies.

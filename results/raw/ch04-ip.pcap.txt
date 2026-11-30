@@ -1,0 +1,571 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 13:45 UTC
+reading from file /home/user/code/ch04-ipv4/out/ch04-ip.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+1795959885.995759 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+1795959885.995839 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1795959885.995851 IP (tos 0x0, ttl 64, id 49641, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14298, seq 1, length 64
+1795959885.995866 IP (tos 0x0, ttl 64, id 37131, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14298, seq 1, length 64
+1795959886.498763 IP (tos 0x0, ttl 64, id 49722, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14298, seq 2, length 64
+1795959886.498849 IP (tos 0x0, ttl 64, id 37132, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14298, seq 2, length 64
+1795959887.002770 IP (tos 0x0, ttl 64, id 50079, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14298, seq 3, length 64
+1795959887.002862 IP (tos 0x0, ttl 64, id 37133, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14298, seq 3, length 64
+1795959887.005190 IP (tos 0x0, ttl 64, id 50081, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14299, seq 1, length 1480
+1795959887.005204 IP (tos 0x0, ttl 64, id 50081, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795959887.005205 IP (tos 0x0, ttl 64, id 50081, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795959887.005298 IP (tos 0x0, ttl 64, id 37134, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14299, seq 1, length 1480
+1795959887.005312 IP (tos 0x0, ttl 64, id 37134, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795959887.005315 IP (tos 0x0, ttl 64, id 37134, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795959887.506774 IP (tos 0x0, ttl 64, id 50394, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14299, seq 2, length 1480
+1795959887.506791 IP (tos 0x0, ttl 64, id 50394, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795959887.506793 IP (tos 0x0, ttl 64, id 50394, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795959887.506899 IP (tos 0x0, ttl 64, id 37135, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14299, seq 2, length 1480
+1795959887.506912 IP (tos 0x0, ttl 64, id 37135, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795959887.506915 IP (tos 0x0, ttl 64, id 37135, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795959892.004952 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959892.004981 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959892.005024 IP (tos 0x0, ttl 64, id 38745, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo request, id 49096, seq 1, length 64
+1795959892.005041 IP (tos 0x0, ttl 64, id 53973, offset 0, flags [none], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo reply, id 49096, seq 1, length 64
+1795959892.505718 IP (tos 0x0, ttl 64, id 38746, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo request, id 49096, seq 2, length 64
+1795959892.505748 IP (tos 0x0, ttl 64, id 54036, offset 0, flags [none], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo reply, id 49096, seq 2, length 64
+1795959892.508382 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959892.508427 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959892.508445 IP (tos 0x0, ttl 64, id 7436, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ICMP echo request, id 45894, seq 1, length 1480
+1795959892.508456 IP (tos 0x0, ttl 64, id 7436, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795959892.508460 IP (tos 0x0, ttl 64, id 7436, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795959892.508482 IP (tos 0x0, ttl 64, id 54038, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ICMP echo reply, id 45894, seq 1, length 1480
+1795959892.508485 IP (tos 0x0, ttl 64, id 54038, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795959892.508486 IP (tos 0x0, ttl 64, id 54038, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795959893.008719 IP (tos 0x0, ttl 64, id 7437, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ICMP echo request, id 45894, seq 2, length 1480
+1795959893.008740 IP (tos 0x0, ttl 64, id 7437, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795959893.008743 IP (tos 0x0, ttl 64, id 7437, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795959893.008769 IP (tos 0x0, ttl 64, id 54398, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ICMP echo reply, id 45894, seq 2, length 1480
+1795959893.008772 IP (tos 0x0, ttl 64, id 54398, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795959893.008773 IP (tos 0x0, ttl 64, id 54398, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795959894.037135 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+1795959894.037227 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1795959894.037240 IP (tos 0x0, ttl 64, id 54635, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 1, length 64
+1795959894.037255 IP (tos 0x0, ttl 64, id 28276, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 1, length 64
+1795959894.138773 IP (tos 0x0, ttl 64, id 54711, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 2, length 64
+1795959894.138854 IP (tos 0x0, ttl 64, id 28277, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 2, length 64
+1795959894.242782 IP (tos 0x0, ttl 64, id 54800, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 3, length 64
+1795959894.242889 IP (tos 0x0, ttl 64, id 28278, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 3, length 64
+1795959894.346839 IP (tos 0x0, ttl 64, id 54871, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 4, length 64
+1795959894.450776 IP (tos 0x0, ttl 64, id 54936, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 5, length 64
+1795959894.450881 IP (tos 0x0, ttl 64, id 28279, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 5, length 64
+1795959894.554795 IP (tos 0x0, ttl 64, id 55009, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 6, length 64 (wrong icmp cksum 8732 (->6732)!)
+1795959894.658774 IP (tos 0x0, ttl 64, id 55063, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 7, length 64
+1795959894.658882 IP (tos 0x0, ttl 64, id 28280, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 7, length 64
+1795959894.762831 IP (tos 0x0, ttl 64, id 55111, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 8, length 64
+1795959894.762910 IP (tos 0x0, ttl 64, id 28281, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 8, length 64
+1795959894.866769 IP (tos 0x0, ttl 64, id 55133, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 9, length 64
+1795959894.866853 IP (tos 0x0, ttl 64, id 28282, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 9, length 64
+1795959894.970770 IP (tos 0x0, ttl 64, id 55199, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 10, length 64
+1795959894.970874 IP (tos 0x0, ttl 64, id 28283, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 10, length 64
+1795959895.074778 IP (tos 0x0, ttl 64, id 55249, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 11, length 64
+1795959895.074857 IP (tos 0x0, ttl 64, id 28284, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 11, length 64
+1795959895.178745 IP (tos 0x0, ttl 64, id 55317, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 12, length 64
+1795959895.178842 IP (tos 0x0, ttl 64, id 28285, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 12, length 64
+1795959895.282800 IP (tos 0x0, ttl 64, id 55359, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 13, length 64 (wrong icmp cksum 552 (->572)!)
+1795959895.386795 IP (tos 0x0, ttl 64, id 55441, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 14, length 64
+1795959895.386876 IP (tos 0x0, ttl 64, id 28286, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 14, length 64
+1795959895.490799 IP (tos 0x0, ttl 64, id 55534, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 15, length 64
+1795959895.490909 IP (tos 0x0, ttl 64, id 28287, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 15, length 64
+1795959895.594804 IP (tos 0x0, ttl 64, id 55629, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 16, length 64
+1795959895.594885 IP (tos 0x0, ttl 64, id 28288, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 16, length 64
+1795959895.698783 IP (tos 0x0, ttl 64, id 55644, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 17, length 64
+1795959895.698882 IP (tos 0x0, ttl 64, id 28289, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 17, length 64
+1795959895.802810 IP (tos 0x0, ttl 64, id 55674, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 18, length 64
+1795959895.802891 IP (tos 0x0, ttl 64, id 28290, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 18, length 64
+1795959895.906759 IP (tos 0x0, ttl 64, id 55676, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 19, length 64
+1795959895.906837 IP (tos 0x0, ttl 64, id 28291, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 19, length 64
+1795959896.010721 IP (tos 0x0, ttl 64, id 55693, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 20, length 64
+1795959896.010797 IP (tos 0x0, ttl 64, id 28292, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 20, length 64
+1795959896.114736 IP (tos 0x0, ttl 64, id 55747, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 21, length 64
+1795959896.114830 IP (tos 0x0, ttl 64, id 28293, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 21, length 64
+1795959896.218787 IP (tos 0x0, ttl 64, id 55812, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 22, length 64
+1795959896.218868 IP (tos 0x0, ttl 64, id 28294, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 22, length 64
+1795959896.322797 IP (tos 0x0, ttl 64, id 55909, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 23, length 64
+1795959896.322908 IP (tos 0x0, ttl 64, id 28295, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 23, length 64
+1795959896.426764 IP (tos 0x0, ttl 64, id 55982, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 24, length 64
+1795959896.426873 IP (tos 0x0, ttl 64, id 28296, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 24, length 64
+1795959896.530812 IP (tos 0x0, ttl 64, id 56021, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 25, length 64
+1795959896.530891 IP (tos 0x0, ttl 64, id 28297, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 25, length 64
+1795959896.634771 IP (tos 0x0, ttl 64, id 56056, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 26, length 64
+1795959896.634877 IP (tos 0x0, ttl 64, id 28298, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 26, length 64
+1795959896.738816 IP (tos 0x0, ttl 64, id 56116, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 27, length 64
+1795959896.738895 IP (tos 0x0, ttl 64, id 28299, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 27, length 64
+1795959896.842758 IP (tos 0x0, ttl 64, id 56209, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 28, length 64
+1795959896.842867 IP (tos 0x0, ttl 64, id 28300, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 28, length 64
+1795959896.946814 IP (tos 0x0, ttl 64, id 56221, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 29, length 64
+1795959896.946887 IP (tos 0x0, ttl 64, id 28301, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 29, length 64
+1795959897.050804 IP (tos 0x0, ttl 64, id 56282, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 30, length 64
+1795959897.050875 IP (tos 0x0, ttl 64, id 28302, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 30, length 64
+1795959897.154767 IP (tos 0x0, ttl 64, id 56319, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 31, length 64
+1795959897.154849 IP (tos 0x0, ttl 64, id 28303, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 31, length 64
+1795959897.258782 IP (tos 0x0, ttl 64, id 56359, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 32, length 64
+1795959897.258893 IP (tos 0x0, ttl 64, id 28304, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 32, length 64
+1795959897.362770 IP (tos 0x0, ttl 64, id 56448, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 33, length 64
+1795959897.362853 IP (tos 0x0, ttl 64, id 28305, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 33, length 64
+1795959897.466777 IP (tos 0x0, ttl 64, id 56449, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 34, length 64
+1795959897.466859 IP (tos 0x0, ttl 64, id 28306, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 34, length 64
+1795959897.570772 IP (tos 0x0, ttl 64, id 56525, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 35, length 64
+1795959897.570882 IP (tos 0x0, ttl 64, id 28307, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 35, length 64
+1795959897.674767 IP (tos 0x0, ttl 64, id 56536, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 36, length 64
+1795959897.674873 IP (tos 0x0, ttl 64, id 28308, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 36, length 64
+1795959897.778804 IP (tos 0x0, ttl 64, id 56545, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 37, length 64
+1795959897.778917 IP (tos 0x0, ttl 64, id 28309, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 37, length 64
+1795959897.882771 IP (tos 0x0, ttl 64, id 56568, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 38, length 64
+1795959897.882850 IP (tos 0x0, ttl 64, id 28310, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 38, length 64
+1795959897.986783 IP (tos 0x0, ttl 64, id 56587, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 39, length 64
+1795959897.986863 IP (tos 0x0, ttl 64, id 28311, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 39, length 64
+1795959898.090778 IP (tos 0x0, ttl 64, id 56646, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 40, length 64
+1795959898.090861 IP (tos 0x0, ttl 64, id 28312, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 40, length 64
+1795959898.194778 IP (tos 0x0, ttl 64, id 56683, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 41, length 64
+1795959898.194859 IP (tos 0x0, ttl 64, id 28313, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 41, length 64
+1795959898.298781 IP (tos 0x0, ttl 64, id 56739, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 42, length 64
+1795959898.298887 IP (tos 0x0, ttl 64, id 28314, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 42, length 64
+1795959898.402777 IP (tos 0x0, ttl 64, id 56763, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 43, length 64
+1795959898.402858 IP (tos 0x0, ttl 64, id 28315, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 43, length 64
+1795959898.506773 IP (tos 0x0, ttl 64, id 56769, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 44, length 64
+1795959898.506850 IP (tos 0x0, ttl 64, id 28316, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 44, length 64
+1795959898.610782 IP (tos 0x0, ttl 64, id 56806, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 45, length 64
+1795959898.610856 IP (tos 0x0, ttl 64, id 28317, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 45, length 64
+1795959898.714808 IP (tos 0x0, ttl 64, id 56901, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 46, length 64
+1795959898.714886 IP (tos 0x0, ttl 64, id 28318, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 46, length 64
+1795959898.818768 IP (tos 0x0, ttl 64, id 56992, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 47, length 64
+1795959898.818856 IP (tos 0x0, ttl 64, id 28319, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 47, length 64
+1795959898.922776 IP (tos 0x0, ttl 64, id 57049, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 48, length 64
+1795959898.922856 IP (tos 0x0, ttl 64, id 28320, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 48, length 64
+1795959899.026812 IP (tos 0x0, ttl 64, id 57118, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 49, length 64
+1795959899.026896 IP (tos 0x0, ttl 64, id 28321, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 49, length 64
+1795959899.130815 IP (tos 0x0, ttl 64, id 57148, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 50, length 64
+1795959899.130895 IP (tos 0x0, ttl 64, id 28322, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 50, length 64
+1795959899.234788 IP (tos 0x0, ttl 64, id 57182, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 51, length 64
+1795959899.234872 IP (tos 0x0, ttl 64, id 28323, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 51, length 64
+1795959899.338800 IP (tos 0x0, ttl 64, id 57224, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 52, length 64
+1795959899.338900 IP (tos 0x0, ttl 64, id 28324, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 52, length 64
+1795959899.442784 IP (tos 0x0, ttl 64, id 57322, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 53, length 64
+1795959899.442893 IP (tos 0x0, ttl 64, id 28325, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 53, length 64
+1795959899.546768 IP (tos 0x0, ttl 64, id 57369, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 54, length 64 (wrong icmp cksum e021 (->e01f)!)
+1795959899.650830 IP (tos 0x0, ttl 64, id 57419, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 55, length 64
+1795959899.650897 IP (tos 0x0, ttl 64, id 28326, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 55, length 64
+1795959899.754776 IP (tos 0x0, ttl 64, id 57469, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 56, length 64
+1795959899.754888 IP (tos 0x0, ttl 64, id 28327, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 56, length 64
+1795959899.858800 IP (tos 0x0, ttl 64, id 57512, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 57, length 64
+1795959899.858879 IP (tos 0x0, ttl 64, id 28328, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 57, length 64
+1795959899.962770 IP (tos 0x0, ttl 64, id 57532, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 58, length 64
+1795959899.962849 IP (tos 0x0, ttl 64, id 28329, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 58, length 64
+1795959900.066816 IP (tos 0x0, ttl 64, id 57603, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 59, length 64
+1795959900.066899 IP (tos 0x0, ttl 64, id 28330, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 59, length 64
+1795959900.170789 IP (tos 0x0, ttl 64, id 57678, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 60, length 64
+1795959900.170870 IP (tos 0x0, ttl 64, id 28331, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 60, length 64
+1795959900.274776 IP (tos 0x0, ttl 64, id 57750, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 61, length 64
+1795959900.274904 IP (tos 0x0, ttl 64, id 28332, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 61, length 64
+1795959900.378817 IP (tos 0x0, ttl 64, id 57834, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 62, length 64
+1795959900.378894 IP (tos 0x0, ttl 64, id 28333, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 62, length 64
+1795959900.482774 IP (tos 0x0, ttl 64, id 57869, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 63, length 64
+1795959900.482886 IP (tos 0x0, ttl 64, id 28334, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 63, length 64
+1795959900.586810 IP (tos 0x0, ttl 64, id 57873, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 64, length 64
+1795959900.586895 IP (tos 0x0, ttl 64, id 28335, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 64, length 64
+1795959900.690777 IP (tos 0x0, ttl 64, id 57929, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 65, length 64
+1795959900.690880 IP (tos 0x0, ttl 64, id 28336, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 65, length 64
+1795959900.794818 IP (tos 0x0, ttl 64, id 57999, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 66, length 64
+1795959900.794902 IP (tos 0x0, ttl 64, id 28337, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 66, length 64
+1795959900.898780 IP (tos 0x0, ttl 64, id 58012, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 67, length 64
+1795959900.898857 IP (tos 0x0, ttl 64, id 28338, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 67, length 64
+1795959901.002787 IP (tos 0x0, ttl 64, id 58052, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 68, length 64
+1795959901.002901 IP (tos 0x0, ttl 64, id 28339, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 68, length 64
+1795959901.106781 IP (tos 0x0, ttl 64, id 58146, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 69, length 64
+1795959901.106868 IP (tos 0x0, ttl 64, id 28340, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 69, length 64
+1795959901.210784 IP (tos 0x0, ttl 64, id 58157, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 70, length 64
+1795959901.210864 IP (tos 0x0, ttl 64, id 28341, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 70, length 64
+1795959901.314804 IP (tos 0x0, ttl 64, id 58171, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 71, length 64 (wrong icmp cksum fc9a (->fc9c)!)
+1795959901.418765 IP (tos 0x0, ttl 64, id 58241, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 72, length 64
+1795959901.418843 IP (tos 0x0, ttl 64, id 28342, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 72, length 64
+1795959901.522769 IP (tos 0x0, ttl 64, id 58284, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 73, length 64 (wrong icmp cksum 986c (->906c)!)
+1795959901.626777 IP (tos 0x0, ttl 64, id 58337, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 74, length 64
+1795959901.626887 IP (tos 0x0, ttl 64, id 28343, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 74, length 64
+1795959901.730849 IP (tos 0x0, ttl 64, id 58343, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 75, length 64
+1795959901.730921 IP (tos 0x0, ttl 64, id 28344, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 75, length 64
+1795959901.834790 IP (tos 0x0, ttl 64, id 58419, offset 0, flags [DF], proto ICMP (1), length 84, bad cksum 4273 (->4a73)!)
+    10.0.0.1 > 2.0.0.2: ICMP echo request, id 14310, seq 76, length 64
+1795959901.938811 IP (tos 0x0, ttl 64, id 58512, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 77, length 64 (wrong icmp cksum 6d0f (->7d0f)!)
+1795959902.042816 IP (tos 0x0, ttl 64, id 58530, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 78, length 64
+1795959902.042894 IP (tos 0x0, ttl 64, id 28345, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 78, length 64
+1795959902.146769 IP (tos 0x0, ttl 64, id 58633, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 79, length 64
+1795959902.146848 IP (tos 0x0, ttl 64, id 28346, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 79, length 64
+1795959902.250831 IP (tos 0x0, ttl 64, id 58662, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 80, length 64
+1795959902.250916 IP (tos 0x0, ttl 64, id 28347, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 80, length 64
+1795959902.354787 IP (tos 0x0, ttl 64, id 58727, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 81, length 64
+1795959902.354895 IP (tos 0x0, ttl 64, id 28348, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 81, length 64
+1795959902.458832 IP (tos 0x0, ttl 64, id 58831, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 82, length 64
+1795959902.458913 IP (tos 0x0, ttl 64, id 28349, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 82, length 64
+1795959902.562811 IP (tos 0x0, ttl 64, id 58859, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 83, length 64
+1795959902.562905 IP (tos 0x0, ttl 64, id 28350, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 83, length 64
+1795959902.666772 IP (tos 0x0, ttl 64, id 58914, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 84, length 64
+1795959902.666884 IP (tos 0x0, ttl 64, id 28351, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 84, length 64
+1795959902.770785 IP (tos 0x0, ttl 64, id 58974, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 85, length 64
+1795959902.770866 IP (tos 0x0, ttl 64, id 28352, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 85, length 64
+1795959902.874782 IP (tos 0x0, ttl 64, id 58988, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 86, length 64
+1795959902.874870 IP (tos 0x0, ttl 64, id 28353, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 86, length 64
+1795959902.978775 IP (tos 0x0, ttl 64, id 59087, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 87, length 64
+1795959902.978853 IP (tos 0x0, ttl 64, id 28354, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 87, length 64
+1795959903.082821 IP (tos 0x0, ttl 64, id 59098, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 88, length 64
+1795959903.082906 IP (tos 0x0, ttl 64, id 28355, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 88, length 64
+1795959903.186775 IP (tos 0x0, ttl 64, id 59155, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 89, length 64
+1795959903.186857 IP (tos 0x0, ttl 64, id 28356, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 89, length 64
+1795959903.290773 IP (tos 0x0, ttl 64, id 59156, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 90, length 64 (wrong icmp cksum d9e5 (->d9dd)!)
+1795959903.394804 IP (tos 0x0, ttl 64, id 59181, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 91, length 64
+1795959903.394918 IP (tos 0x0, ttl 64, id 28357, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 91, length 64
+1795959903.498829 IP (tos 0x0, ttl 64, id 59186, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 92, length 64
+1795959903.498910 IP (tos 0x0, ttl 64, id 28358, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 92, length 64
+1795959903.602800 IP (tos 0x0, ttl 64, id 59285, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 93, length 64 (wrong icmp cksum fc1f (->dc1f)!)
+1795959903.706839 IP (tos 0x0, ttl 64, id 59314, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 94, length 64 (wrong icmp cksum 9188 (->9088)!)
+1795959903.810766 IP (tos 0x0, ttl 64, id 59332, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 95, length 64
+1795959903.810870 IP (tos 0x0, ttl 64, id 28359, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 95, length 64
+1795959903.914776 IP (tos 0x0, ttl 64, id 59344, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 96, length 64
+1795959903.914858 IP (tos 0x0, ttl 64, id 28360, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 96, length 64
+1795959904.018768 IP (tos 0x0, ttl 64, id 59422, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 97, length 64
+1795959904.018849 IP (tos 0x0, ttl 64, id 28361, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 97, length 64
+1795959904.122815 IP (tos 0x0, ttl 64, id 59445, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 98, length 64
+1795959904.122897 IP (tos 0x0, ttl 64, id 28362, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 98, length 64
+1795959904.226779 IP (tos 0x0, ttl 64, id 59461, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 99, length 64
+1795959904.226888 IP (tos 0x0, ttl 64, id 28363, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 99, length 64
+1795959904.330848 IP (tos 0x0, ttl 64, id 59534, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 14310, seq 100, length 64
+1795959904.330928 IP (tos 0x0, ttl 64, id 28364, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 14310, seq 100, length 64
+1795959908.130252 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959909.131551 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959909.131573 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959909.131593 IP (tos 0x0, ttl 64, id 25348, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 49303, seq 1, length 64
+1795959909.131745 IP (tos 0x0, ttl 64, id 25349, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 49303, seq 2, length 64
+1795959909.131768 IP (tos 0x0, ttl 64, id 25350, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 49303, seq 3, length 64
+1795959909.132579 IP (tos 0x0, ttl 114, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.0.0.2: ICMP echo reply, id 49303, seq 1, length 64
+1795959909.132590 IP (tos 0x0, ttl 114, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.0.0.2: ICMP echo reply, id 49303, seq 2, length 64
+1795959909.132591 IP (tos 0x0, ttl 114, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.0.0.2: ICMP echo reply, id 49303, seq 3, length 64
+1795959910.142899 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959910.142926 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959910.142944 IP (tos 0x0, ttl 1, id 20726, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 17194, seq 1, length 64
+1795959910.142979 IP (tos 0xc0, ttl 64, id 60435, offset 0, flags [none], proto ICMP (1), length 112)
+    10.0.0.1 > 10.0.0.2: ICMP time exceeded in-transit, length 92
+	IP (tos 0x0, ttl 1, id 20726, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 17194, seq 1, length 64
+1795959910.153743 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959910.153770 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959910.153788 IP (tos 0x0, ttl 2, id 37952, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 61568, seq 1, length 64
+1795959911.158227 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959911.158258 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959911.158276 IP (tos 0x0, ttl 3, id 50379, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 21540, seq 1, length 64
+1795959912.162891 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959912.162921 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959912.162946 IP (tos 0x0, ttl 4, id 27306, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 4673, seq 1, length 64
+1795959913.167458 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959913.167486 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959913.167503 IP (tos 0x0, ttl 5, id 34652, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 51128, seq 1, length 64
+1795959914.172148 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959914.172180 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959914.172200 IP (tos 0x0, ttl 6, id 24034, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 5210, seq 1, length 64
+1795959915.176802 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959915.176833 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959915.176853 IP (tos 0x0, ttl 7, id 32901, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 25652, seq 1, length 64
+1795959916.181554 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959916.181586 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959916.181605 IP (tos 0x0, ttl 8, id 4385, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 46804, seq 1, length 64
+1795959917.187743 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959917.187774 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959917.187803 IP (tos 0x0, ttl 9, id 48193, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 7643, seq 1, length 64
+1795959918.193037 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959918.193067 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959918.193087 IP (tos 0x0, ttl 10, id 13859, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 1271, seq 1, length 64
+1795959919.199857 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959919.199892 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959919.199915 IP (tos 0x0, ttl 11, id 1739, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 59983, seq 1, length 64
+1795959920.207564 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959920.207599 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959920.207642 IP (tos 0x0, ttl 12, id 51214, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 61337, seq 1, length 64
+1795959921.213154 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959921.213186 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959921.213206 IP (tos 0x0, ttl 13, id 59608, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 39224, seq 1, length 64
+1795959921.213724 IP (tos 0x0, ttl 114, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.0.0.2: ICMP echo reply, id 39224, seq 1, length 64
+1795959921.221085 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959921.221117 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959921.221136 IP (tos 0x0, ttl 14, id 43721, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 42346, seq 1, length 64
+1795959921.221436 IP (tos 0x0, ttl 114, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.0.0.2: ICMP echo reply, id 42346, seq 1, length 64
+1795959921.228419 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959921.228453 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959921.228475 IP (tos 0x0, ttl 15, id 41481, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 8532, seq 1, length 64
+1795959921.228880 IP (tos 0x0, ttl 114, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.0.0.2: ICMP echo reply, id 8532, seq 1, length 64
+1795959921.234398 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959921.234424 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959921.234439 IP (tos 0x0, ttl 16, id 50104, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 29721, seq 1, length 64
+1795959921.234806 IP (tos 0x0, ttl 114, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.0.0.2: ICMP echo reply, id 29721, seq 1, length 64
+1795959921.238266 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959921.238299 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959921.238319 IP (tos 0x0, ttl 17, id 38735, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 44024, seq 1, length 64
+1795959921.238687 IP (tos 0x0, ttl 114, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.0.0.2: ICMP echo reply, id 44024, seq 1, length 64
+1795959921.242368 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959921.242398 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959921.242416 IP (tos 0x0, ttl 18, id 36957, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 46457, seq 1, length 64
+1795959921.242814 IP (tos 0x0, ttl 114, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.0.0.2: ICMP echo reply, id 46457, seq 1, length 64
+1795959921.245972 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959921.246001 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959921.246019 IP (tos 0x0, ttl 19, id 47996, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 47703, seq 1, length 64
+1795959921.246327 IP (tos 0x0, ttl 114, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.0.0.2: ICMP echo reply, id 47703, seq 1, length 64
+1795959921.249487 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959921.249515 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959921.249533 IP (tos 0x0, ttl 20, id 43247, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.0.0.2 > 8.8.8.8: ICMP echo request, id 47207, seq 1, length 64
+1795959921.249832 IP (tos 0x0, ttl 114, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.0.0.2: ICMP echo reply, id 47207, seq 1, length 64

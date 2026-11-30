@@ -1,0 +1,129 @@
+Patches: rnet under connection churn (chapter 16, phase 1)
+================================================================
+
+What happens (warstories-ch16.md, story 2; results/raw/ch16-churn*.txt)
+
+wrk with "Connection: close" against rginx on tap0 (tcp4, e2-standard-2,
+10 connections, small.txt). The server closes first (RFC 9112 9.6), so
+every connection leaves a TIME-WAIT socket on rnet's side for 60 s.
+
+1. With rnet's default TcpConfig::max_sockets (1024), TIME-WAIT fills the
+   table after 1,023 connections, and from then on every SYN is dropped
+   (tcp_listen_drops) until a TIME-WAIT socket expires: 1,023 requests in
+   10 s, 102 connections/s. Linux keeps TIME-WAIT out of its socket
+   table, in small inet_timewait_sock entries, capped by
+   net.ipv4.tcp_max_tw_buckets (32768 on these VMs); past the cap it
+   skips TIME-WAIT for new closes instead of refusing new connections.
+   rginx raises the table with --max-sockets; any server on rnet must.
+
+2. With max_sockets 65536: 2,199 connections/s, p50 3.1 ms
+   (ch16-churn.txt; 2,259-2,321 in the dry-run rounds), with about
+   12,000 to 13,000 sockets in TIME-WAIT at any time (the client's kernel
+   reuses ports, and tw_reuse takes over the old entries: tcp_tw_reused
+   10,306 in 10 s). nginx on the kernel's stack, same VM, same load:
+   10,606-10,677 connections/s (ch16-bench-tap-summary.txt). perf on rginx
+   (ch16-churn-perf.txt): about 85% of its samples are rnet walking every
+   socket on every turn of the executor:
+     tcp_after (called by tcp_poll for every socket)  17.7% self
+     Stack::poll (the tcp_poll loop, inlined)          13.9%
+     TcpSocket::output_ready (tcp_poll and poll_at)    11.5%
+     Stack::poll_at (tcp_poll_at, every socket)        11.4%
+     TcpSocket::next_segment (via tcp_after)            9.1%
+     tcp_listen_input (counts the listener's children
+       by scanning every socket, per SYN)               8.7%
+     the Vec<Handle> tcp_poll collects each turn         3.7%
+     TcpSocket::on_timer                                 3.7%
+     Slab::insert (finds a free slot by scanning)        3.5%
+   10,352 executor turns in 20 s: about 2 ms per turn.
+
+The patch (churn.patch, against code/rnet as of 2026-11-30)
+
+Three changes, none of them in behaviour:
+ - socket.rs: Slab keeps a free list and a live count, so insert and len
+   are O(1) (they were O(slots)).
+ - tcp/mod.rs + stack/tcp.rs: Tcp::children counts each listener's
+   unaccepted connections (half-open or established), kept when a child
+   is created (tcp_listen_input, tcp_cookie_ack), accepted (tcp_accept)
+   or freed (tcp_reap); tcp_listen_input reads it instead of scanning.
+ - stack/tcp.rs tcp_poll: a socket with no due timer (poll_at() after
+   now), nothing to send (!output_ready(Mode::Poll)), no ISS to set and
+   no transition to report is skipped; tcp_after would find nothing for
+   it either.
+
+Tested on a copy of rnet outside the shared tree (try-patch.sh, tcp4):
+every rnet test passes (results/raw/ch16-churn-patched.txt, 16 test
+binaries, the same counts as the unpatched tree of that hour), and the
+churn load gives 3,413 connections/s at p50 2.18 ms (unpatched: 2,199 to
+2,313 at 3.0 to 3.1 ms), with 13,165 sockets in TIME-WAIT at the end:
+about +50%, still a third of nginx.
+
+What the patch does not fix, and what would
+
+tcp_poll still collects and visits every handle each turn, and calls
+output_ready on each; tcp_poll_at (called after every transmit) calls
+output_ready and poll_at on every socket. Both are O(sockets) per turn.
+The structural fix is to visit only sockets with work:
+ - a timer queue (BTreeMap<(Instant, Handle)> or a wheel) for the
+   sockets' deadlines, updated when a socket's poll_at changes, so
+   tcp_poll_at is its first entry and tcp_poll pops due ones;
+ - a "ready" list, filled where a socket can gain output: the socket
+   calls (send, shutdown, close, connect) and the receive path (which
+   already marks events for the executor: tcp_event);
+ - TIME-WAIT out of the main table, Linux-style: a small entry (4-tuple,
+   snd_nxt, rcv_nxt, ts_recent, deadline) in its own map and deadline
+   queue, with a cap like tcp_max_tw_buckets; what it must still do is
+   answer a retransmitted FIN with an ACK, a SYN with tw_reuse's check,
+   anything else with the RFC 9293 3.10.7.4 rules.
+smoltcp has the same shape as rnet today (Interface::poll walks every
+socket in its SocketSet), sized for embedded socket counts.
+
+This belongs to stack/tcp.rs and tcp/ (chapter 17's code) and socket.rs.
+Chapter 16's churn numbers (phase 2) depend on which of these lands
+before the measuring runs; rginx needs nothing else from the stack.
+
+The second patch: fair.patch (on top of churn.patch)
+
+warstories-ch16.md story 3; results/raw/ch16-fair-patched.txt. tcp_poll
+walks the sockets in table order every turn and each sends until the
+device's queue is full, so with many connections that all have data the
+first sockets fill the queue every turn and the later ones wait: with 50
+connections fetching 16 KiB files from rginx on tap0, p99 1.09 to 1.39 s
+and up to 27 wrk timeouts in 10 s, with not one segment retransmitted.
+The patch starts each walk at the first socket that found the queue full
+in the last one (Tcp::poll_next). Same load, three rounds: p99 4.5 to 5.4
+ms, no timeouts, the same throughput (12,829 to 13,054 responses/s); the
+median rises from 1.6 to 3.7 ms, which is the fair share (50 connections
+/ 13,000 responses/s). 1 MiB files: p99 0.30-0.92 s and 0-9 timeouts
+before, 0.42 s and none after (p50 215 ms = 50 MiB at the TAP's 233 MB/s).
+All rnet tests pass on the patched copy (16 test binaries). This is the
+"second half of the fix" chapter 13 proposed with RX_BATCH 256.
+
+Both patches apply to the tree as of 2026-11-30 02:20 UTC (checked with
+patch --dry-run after the other changes of the day).
+
+Files: churn.patch, try-patch.sh, fair.patch, try-fair.sh (usage: sh
+try-fair.sh [ROUNDS]; builds ~/lead-rnet-ch16-fair with both patches,
+runs the tests and bigfiles.sh unpatched and patched in turn); try-patch.sh
+(usage: sh try-patch.sh [SECS]
+[MAX-SOCKETS...]; builds ~/lead-rnet-ch16, runs the tests and churn.sh).
+
+APPLIED 2026-11-30: churn.patch, then fair.patch, in rnet
+(check.sh green on tcp1). One change to churn.patch: tcp_poll does not
+count a CLOSED socket nobody holds as idle, so tcp_after still frees it
+(tcp_abort on a connection the peer had reset leaves such a socket, and the
+idle skip would have kept it in the table for ever). Second change, found by
+chapter 18's seeds (rsim --seeds 1..20000: 7 hung, seed 4889 the first): a
+socket whose application queued data into a zero window, with nothing in
+flight, had no timer due and nothing to send, so the idle skip passed over
+it and the output pass that arms the persist timer never ran; the window
+update was lost and the connection hung. TcpSocket::persist_unarmed() now
+keeps such a socket out of the idle skip (test seed_4889_probes_a_zero_window
+in tests/ch18_sim.rs); all 40,000 seeds pass again.
+
+Phase 1.5 (2026-11-30): the structural fix, done in rnet
+---------------------------------------------------------
+tcp/timewait.rs (TIME-WAIT in its own capped table, after Linux's
+inet_timewait_sock) and, in stack/tcp.rs, a ready set and a deadline
+index so that tcp_poll and tcp_poll_at no longer walk every socket.
+Results and checks: warstories-ch16.md story 4. Churn on TAP: 17,432
+connections/s (phase 1: 2,293; nginx on the same VM 10,754).

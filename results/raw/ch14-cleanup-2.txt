@@ -1,0 +1,14 @@
+# From the Mac, 2026-11-30 01:20 UTC: after the second session
+$ ./down.sh tcp-n2
+$ ./alias-ip.sh tcp3 remove   (tcp3: ethtool -L ens4 combined 2, ip_aliases line removed, agent restarted)
+$ gcloud compute instances list
+NAME  ZONE           MACHINE_TYPE   PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP     STATUS
+tcp1  us-central1-a  e2-standard-2               10.128.0.43  34.60.210.202   RUNNING
+tcp2  us-central1-a  e2-standard-2               10.128.0.44  34.59.237.145   RUNNING
+tcp3  us-central1-a  e2-standard-2               10.128.0.47  35.253.185.212  RUNNING
+tcp4  us-central1-a  e2-standard-2               10.128.0.46  136.112.29.196  RUNNING
+$ gcloud compute firewall-rules list --format="value(name)"
+default-allow-icmp
+default-allow-internal
+default-allow-rdp
+default-allow-ssh

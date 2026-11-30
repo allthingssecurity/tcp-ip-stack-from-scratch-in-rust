@@ -1,0 +1,51 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 17:28 UTC
+-- rhttpd --tcp nagle=on,delayed_ack=40ms; h2load --h1 -n 20000 -c 10 -m 16
+finished in 55.39ms, 361102.08 req/s, 45.11MB/s
+status codes: 20000 2xx, 0 3xx, 0 4xx, 0 5xx
+time for request:       85us       739us       419us        85us    74.00%
+rhttpd: 10 connections, 20000 requests
+  arp_requests_answered          1
+-- rhttpd --tcp nagle=off,delayed_ack=40ms; h2load --h1 -n 20000 -c 10 -m 16
+finished in 55.86ms, 358037.95 req/s, 44.73MB/s
+status codes: 20000 2xx, 0 3xx, 0 4xx, 0 5xx
+time for request:       89us      1.13ms       424us        97us    76.67%
+rhttpd: 10 connections, 20000 requests
+  arp_requests_answered          1
+-- rhttpd --tcp nagle=on,delayed_ack=off; h2load --h1 -n 20000 -c 10 -m 16
+finished in 55.83ms, 358230.34 req/s, 44.75MB/s
+status codes: 20000 2xx, 0 3xx, 0 4xx, 0 5xx
+time for request:       79us       829us       426us        79us    75.31%
+rhttpd: 10 connections, 20000 requests
+  arp_requests_answered          1
+-- rhttpd --tcp nagle=off,delayed_ack=off; h2load --h1 -n 20000 -c 10 -m 16
+finished in 54.67ms, 365831.35 req/s, 45.70MB/s
+status codes: 20000 2xx, 0 3xx, 0 4xx, 0 5xx
+time for request:       80us       730us       418us        75us    75.68%
+rhttpd: 10 connections, 20000 requests
+  arp_requests_answered          1
+-- rhttpd --tcp nagle=on; pipecheck.py 10.0.0.2 2000 10 16
+10 connections x 2000 requests, 16 in flight: 20000 responses parsed, 0 bytes left over, 11 reads ended inside a status line
+rhttpd: 10 connections, 20000 requests
+-- rhttpd --tcp nagle=off; pipecheck.py 10.0.0.2 2000 10 16
+10 connections x 2000 requests, 16 in flight: 20000 responses parsed, 0 bytes left over, 17 reads ended inside a status line
+rhttpd: 10 connections, 20000 requests
+-- one connection, 64 requests 16 deep, 10 runs; --tcp nagle=off,delayed_ack=40ms
+1.40ms, 1.26ms, 1.26ms, 1.20ms, 1.32ms, 1.21ms, 1.19ms, 1.24ms, 1.22ms, 1.22ms, 
+-- one connection, 64 requests 16 deep, 10 runs; --tcp nagle=on,delayed_ack=40ms
+42.47ms, 1.58ms, 1.54ms, 1.58ms, 42.31ms, 42.52ms, 1.43ms, 42.82ms, 1.56ms, 1.31ms, 
+-- gaps over 30 ms in the capture, with the segment before each
+ 00:00:00.000038 IP 10.0.0.2.80 > 10.0.0.1.55854: Flags [P.], seq 1693743969:1693745410, ack 1868280532, win 2039, options [nop,nop,TS val 202998174 e
+ 00:00:00.040343 IP 10.0.0.1.55854 > 10.0.0.2.80: Flags [.], ack 1693745410, win 83, options [nop,nop,TS val 3417906093 ecr 202998174], length 0
+ 00:00:00.000042 IP 10.0.0.2.80 > 10.0.0.1.55898: Flags [P.], seq 3321347023:3321348464, ack 2985190006, win 2039, options [nop,nop,TS val 4103749899 
+ 00:00:00.040361 IP 10.0.0.1.55898 > 10.0.0.2.80: Flags [.], ack 3321348464, win 83, options [nop,nop,TS val 801823850 ecr 4103749899], length 0
+ 00:00:00.000049 IP 10.0.0.2.80 > 10.0.0.1.55902: Flags [P.], seq 2165066482:2165067923, ack 950787331, win 2039, options [nop,nop,TS val 1062220692 e
+ 00:00:00.040490 IP 10.0.0.1.55902 > 10.0.0.2.80: Flags [.], ack 2165067923, win 83, options [nop,nop,TS val 1712679083 ecr 1062220692], length 0
+ 00:00:00.000034 IP 10.0.0.2.80 > 10.0.0.1.55920: Flags [P.], seq 2445798757:2445800198, ack 736132706, win 2039, options [nop,nop,TS val 65943951 ecr
+ 00:00:00.040688 IP 10.0.0.1.55920 > 10.0.0.2.80: Flags [.], ack 2445800198, win 83, options [nop,nop,TS val 4139259556 ecr 65943951], length 0
+-- h2load's status counter: 100 requests, status line in two pieces
+cut after 14 bytes: b'HTTP/1.1 200 O'
+requests: 100 total, 100 started, 100 done, 100 succeeded, 0 failed, 0 errored, 0 timeout
+status codes: 200 2xx, 0 3xx, 0 4xx, 0 5xx
+cut after 10 bytes: b'HTTP/1.1 2'
+requests: 100 total, 100 started, 100 done, 100 succeeded, 0 failed, 0 errored, 0 timeout
+status codes: 100 2xx, 0 3xx, 0 4xx, 0 5xx

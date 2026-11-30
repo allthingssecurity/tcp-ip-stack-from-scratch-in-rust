@@ -1,0 +1,20 @@
+--- a/src/stack/tcp.rs	2026-11-30 06:26:00
++++ b/src/stack/tcp.rs	2026-11-30 06:26:00
+@@ -48,7 +48,16 @@
+         };
+         let local = SocketAddrV4::new(ip.dst, h.dst_port);
+         let remote = SocketAddrV4::new(ip.src, h.src_port);
+-        if let Some(&hd) = self.tcp.conns.get(&(local, remote)) {
++        // RFC 9293 3.10.7.1: a CLOSED connection has no TCB, even while
++        // the application still holds the handle (a RST ended it): the
++        // segment goes to the listener or draws a RST, as in Linux,
++        // which unhashes the socket when it is reset (tcp_done).
++        let live = |hd: &Handle| {
++            self.tcp.sockets.get(*hd).is_some_and(|s| s.state != State::Closed)
++        };
++        if let Some(&hd) =
++            self.tcp.conns.get(&(local, remote)).filter(|hd| live(hd))
++        {
+             // RFC 9293 MAY-2, RFC 6191: a new SYN may end TIME-WAIT early
+             // and start the next connection, with an ISS beyond anything
+             // the old one used (chapter 10).

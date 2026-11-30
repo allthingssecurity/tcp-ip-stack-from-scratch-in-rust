@@ -1,0 +1,40 @@
+--- a/src/tcp/tcb.rs
++++ b/src/tcp/tcb.rs
+@@ -1999,7 +1999,10 @@
+         let again = self.again_seq();
+         let (seq, limit, rescue) = match (again, self.rtx_seq()) {
+             (Some(s), _) => {
+-                let e = self.rtx_again.iter().find(|r| s.lt(r.1)).map(|r| r.1);
++                // The range that holds `s`: the queue is in the order the
++                // losses were found, not in sequence order.
++                let holds = |r: &&(Seq, Seq)| r.0.le(s) && s.lt(r.1);
++                let e = self.rtx_again.iter().find(holds).map(|r| r.1);
+                 (s, stop(s, e.unwrap_or(s)), false)
+             }
+             (None, Some(s)) => (s, stop(s, self.rtx_end), false),
+@@ -2031,16 +2034,17 @@
+             self.rescue_rxt = Some(self.recover);
+             stats.tcp_rescue_retransmits += 1;
+         } else if again.is_some() {
+-            // Off the queue of lost retransmissions; the rest of a range
+-            // stays at its front.
+-            while let Some(&(_, e)) = self.rtx_again.front() {
+-                if e.le(end) {
+-                    self.rtx_again.pop_front();
+-                } else {
+-                    self.rtx_again[0].0 = end.max(self.rtx_again[0].0);
+-                    break;
++            // Off the queue of lost retransmissions: trim the range that
++            // was sent from the entry that holds it, wherever it is in the
++            // queue. Trimming only the front left an entry further back
++            // unchanged, and the segment at SND.UNA went again and again
++            // in the same instant (warstories-ch18.md).
++            for r in self.rtx_again.iter_mut() {
++                if r.0.le(seq) && seq.lt(r.1) {
++                    r.0 = end.min(r.1);
+                 }
+             }
++            self.rtx_again.retain(|r| r.0.lt(r.1));
+         } else {
+             self.rtx_next = end;
+         }

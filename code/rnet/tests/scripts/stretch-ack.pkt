@@ -1,0 +1,15 @@
+# Slow start against a receiver that acknowledges ten segments with one
+# ACK (GRO does that, chapter 11). The window must grow by everything
+# acknowledged (Linux's tcp_slow_start): ten segments, then twenty.
+%option sack=off,timestamps=off,cc=reno
+0      listen 8080
++0     < S 0:0(0) win 65535 <mss 1460,nop,wscale 7>
++0     > S. 0:0(0) ack 1 <mss 1460,nop,wscale *>
++0.01  < . 1:1(0) ack 1 win 2000
++0     accept
++0     write 45000
+# The initial window: ten segments (RFC 6928).
++0     > data 1:14601
++0.01  < . 1:1(0) ack 14601 win 2000
+# One ACK for all ten: twenty more.
++0     > data 14601:43801

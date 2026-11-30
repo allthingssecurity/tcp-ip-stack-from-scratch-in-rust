@@ -1,0 +1,9 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:17 UTC
+== clean build, aya-ebpf 0.2.1 + aya 0.14.0, Ubuntu rustc 1.97.1 + RUSTC_BOOTSTRAP=1 (first build incl. crates.io fetch was 107.5 s)
+-rw-rw-r-- 2 user user   85816 Nov 29 12:16 target-ebpf/bpfel-unknown-none/release/xsk-steer
+-rwxrwxr-x 2 user user 1673336 Nov 29 12:16 target/release/xsk
+clean build (registry cached): 107.24 s wall, 895328 KB max RSS
+BUILD-EXIT 0
+== C twin
+-rw-rw-r-- 1 user user 8720 Nov 29 12:17 steer.o
+clang: 0.04 s

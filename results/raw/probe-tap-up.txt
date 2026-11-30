@@ -1,0 +1,16 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 12:33 UTC
+$ sh tap-up.sh
+link/ether 02:00:00:00:00:01
+tun type tap pi off vnet_hdr off persist on user user
+    inet 10.0.0.1/24 scope global tap0
+attached to tap0
+  42 bytes 02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff type 0x0806  ARP op 1: who has 10.0.0.2? tell 10.0.0.1
+     ff ff ff ff ff ff 02 00 00 00 00 01 08 06 00 01 08 00 06 04 00 01 02 00 00 00 00 01 0a 00 00 01 00 00 00 00 00 00 0a 00 00 02
+  42 bytes 02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff type 0x0806  ARP op 1: who has 10.0.0.2? tell 10.0.0.1
+     ff ff ff ff ff ff 02 00 00 00 00 01 08 06 00 01 08 00 06 04 00 01 02 00 00 00 00 01 0a 00 00 01 00 00 00 00 00 00 0a 00 00 02
+    link/ether 02:00:00:00:00:01 brd ff:ff:ff:ff:ff:ff
+== tools
+h2load nghttp2/1.59.0
+wrk debian/4.1.0-4build2 [epoll] Copyright (C) 2012 Will Glozer
+hping3 version 3.0.0-alpha-2 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $)
+(no packetdrill, wrk2 or cargo-fuzz binaries)

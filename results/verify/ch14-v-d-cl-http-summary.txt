@@ -1,0 +1,35 @@
+# chapter 14 HTTP benchmark, tag vde2: median (min-max) of the rounds; server CPU = busy share summed over its CPUs
+
+== c1
+mode      n requests/s                   p50 us                 p99 us                 server CPUs          us/request           cpu0 softirq   client CPUs
+copy      1 5,082                        174                    420                    0.142                27.85                0%             0.10
+nginx     1 4,774                        189                    418                    0.163                34.09                1%             0.11
+kernel    1 5,090                        177                    404                    0.120                23.64                0%             0.12
+
+== c50
+mode      n requests/s                   p50 us                 p99 us                 server CPUs          us/request           cpu0 softirq   client CPUs
+copy      1 154,878                      248                    603                    1.006                6.49                 7%             1.75
+nginx     1 84,746                       574                    812                    1.060                12.51                5%             1.31
+kernel    1 72,612                       628                    1,830                  1.069                14.72                6%             1.21
+
+== c50-16k
+mode      n requests/s                   p50 us                 p99 us                 server CPUs          us/request           cpu0 softirq   client CPUs
+copy      1 22,052                       2,230                  2,860                  1.017                46.13                2%             0.88
+nginx     1 29,835                       1,630                  3,240                  0.941                31.54                3%             1.17
+kernel    1 30,224                       1,640                  2,130                  0.761                25.19                4%             1.03
+
+== idle: server CPUs busy after the loads (background)
+copy     0.008
+nginx    0.007
+kernel   0.008
+
+== per round (mode load round: requests/s, server CPUs, us/request, per-CPU busy/softirq)
+copy c1 1: 5082.22 rps, 0.142, 27.85 us, cpu0=1%/0% cpu1=13%/1%
+copy c50 1: 154878.22 rps, 1.006, 6.49 us, cpu0=8%/7% cpu1=92%/5%
+copy c50-16k 1: 22051.99 rps, 1.017, 46.13 us, cpu0=3%/2% cpu1=99%/4%
+nginx c1 1: 4774.33 rps, 0.163, 34.09 us, cpu0=1%/1% cpu1=15%/0%
+nginx c50 1: 84745.51 rps, 1.060, 12.51 us, cpu0=6%/5% cpu1=100%/2%
+nginx c50-16k 1: 29835.0 rps, 0.941, 31.54 us, cpu0=5%/3% cpu1=90%/2%
+kernel c1 1: 5089.61 rps, 0.120, 23.64 us, cpu0=1%/0% cpu1=11%/0%
+kernel c50 1: 72612.33 rps, 1.069, 14.72 us, cpu0=7%/6% cpu1=100%/2%
+kernel c50-16k 1: 30224.25 rps, 0.761, 25.19 us, cpu0=5%/4% cpu1=71%/2%

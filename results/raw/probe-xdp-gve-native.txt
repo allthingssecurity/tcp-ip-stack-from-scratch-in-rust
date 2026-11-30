@@ -1,0 +1,40 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 11:46 UTC
+== driver: gve, mtu 1460
+Channel parameters for ens4:
+Pre-set maximums:
+RX:		2
+TX:		2
+Other:		n/a
+Combined:	n/a
+Current hardware settings:
+RX:		2
+TX:		2
+Other:		n/a
+Combined:	n/a
+== native attach as configured
+Error: gve: XDP load failed: The number of configured RX queues should be equal to the number of configured TX queues and the number of configured RX/TX queues should be less than or equal to half the maximum number of RX/TX queues.
+== gve: ethtool -L ens4 rx 1 tx 1 (max 2)
+exit 0
+Current hardware settings:
+RX:		1
+TX:		1
+Other:		n/a
+Combined:	n/a
+== native attach after the change
+attached
+xdp qdisc mq state UP mode DEFAULT group default qlen 1000
+prog/xdp id 127 name xdp_pass tag 614b434cd8324ecc jited load_time 541849846360 created_by_uid 0 btf_id 61 
+detached: 0 programs left
+NET: Registered PF_ALG protocol family
+gve 0000:00:04.0 ens4: XDP load failed: The number of configured RX queues 2 should be equal to the number of configured TX queues 2 and the number of configured RX/TX queues should be less than or equal to half the maximum number of RX/TX queues 2.
+gve 0000:00:04.0 ens4: Device link is up.
+gve 0000:00:04.0 ens4: Device link is up.
+gve 0000:00:04.0 ens4: Device link is up.
+DONE
+== after
+Current hardware settings:
+RX:		1
+TX:		1
+Other:		n/a
+Combined:	n/a
+2: ens4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1460 qdisc mq state UP mode DEFAULT group default qlen 1000

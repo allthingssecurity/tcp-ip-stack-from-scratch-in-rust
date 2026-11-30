@@ -1,0 +1,45 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:11 UTC
+patching file src/run.rs
+20:pub const RX_BATCH: usize = 256;
+-- wrk -t1 -c50 -d10s http://10.0.0.2/16k, tap0 txqueuelen 1000
+tap0 before: kernel rx 0 frames, dropped 0; kernel tx 0 frames, dropped 0
+  130146 requests in 10.00s, 2.00GB read
+  Socket errors: connect 0, read 0, write 0, timeout 14
+Requests/sec:  13012.50
+Transfer/sec:    204.82MB
+tap0 after: kernel rx 1562396 frames, dropped 0; kernel tx 623156 frames, dropped 0
+kernel drop reasons (kfree_skb):
+  none
+rhttpd: 51 connections, 130195 requests
+  ip_tx                    1562395
+  tcp_tx                   1562395
+  tcp_tx_queue_full         178271
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m, tap0 txqueuelen 1000
+tap0 before: kernel rx 1562396 frames, dropped 0; kernel tx 623156 frames, dropped 0
+  2053 requests in 10.00s, 2.01GB read
+  Socket errors: connect 0, read 0, write 0, timeout 1
+Requests/sec:    205.26
+Transfer/sec:    205.75MB
+tap0 after: kernel rx 3063116 frames, dropped 0; kernel tx 1243957 frames, dropped 0
+kernel drop reasons (kfree_skb):
+@other_reason[31]: 28
+@other_reason[3]: 1332
+rhttpd: 51 connections, 2103 requests
+  ip_tx                    1500719
+  tcp_tx                   1500719
+  tcp_tx_queue_full         374762
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m, tap0 txqueuelen 10000
+tap0 before: kernel rx 3063116 frames, dropped 0; kernel tx 1243957 frames, dropped 0
+  2120 requests in 10.00s, 2.08GB read
+  Socket errors: connect 0, read 0, write 0, timeout 3
+Requests/sec:    211.97
+Transfer/sec:    212.54MB
+tap0 after: kernel rx 4614103 frames, dropped 0; kernel tx 1890389 frames, dropped 0
+kernel drop reasons (kfree_skb):
+@other_reason[47]: 1
+@other_reason[31]: 17
+@other_reason[3]: 1577
+rhttpd: 51 connections, 2170 requests
+  ip_tx                    1550986
+  tcp_tx                   1550986
+  tcp_tx_queue_full         390343

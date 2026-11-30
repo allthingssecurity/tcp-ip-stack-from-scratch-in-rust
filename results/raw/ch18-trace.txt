@@ -1,0 +1,37 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 02:00 UTC
+== seed 6: the FIN behind data (war story 1)
+seed 6:
+  A: sack=1 ts=1 ws=off nagle=0 delack=40ms cc=none rbuf=65535 sbuf=65536 mss=1000 rto_min=1000ms | send 50000 B in <=536 B, read <=1460 B pause 20ms
+  B: sack=1 ts=0 ws=7 nagle=1 delack=40ms cc=cubic rbuf=8192 sbuf=4096 mss=536 rto_min=200ms | send 0 B in <=1 B, read <=65536 B pause 20ms
+  wire: delay 30000 us, loss 2.00% dup 0.50% reorder 1.00% (up to 61000 us) corrupt 2.00%, queue 256, early write 1, accept after 50 ms, server waits for EOF 0
+seed 6: FAIL not finished after 900 s of virtual time: A queued 50000 of 50000 and read 0 of 0; B queued 0 of 0 and read 8192 of 50000
+  A: SND.UNA 3665742929 SND.NXT 3665742929 RCV.NXT 327640898 | CLOSING 10.0.0.1:52696 10.0.0.2:7 rto:1000 backoff:0 rtt:80.618/35.226 mss:536 snd_wnd:8040 rcv_wnd:64999 unacked:0 segs_out:18 segs_in:10 retrans:0 timeouts:0 fast_re
+  B: SND.UNA 327640898 SND.NXT 327640898 RCV.NXT 3665742929 | FIN-WAIT-2 10.0.0.2:7 10.0.0.1:52696 rto:200 backoff:0 rtt:63.267/29.034 mss:536 snd_wnd:64999 rcv_wnd:8040 unacked:0 segs_out:10 segs_in:17 retrans:0 timeouts:0 fast_r
+  last 30 frames:
+== seed 17 --server-waits: the window that slides (war story 2)
+seed 17: FAIL t=0.059629: 0.059579 A>B IP 10.0.0.1.51978 > 10.0.0.2.7: Flags [.], seq 4059603228:4059603740, ack 1625246781, win 30076, options [nop,nop,TS val 479816146 ecr 1271964543], length 512
+  breaks: segment ends at 4059603740, beyond the peer's window edge 4059603228
+  A: SND.UNA 4059601692 SND.NXT 4059603740 RCV.NXT 1625247789 | FIN-WAIT-1 10.0.0.1:51978 10.0.0.2:7 wscale:7,2 rto:200 backoff:0 rtt:0.151/0.091 mss:524 snd_wnd:1536 rcv_wnd:119296 unacked:2048 segs_
+RX 0.059379 to A: Flags [.], seq 1625246269:1625246781, ack 4059601180, win 16, options [nop,nop,TS val 1271964543 ecr 479816146,nop,nop,sack 1 {40596
+RX 0.059478 to A: Flags [.], ack 4059600272, win 3, options [nop,nop,TS val 1271964543 ecr 479816146], length 0
+RX 0.059479 to A: Flags [.], seq 1625244185:1625244689, ack 4059601180, win 16, options [nop,nop,TS val 1271964543 ecr 479816146,nop,nop,sack 2 {40596
+RX 0.059579 to A: Flags [.], seq 1625244689:1625244709, ack 4059601692, win 12, options [nop,nop,TS val 1271964543 ecr 479816146,nop,nop,sack 2 {40596
+RX 0.059579 to A: Flags [.], seq 1625246781:1625247285, ack 4059601692, win 12, options [nop,nop,TS val 1271964543 ecr 479816146,nop,nop,sack 2 {40596
+RX 0.059579 to A: Flags [.], seq 1625247285:1625247789, ack 4059601692, win 12, options [nop,nop,TS val 1271964543 ecr 479816146,nop,nop,sack 2 {40596
+== seed 14101: one segment, again and again (war story 4)
+seed 14101: FAIL t=1.001108: 100000 frames and steps without time moving
+  A: SND.UNA 973427267 SND.NXT 973492399 RCV.NXT 4237492846 | ESTABLISHED 10.0.0.1:52007 10.0.0.2:7 wscale:7,7 rto:200 backoff:0 rtt:1.000/0.015 mss:524 snd_wnd:4194304 rcv_wnd:1536 unacked:65132 segs
+99871 copies of seq 973427267:973427279 so far
+    1.001108 A>B IP 10.0.0.1.52007 > 10.0.0.2.7: Flags [.], seq 973427267:973427279, ack 4237492846, win 12, options [nop,nop,TS val 3472208999 ecr 1342969926,nop,nop,sack 1 {4237493350:4237494350}], length 12
+== seed 14678: each lost ACK lengthens the RTO (war story 5)
+seed 14678: FAIL not finished after 900 s of virtual time: A queued 141656 of 300000 and read 50000 of 50000; B queued 50000 of 50000 and read 137560 of 300000
+  A: SND.UNA 1356279395 SND.NXT 1356280843 RCV.NXT 1035988177 | CLOSE-WAIT 10.0.0.1:53852 10.0.0.2:7 wscale:2,2 rto:60000 backoff:0 rtt:16859.002/32322.641 mss:1448 snd_wnd:2048 rcv_wnd:64932 unacked:
+1.680000 srtt Some(61.868ms) rttvar 3.696ms rto 1s
+2.740000 srtt Some(186.635ms) rttvar 252.305ms rto 1.195855s
+9.980000 srtt Some(884.233ms) rttvar 1.605738s rto 7.307185s
+78.548731 srtt Some(7.611967s) rttvar 13.51076s rto 60s
+1.680000 A>B IP 10.0.0.1.53852 > 10.0.0.2.7: Flags [.], seq 1356179483:1356180931, ack 1035988177, win 16233, options [nop,nop,TS val 3652196209 ecr 4039686494], length 1448
+1.710000 B>A IP 10.0.0.2.7 > 10.0.0.1.53852: Flags [.], ack 1356180931, win 512, options [nop,nop,TS val 4039686554 ecr 3652196209], length 0 [dropped]
+2.680000 A>B IP 10.0.0.1.53852 > 10.0.0.2.7: Flags [.], seq 1356179483:1356180931, ack 1035988177, win 16233, options [nop,nop,TS val 3652197209 ecr 4039686494], length 1448
+2.710000 B>A IP 10.0.0.2.7 > 10.0.0.1.53852: Flags [.], ack 1356180931, win 512, options [nop,nop,TS val 4039687554 ecr 3652196209], length 0
+2.740000 A>B IP 10.0.0.1.53852 > 10.0.0.2.7: Flags [.], seq 1356180931:1356182379, ack 1035988177, win 16233, options [nop,nop,TS val 3652197269 ecr 4039687554], length 1448

@@ -1,0 +1,47 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:53 UTC
+[   0.000] server: listening on 5001, mode echo
+
+$ ip netns exec a reftool.py connect 10.0.3.2 5001 hold 1 --ss=a,b
+[   0.001] client: connected in 0.154 ms
+[   0.503] server: accepted 10.0.3.1:37522
+[   0.009] ss -tino in a (after connect):
+State Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+ESTAB 0      0           10.0.3.1:37522     10.0.3.2:5001
+	 ts sack cubic wscale:10,10 rto:201 rtt:0.045/0.022 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:10 bytes_acked:1 segs_out:2 segs_in:1 send 2574222222bps lastsnd:5 lastrcv:5 lastack:5 pacing_rate 5148444440bps delivered:1 app_limited rcv_space:14480 rcv_ssthresh:64088 minrtt:0.045 snd_wnd:65160
+[   0.016] ss -tino in b (after connect):
+State Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+ESTAB 0      0           10.0.3.2:5001     10.0.3.1:37522
+	 ts sack cubic wscale:10,10 rto:201 rtt:0.026/0.013 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:10 segs_in:2 send 4455384615bps lastsnd:13 lastrcv:13 lastack:13 pacing_rate 8910769224bps delivered:1 app_limited rcv_space:14480 rcv_ssthresh:64088 minrtt:0.026 snd_wnd:64512
+[   0.017] client: echo b'hello'
+[   0.024] ss -tino in a (established, 5 bytes each way):
+State Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+ESTAB 0      0           10.0.3.1:37522     10.0.3.2:5001
+	 ts sack cubic wscale:10,10 rto:201 rtt:0.047/0.021 ato:40 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:10 bytes_sent:5 bytes_acked:6 bytes_received:5 segs_out:4 segs_in:3 data_segs_out:1 data_segs_in:1 send 2464680851bps lastsnd:4 lastrcv:4 lastack:4 pacing_rate 4903280416bps delivery_rate 183873008bps delivered:2 app_limited rcv_space:14480 rcv_ssthresh:64088 minrtt:0.045 snd_wnd:65536
+[   0.032] ss -tino in b (established, 5 bytes each way):
+State Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+ESTAB 0      0           10.0.3.2:5001     10.0.3.1:37522
+	 ts sack cubic wscale:10,10 rto:201 rtt:0.025/0.01 ato:40 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:10 bytes_sent:5 bytes_acked:5 bytes_received:5 segs_out:2 segs_in:4 data_segs_out:1 data_segs_in:1 send 4633600000bps lastsnd:12 lastrcv:12 lastack:12 pacing_rate 9085490192bps delivery_rate 526545448bps delivered:2 app_limited rcv_space:14480 rcv_ssthresh:64088 minrtt:0.022 snd_wnd:64512
+[   1.534] server: EOF
+[   1.032] client: closed
+[   1.534] server: closed
+
+$ tcpdump -n -tt -r a-handshake.pcap
+1795956810.234232 IP 10.0.3.1.37522 > 10.0.3.2.5001: Flags [S], seq 2657094779, win 64240, options [mss 1460,sackOK,TS val 1516977523 ecr 0,nop,wscale 10], length 0
+1795956810.234262 IP 10.0.3.2.5001 > 10.0.3.1.37522: Flags [S.], seq 3860784876, ack 2657094780, win 65160, options [mss 1460,sackOK,TS val 4212554001 ecr 1516977523,nop,wscale 10], length 0
+1795956810.234276 IP 10.0.3.1.37522 > 10.0.3.2.5001: Flags [.], ack 1, win 63, options [nop,nop,TS val 1516977523 ecr 4212554001], length 0
+1795956810.250445 IP 10.0.3.1.37522 > 10.0.3.2.5001: Flags [P.], seq 1:6, ack 1, win 63, options [nop,nop,TS val 1516977539 ecr 4212554001], length 5
+1795956810.250478 IP 10.0.3.2.5001 > 10.0.3.1.37522: Flags [.], ack 6, win 64, options [nop,nop,TS val 4212554017 ecr 1516977539], length 0
+1795956810.250523 IP 10.0.3.2.5001 > 10.0.3.1.37522: Flags [P.], seq 1:6, ack 6, win 64, options [nop,nop,TS val 4212554017 ecr 1516977539], length 5
+1795956810.250535 IP 10.0.3.1.37522 > 10.0.3.2.5001: Flags [.], ack 6, win 63, options [nop,nop,TS val 1516977539 ecr 4212554017], length 0
+1795956811.265951 IP 10.0.3.1.37522 > 10.0.3.2.5001: Flags [F.], seq 6, ack 6, win 63, options [nop,nop,TS val 1516978555 ecr 4212554017], length 0
+1795956811.266131 IP 10.0.3.2.5001 > 10.0.3.1.37522: Flags [F.], seq 6, ack 7, win 64, options [nop,nop,TS val 4212555033 ecr 1516978555], length 0
+1795956811.266144 IP 10.0.3.1.37522 > 10.0.3.2.5001: Flags [.], ack 7, win 63, options [nop,nop,TS val 1516978555 ecr 4212555033], length 0
+  (tcpdump) 10 packets captured
+  (tcpdump) 10 packets received by filter
+  (tcpdump) 0 packets dropped by kernel
+
+$ tcpdump -n -tt -v -r a-handshake.pcap (the SYN and SYN-ACK in full)
+1795956810.234232 IP (tos 0x0, ttl 64, id 40081, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.3.1.37522 > 10.0.3.2.5001: Flags [S], cksum 0x4a34 (correct), seq 2657094779, win 64240, options [mss 1460,sackOK,TS val 1516977523 ecr 0,nop,wscale 10], length 0
+1795956810.234262 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.3.2.5001 > 10.0.3.1.37522: Flags [S.], cksum 0x0557 (correct), seq 3860784876, ack 2657094780, win 65160, options [mss 1460,sackOK,TS val 4212554001 ecr 1516977523,nop,wscale 10], length 0

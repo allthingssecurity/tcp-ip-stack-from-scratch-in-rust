@@ -1,0 +1,24 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:54 UTC
+
+$ ip netns exec a reftool.py connect 10.0.3.2 5009 syn
+[   0.000] client: connect failed after 0.000 s: ECONNREFUSED
+
+$ tcpdump -n -tt -r a-closed.pcap
+1795956848.735748 IP 10.0.3.1.51464 > 10.0.3.2.5009: Flags [S], seq 3748741111, win 64240, options [mss 1460,sackOK,TS val 504197832 ecr 0,nop,wscale 10], length 0
+1795956848.735770 IP 10.0.3.2.5009 > 10.0.3.1.51464: Flags [R.], seq 0, ack 3748741112, win 0, length 0
+  (tcpdump) 2 packets captured
+  (tcpdump) 2 packets received by filter
+  (tcpdump) 0 packets dropped by kernel
+
+$ ip netns exec b nstat (counters changed since the start)
+#kernel
+IpInReceives                    1                  0.0
+IpInDelivers                    1                  0.0
+IpOutRequests                   1                  0.0
+IpOutTransmits                  1                  0.0
+TcpInSegs                       1                  0.0
+TcpOutSegs                      1                  0.0
+TcpOutRsts                      1                  0.0
+IpExtInOctets                   60                 0.0
+IpExtOutOctets                  40                 0.0
+IpExtInNoECTPkts                1                  0.0

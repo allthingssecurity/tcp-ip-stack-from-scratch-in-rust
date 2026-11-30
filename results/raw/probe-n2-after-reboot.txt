@@ -1,0 +1,16 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:19 UTC
+ 12:19:55 up 0 min,  1 user,  load average: 0.24, 0.08, 0.03
+== ethtool -l ens4 (was set to 1/1 before the reboot)
+Current hardware settings:
+RX:		2
+TX:		2
+Other:		n/a
+Combined:	n/a
+== ip route show table local (ip_aliases = false)
+local 10.128.0.42 dev ens4 proto kernel scope host src 10.128.0.42 
+local 127.0.0.0/8 dev lo proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo proto kernel scope link src 127.0.0.1 
+== alias still on nic0 in the metadata server
+0
+

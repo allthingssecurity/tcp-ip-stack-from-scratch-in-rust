@@ -1,0 +1,30 @@
+# VM tcp-c3f, c3-standard-8, kernel 7.0.0-1018-gcp, 2026-11-30 11:01 UTC
+== ens3: driver gve, MTU 1460, MAC 42:01:0a:80:0f:c2; gateway 10.128.0.1 at 42:01:0a:80:00:01
+== alias 10.128.15.196; local route: 0 (0: the kernel does not own it)
+Current hardware settings: RX: 3 TX: 3 
+== receive buffers: 2048 bytes; rx-gro-hw: off
+== ethtool -x ens3
+RX flow hash indirection table for ens3 with 3 RX ring(s):
+    0:      0     1     2     0     1     2     0     1
+    8:      2     0     1     2     0     1     2     0
+   16:      1     2     0     1     2     0     1     2
+   24:      0     1     2     0     1     2     0     1
+   32:      2     0     1     2     0     1     2     0
+   40:      1     2     0     1     2     0     1     2
+   48:      0     1     2     0     1     2     0     1
+   56:      2     0     1     2     0     1     2     0
+   64:      1     2     0     1     2     0     1     2
+   72:      0     1     2     0     1     2     0     1
+   80:      2     0     1     2     0     1     2     0
+   88:      1     2     0     1     2     0     1     2
+   96:      0     1     2     0     1     2     0     1
+  104:      2     0     1     2     0     1     2     0
+  112:      1     2     0     1     2     0     1     2
+  120:      0     1     2     0     1     2     0     1
+RSS hash key:
+11:89:6f:5e:4d:3c:2b:1a:22:12:df:bc:9a:78:56:34:33:9b:4e:1b:e8:b4:81:4e:44:24:be:79:35:f1:ac:68:55:ad:2d:d8:82:2d:d8:82
+RSS hash function:
+    toeplitz: on
+    xor: off
+    crc32: off
+== receive queue -> CPU of its interrupt: 0,1,2

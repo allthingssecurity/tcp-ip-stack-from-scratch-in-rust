@@ -1,0 +1,16 @@
+// Count, while wrk runs: nginx's system calls by name, the kernel TCP/IP
+// functions every request passes through, and softirqs by type.
+BEGIN { printf("ready\n"); }
+tracepoint:syscalls:sys_enter_* /comm == "nginx" || comm == "wrk"/ {
+  @sys[comm, probe] = count();
+}
+kprobe:tcp_v4_connect, kprobe:tcp_conn_request, kprobe:inet_csk_accept,
+kprobe:tcp_sendmsg, kprobe:tcp_recvmsg, kprobe:tcp_write_xmit,
+kprobe:__tcp_transmit_skb, kprobe:__ip_queue_xmit, kprobe:__dev_queue_xmit,
+kprobe:veth_xmit, kprobe:net_rx_action,
+kprobe:ip_rcv, kprobe:tcp_v4_rcv, kprobe:tcp_rcv_state_process,
+kprobe:tcp_rcv_established, kprobe:tcp_ack, kprobe:tcp_data_queue,
+kprobe:sock_def_readable, kprobe:ep_poll_callback, kprobe:tcp_close,
+kprobe:tcp_time_wait
+{ @fn[probe] = count(); }
+tracepoint:irq:softirq_entry { @softirq[args.vec] = count(); }

@@ -1,0 +1,17 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 14:53 UTC
+steer attached to ens4 (Driver), frames for 10.128.0.46 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens4
+xsk: ens4 queue 0, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, rings of 2048, need_wakeup
+rping: answering on xsk:ens4:0:zc as 10.128.0.46 (42:01:0a:80:00:2d)
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+xsk counters:
+  fill_ring_now                     2048
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs                8
+ens4: steer attached, target 10.128.0.46
+  redirected to AF_XDP                0
+  passed, not ours                    6
+  passed, no socket                   0
+steer detached from ens4

@@ -1,0 +1,13 @@
+# Simultaneous open with a peer that does not offer window scaling: our
+# SYN crosses the peer's. RFC 7323 2.2: scaling is on only if both SYNs
+# carried the option, so every window after it is unscaled and, with
+# 1000 bytes received, still large (chapter 6: Linux kept its shift).
+%option timestamps=off,sack=off
+0      connect 9001
++0     > S 0:0(0)
++0     < S 0:0(0) win 65535 <mss 1460>
++0     > S. 0:0(0) ack 1
++0     < S. 0:0(0) ack 1 win 65535 <mss 1460>
++0     > . 1:1(0) ack 1
++0     < P. 1:1001(1000) ack 1 win 65535
++0     > . 1:1(0) ack 1001 win 1000~65535

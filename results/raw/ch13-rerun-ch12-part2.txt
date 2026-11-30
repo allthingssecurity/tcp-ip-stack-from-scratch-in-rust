@@ -1,0 +1,69 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:19 UTC
+== 2: four losses in one window, rnet sends 300 kB, 10 ms
+-- sack=on, run 1
+sink: 10.0.0.2:56836 300000 bytes in 0.063 s = 37.9 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796001548.103538000	10.0.0.2	838055314	1448
+1796001548.103541000	10.0.0.2	838058210	1448
+1796001548.103544000	10.0.0.2	838061106	1448
+1796001548.103555000	10.0.0.2	838064002	1448
+-- sack=on, run 2
+sink: 10.0.0.2:59446 300000 bytes in 0.093 s = 25.7 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 -- sack=on, run 3
+sink: 10.0.0.2:54883 300000 bytes in 0.073 s = 33.0 Mbit/s
+retrans:6 timeouts:0 fast_retrans:1  tcp_rescue_retransmits 1
+-- sack=off, run 1
+sink: 10.0.0.2:60154 300000 bytes in 0.095 s = 25.4 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796001553.142183000	10.0.0.2	3294623038	1448
+1796001553.152649000	10.0.0.2	3294625934	1448
+1796001553.162977000	10.0.0.2	3294628830	1448
+1796001553.173381000	10.0.0.2	3294631726	1448
+-- sack=off, run 2
+sink: 10.0.0.2:60550 300000 bytes in 0.093 s = 25.7 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 -- sack=off, run 3
+sink: 10.0.0.2:50343 300000 bytes in 0.093 s = 25.7 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 == 2: four losses in one window, rnet sends 300 kB, 10 ms
+-- sack=on, run 1
+sink: 10.0.0.2:58034 300000 bytes in 0.073 s = 32.7 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 1796001557.511925000	10.0.0.2	2845362360	1448
+1796001557.511929000	10.0.0.2	2845363808	1448
+1796001557.511933000	10.0.0.2	2845365256	1448
+1796001557.511937000	10.0.0.2	2845368152	1448
+1796001557.511942000	10.0.0.2	2845371048	1448
+-- sack=on, run 2
+sink: 10.0.0.2:63333 300000 bytes in 0.073 s = 32.9 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 -- sack=on, run 3
+sink: 10.0.0.2:63319 300000 bytes in 0.073 s = 33.0 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 -- sack=off, run 1
+sink: 10.0.0.2:59444 300000 bytes in 0.095 s = 25.4 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796001561.349553000	10.0.0.2	1287033468	1448
+1796001561.360039000	10.0.0.2	1287036364	1448
+1796001561.370407000	10.0.0.2	1287039260	1448
+1796001561.380781000	10.0.0.2	1287042156	1448
+-- sack=off, run 2
+sink: 10.0.0.2:54946 300000 bytes in 0.093 s = 25.7 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 -- sack=off, run 3
+sink: 10.0.0.2:55828 300000 bytes in 0.094 s = 25.6 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 == 2: four losses in one window, rnet sends 300 kB, 10 ms
+-- sack=on, run 1
+sink: 10.0.0.2:57242 300000 bytes in 0.084 s = 28.6 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 1796001565.787941000	10.0.0.2	4246928552	1448
+1796001565.787944000	10.0.0.2	4246930000	1448
+1796001565.787948000	10.0.0.2	4246931448	1448
+1796001565.787951000	10.0.0.2	4246934344	1448
+1796001565.787955000	10.0.0.2	4246937240	1448
+-- sack=on, run 2
+sink: 10.0.0.2:51140 300000 bytes in 0.073 s = 33.1 Mbit/s
+retrans:6 timeouts:0 fast_retrans:1  tcp_rescue_retransmits 1
+-- sack=on, run 3
+sink: 10.0.0.2:57893 300000 bytes in 0.073 s = 33.0 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 -- sack=off, run 1
+sink: 10.0.0.2:49912 300000 bytes in 0.094 s = 25.5 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796001569.576141000	10.0.0.2	2977029922	1448
+1796001569.586493000	10.0.0.2	2977032818	1448
+1796001569.596830000	10.0.0.2	2977035714	1448
+1796001569.607183000	10.0.0.2	2977038610	1448
+-- sack=off, run 2
+sink: 10.0.0.2:53648 300000 bytes in 0.094 s = 25.7 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 -- sack=off, run 3
+sink: 10.0.0.2:50662 300000 bytes in 0.093 s = 25.7 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 

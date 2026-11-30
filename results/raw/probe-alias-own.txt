@@ -1,0 +1,18 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:00 UTC
+== /etc/default/instance_configs.cfg
+[IpForwarding]
+ip_aliases = false
+== ip route show table local, 60 s after restarting the agent and deleting the route
+local 10.128.0.42 dev ens4 proto kernel scope host src 10.128.0.42 
+local 127.0.0.0/8 dev lo proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo proto kernel scope link src 127.0.0.1 
+== agent log since restart
+Failed to rollback primary nic (left over) config for NetworkManager: error reloading NetworkManager config cache: exec: "nmcli": executable file not found in $PATH
+Unable to roll back config for NetworkManager: error reloading NetworkManager config cache: exec: "nmcli": executable file not found in $PATH
+No NICs to configure, skipping writeNetplanEthernetDropin
+Changing forwarded IPs for 42:01:0a:80:00:2a from ["10.128.0.43"] to [] by removing ["10.128.0.43"]
+Completed adding/removing routes for aliases, forwarded IP and target-instance IPs
+Completed adding/removing routes for aliases, forwarded IP and target-instance IPs
+Getting current interface state and routes
+Currently present IP routes:

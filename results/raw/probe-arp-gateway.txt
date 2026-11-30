@@ -1,0 +1,40 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:35 UTC
+== arping -c 2 -I ens4 10.128.0.1 (the gateway)
+ARPING 10.128.0.1 from 10.128.0.42 ens4
+Unicast reply from 10.128.0.1 [42:01:0A:80:00:01]  1.267ms
+Unicast reply from 10.128.0.1 [42:01:0A:80:00:01]  1.197ms
+Sent 2 probes (1 broadcast(s))
+Received 2 response(s)
+== arping -c 2 -I ens4 10.128.0.41 (another VM in the subnet)
+ARPING 10.128.0.41 from 10.128.0.42 ens4
+Sent 2 probes (2 broadcast(s))
+Received 0 response(s)
+== arping -c 2 -I ens4 10.128.0.44 (tcp-micro1 alias)
+ARPING 10.128.0.44 from 10.128.0.42 ens4
+Sent 2 probes (2 broadcast(s))
+Received 0 response(s)
+== ip neigh
+10.128.0.1 dev ens4 lladdr 42:01:0a:80:00:01 REACHABLE 
+== tcpdump -n -e -tt -i ens4 arp, same period
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on ens4, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+1795955703.782234 42:01:0a:80:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.42 tell 10.128.0.1, length 28
+1795955703.782250 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype ARP (0x0806), length 42: Reply 10.128.0.42 is-at 42:01:0a:80:00:2a, length 28
+1795955709.782143 42:01:0a:80:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.42 tell 10.128.0.1, length 28
+1795955709.782160 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype ARP (0x0806), length 42: Reply 10.128.0.42 is-at 42:01:0a:80:00:2a, length 28
+1795955714.661762 42:01:0a:80:00:2a > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.1 (ff:ff:ff:ff:ff:ff) tell 10.128.0.42, length 28
+1795955714.662469 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype ARP (0x0806), length 42: Reply 10.128.0.1 is-at 42:01:0a:80:00:01, length 28
+1795955715.661828 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.1 (42:01:0a:80:00:01) tell 10.128.0.42, length 28
+1795955715.662495 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype ARP (0x0806), length 42: Reply 10.128.0.1 is-at 42:01:0a:80:00:01, length 28
+1795955715.782190 42:01:0a:80:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.42 tell 10.128.0.1, length 28
+1795955715.782209 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype ARP (0x0806), length 42: Reply 10.128.0.42 is-at 42:01:0a:80:00:2a, length 28
+1795955716.679930 42:01:0a:80:00:2a > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.41 (ff:ff:ff:ff:ff:ff) tell 10.128.0.42, length 28
+1795955717.680031 42:01:0a:80:00:2a > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.41 (ff:ff:ff:ff:ff:ff) tell 10.128.0.42, length 28
+1795955718.698873 42:01:0a:80:00:2a > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.44 (ff:ff:ff:ff:ff:ff) tell 10.128.0.42, length 28
+1795955719.698975 42:01:0a:80:00:2a > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.44 (ff:ff:ff:ff:ff:ff) tell 10.128.0.42, length 28
+1795955721.782056 42:01:0a:80:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.42 tell 10.128.0.1, length 28
+1795955721.782072 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype ARP (0x0806), length 42: Reply 10.128.0.42 is-at 42:01:0a:80:00:2a, length 28
+
+16 packets captured
+16 packets received by filter
+0 packets dropped by kernel

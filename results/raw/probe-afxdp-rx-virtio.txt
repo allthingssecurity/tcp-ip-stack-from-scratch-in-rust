@@ -1,0 +1,14 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 12:32 UTC
+== two runs of xsk at once, queue 0 and queue 1 (XDP generic mode, copy): sudo ./xsk ens4 Q 10.128.0.44 copy skb 30 4096
+-- queue 0
+steer attached to ens4 in skb mode, target 10.128.0.44
+bind ens4 queue 0 copy frame 4096: ok, zero-copy no
+  12.837 rx   98 bytes  10.128.0.42 > 10.128.0.44 ICMP type 8
+  13.853 rx   98 bytes  10.128.0.42 > 10.128.0.44 ICMP type 8
+  14.877 rx   98 bytes  10.128.0.42 > 10.128.0.44 ICMP type 8
+  15.881 rx   74 bytes  10.128.0.42:58488 > 10.128.0.44:7000 TCP flags 0x02
+  16.925 rx   74 bytes  10.128.0.42:58488 > 10.128.0.44:7000 TCP flags 0x02
+  17.885 rx   53 bytes  10.128.0.42:43922 > 10.128.0.44:7001 UDP
+received 6 frames in 30 s; Stats { rx_dropped: 0, rx_invalid_descs: 0, tx_invalid_descs: 0, rx_ring_full: 0, rx_fill_ring_empty_descs: 0, tx_ring_empty_descs: 310 }
+-- queue 1
+Error: "attach ens4 in skb mode: SyscallError(SyscallError { call: \"bpf_link_create\", io_error: Os { code: 16, kind: ResourceBusy, message: \"Device or resource busy\" } })"

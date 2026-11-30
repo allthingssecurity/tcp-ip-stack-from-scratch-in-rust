@@ -1,0 +1,35 @@
+# VM v-a, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-30 08:14 UTC
+== arp-after-nat.sh
+with nat-up  1: time=0.101 ms
+with nat-up  2: time=0.106 ms
+with nat-up  3: time=1001.240 ms
+with nat-up  4: time=0.087 ms
+with nat-up  5: time=0.084 ms
+with nat-up  6: time=0.091 ms
+with nat-up  7: time=0.091 ms
+with nat-up  8: time=0.097 ms
+with nat-up  9: time=0.100 ms
+with nat-up 10: time=1001.274 ms
+without       1: time=0.137 ms
+without       2: time=0.109 ms
+without       3: time=0.126 ms
+without       4: time=0.092 ms
+without       5: time=0.108 ms
+without       6: time=0.111 ms
+without       7: time=0.089 ms
+without       8: time=0.110 ms
+without       9: time=0.102 ms
+without      10: time=0.091 ms
+== carrier.sh
+gap 0.2s: carrier    4 ms, operstate up    8 ms, tx_dropped +0, time=0.092 ms
+gap 0.2s: carrier    4 ms, operstate up    7 ms, tx_dropped +0, time=0.113 ms
+gap 0.2s: carrier    4 ms, operstate up    7 ms, tx_dropped +0, time=0.100 ms
+gap 1.5s: carrier    4 ms, operstate up    7 ms, tx_dropped +0, time=0.109 ms
+gap 1.5s: carrier    5 ms, operstate up   10 ms, tx_dropped +0, time=0.097 ms
+gap 1.5s: carrier    7 ms, operstate up   11 ms, tx_dropped +0, time=0.108 ms
+gap 0.9s: carrier    3 ms, operstate up    6 ms, tx_dropped +0, time=0.090 ms
+gap 0.9s: carrier    5 ms, operstate up    9 ms, tx_dropped +0, time=0.089 ms
+gap 0.9s: carrier    5 ms, operstate up    9 ms, tx_dropped +0, time=0.100 ms
+gap 1.0s: carrier    4 ms, operstate up    8 ms, tx_dropped +0, time=0.097 ms
+gap 1.0s: carrier    5 ms, operstate up   10 ms, tx_dropped +0, time=0.099 ms
+gap 1.0s: carrier    5 ms, operstate up    9 ms, tx_dropped +0, time=0.106 ms

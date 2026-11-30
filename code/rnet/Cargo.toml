@@ -1,0 +1,60 @@
+# The stack is the package at the root; the programs built on it are the
+# other members. `cargo build` and `cargo test` cover all of them.
+[package]
+name = "rnet"
+description = "A small TCP/IP stack in user space, written for a book"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+libc.workspace = true
+
+[workspace]
+resolver = "3"
+members = [
+    "apps/rdump",
+    "apps/rping",
+    "apps/recho",
+    "apps/rdns",
+    "apps/rnc",
+    "apps/rblind",
+    "apps/rhttpd",
+    "apps/kvring",
+    "apps/rflow",
+    "apps/rdrill",
+    "apps/rsim",
+    "apps/rginx",
+    "apps/rconn",
+]
+default-members = [
+    ".",
+    "apps/rdump",
+    "apps/rping",
+    "apps/recho",
+    "apps/rdns",
+    "apps/rnc",
+    "apps/rblind",
+    "apps/rhttpd",
+    "apps/kvring",
+    "apps/rflow",
+    "apps/rdrill",
+    "apps/rsim",
+    "apps/rginx",
+    "apps/rconn",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+
+[workspace.dependencies]
+libc = "0.2"
+rnet = { path = "." }
+
+[profile.release]
+# Line tables keep panics and perf profiles readable at no runtime cost.
+debug = "line-tables-only"

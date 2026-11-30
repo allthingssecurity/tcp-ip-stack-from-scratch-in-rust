@@ -1,0 +1,3 @@
+# The probe programs share one target folder.
+[build]
+target-dir = "target"

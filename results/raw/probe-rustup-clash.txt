@@ -1,0 +1,22 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:28 UTC
+== with rustup (nightly only) installed in ~/.cargo/bin:
+/usr/local/bin/cargo
+cargo
+cargo-clippy
+cargo-fmt
+cargo-miri
+clippy-driver
+rls
+rust-analyzer
+rust-gdb
+rust-gdbgui
+rust-lldb
+rustc
+rustdoc
+rustfmt
+rustup
+$ cargo fmt --check
+error: 'cargo-fmt' is not installed for the toolchain 'nightly-2026-11-25-x86_64-unknown-linux-gnu'.
+help: run `rustup component add rustfmt` to install it
+== after rm ~/.cargo/bin/cargo-fmt ~/.cargo/bin/cargo-clippy
+fmt ok (Ubuntu rustfmt)

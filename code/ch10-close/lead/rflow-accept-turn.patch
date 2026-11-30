@@ -1,0 +1,18 @@
+--- a/apps/rflow/src/main.rs	2026-11-30 10:07:28
++++ b/apps/rflow/src/main.rs	2026-11-30 10:07:34
+@@ -754,7 +754,14 @@
+                         // does (TCP_NODELAY there too).
+                         let nd = o.nodelay || matches!(o.mode, Mode::Reply(_));
+                         let _ = stack.tcp_set_nodelay(h, nd);
+-                        wake = Some(now);
++                        // The first turn now: data that came in the same
++                        // batch as the handshake's ACK is read and
++                        // answered before the poll, so the answer carries
++                        // the ACK. Left for the next turn, the poll in
++                        // between acknowledges it on its own, or not,
++                        // depending on whether both segments were read in
++                        // one batch.
++                        wake = serve_turn(&mut a, stack, now);
+                     }
+                 } else if let Some(h) = a.conn {
+                     match stack.tcp_state(h) {

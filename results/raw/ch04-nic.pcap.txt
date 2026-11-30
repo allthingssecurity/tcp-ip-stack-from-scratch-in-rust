@@ -1,0 +1,6 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 13:46 UTC
+reading from file /home/user/code/ch04-ipv4/out/ch04-nic.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+1795959909.131704 IP (tos 0x0, ttl 63, id 25348, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.128.0.43 > 8.8.8.8: ICMP echo request, id 49303, seq 1, length 64
+1795959909.131763 IP (tos 0x0, ttl 63, id 25349, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.128.0.43 > 8.8.8.8: ICMP echo request, id 49303, seq 2, length 64

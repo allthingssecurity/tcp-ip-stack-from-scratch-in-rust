@@ -1,0 +1,10 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 12:02 UTC
+== ping -c 3 10.128.0.43
+3 packets transmitted, 0 received, 100% packet loss, time 2064ms
+
+== nc -z -w 3 10.128.0.43 7000
+nc: connect to 10.128.0.43 port 7000 (tcp) timed out: Operation now in progress
+== UDP datagram to 7001
+== ping the primary IP (kernel, must still work)
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.165/0.558/0.952/0.393 ms

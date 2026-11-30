@@ -1,0 +1,3 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 19:44 UTC
+checksum 0x0000: IcmpInCsumErrors 0 -> 1
+checksum 0xffff: IcmpInCsumErrors 1 -> 1

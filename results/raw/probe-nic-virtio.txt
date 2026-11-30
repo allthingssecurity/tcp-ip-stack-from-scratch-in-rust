@@ -1,0 +1,33 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 12:23 UTC
+== ethtool -i ens4
+driver: virtio_net
+version: 1.0.0
+firmware-version: 
+== ethtool -l ens4
+Channel parameters for ens4:
+Pre-set maximums:
+RX:		n/a
+TX:		n/a
+Other:		n/a
+Combined:	2
+Current hardware settings:
+RX:		n/a
+TX:		n/a
+Other:		n/a
+Combined:	2
+== mtu / nproc
+1460
+2
+== xdp-loader features ens4
+NETDEV_XDP_ACT_BASIC:		yes
+NETDEV_XDP_ACT_REDIRECT:	yes
+NETDEV_XDP_ACT_NDO_XMIT:	no
+NETDEV_XDP_ACT_XSK_ZEROCOPY:	yes
+NETDEV_XDP_ACT_HW_OFFLOAD:	no
+NETDEV_XDP_ACT_RX_SG:		yes
+NETDEV_XDP_ACT_NDO_XMIT_SG:	no
+== ip route; ip neigh
+default via 10.128.0.1 dev ens4 proto dhcp src 10.128.0.41 metric 100 
+10.128.0.1 dev ens4 proto dhcp scope link src 10.128.0.41 metric 100 
+169.254.169.254 via 10.128.0.1 dev ens4 proto dhcp src 10.128.0.41 metric 100 
+10.128.0.1 lladdr 42:01:0a:80:00:01 REACHABLE 

@@ -1,0 +1,22 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:15 UTC
+== rustc: rustc 1.97.1 (8bab26f4f 2026-07-14) (built from a source tarball); bpf-linker 0.13.0
+== eBPF program (RUSTC_BOOTSTRAP=1, -Z build-std=core), clean:
+56.91_s_wall_894640_KB_peak
+== loader (aya 0.14.0), clean:
+54.89_s_wall_492992_KB_peak
+== rnet and its apps (libc only), clean:
+41.53_s_wall_353728_KB_peak
+== sizes (bytes)
+12617744 target/release/recho
+12655800 target/release/rping
+1662216 xdp/loader/target/release/rnet-xdp
+91864 xdp/target-ebpf/bpfel-unknown-none/release/rnet-steer
+xdp section (the program): 696 bytes, 87 instructions
+== packages in Cargo.lock: XDP side 31 (eBPF), 24 (loader); rnet: 13
+== lines: all, code (no comments or blanks), unsafe blocks
+src/dev/xsk.rs               986   768  16
+src/dev/net.rs               244   199   0
+src/dev/tap.rs               134   106   2
+src/dev/mod.rs               105    61   3
+xdp/ebpf/src/main.rs          96    66   3
+xdp/loader/src/main.rs       141   119   0

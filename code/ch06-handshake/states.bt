@@ -1,0 +1,17 @@
+#!/usr/bin/env bpftrace
+// The kernel's TCP state changes, in RFC 9293's names, with the time as
+// tcpdump -tt prints it. (Filter on addresses afterwards, with grep:
+// bpftrace 0.20 cannot index the tracepoint's address arrays.)
+tracepoint:sock:inet_sock_set_state
+/args->protocol == 6/
+{
+  @n[1] = "ESTABLISHED"; @n[2] = "SYN-SENT"; @n[3] = "SYN-RECEIVED";
+  @n[4] = "FIN-WAIT-1"; @n[5] = "FIN-WAIT-2"; @n[6] = "TIME-WAIT";
+  @n[7] = "CLOSED"; @n[8] = "CLOSE-WAIT"; @n[9] = "LAST-ACK";
+  @n[10] = "LISTEN"; @n[11] = "CLOSING"; @n[12] = "NEW-SYN-RECEIVED";
+  printf("%s kernel %s.%d > %s.%d: %s -> %s\n",
+    strftime("%s.%f", nsecs), ntop(args->saddr), args->sport,
+    ntop(args->daddr), args->dport,
+    @n[args->oldstate], @n[args->newstate]);
+}
+END { clear(@n); }

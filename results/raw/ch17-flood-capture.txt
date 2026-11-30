@@ -1,0 +1,40 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:12 UTC
+== rnet-on-1.pcap (the client only: host 10.0.0.1 or 10.0.3.1, port 7)
+1796000338.056120 IP 10.0.0.1.48834 > 10.0.0.2.7: Flags [S], seq 3766341812, win 64240, options [mss 1460,sackOK,TS val 844850834 ecr 0,nop,wscale 10], length 0
+1796000338.056171 IP 10.0.0.2.7 > 10.0.0.1.48834: Flags [S.], seq 2993549310, ack 3766341813, win 65535, options [mss 1460,sackOK,TS val 142830938 ecr 844850834,nop,wscale 7], length 0
+1796000338.056197 IP 10.0.0.1.48834 > 10.0.0.2.7: Flags [.], ack 1, win 63, options [nop,nop,TS val 844850834 ecr 142830938], length 0
+1796000338.056256 IP 10.0.0.1.48834 > 10.0.0.2.7: Flags [P.], seq 1:6, ack 1, win 63, options [nop,nop,TS val 844850834 ecr 142830938], length 5
+1796000338.056297 IP 10.0.0.2.7 > 10.0.0.1.48834: Flags [P.], seq 1:6, ack 6, win 2048, options [nop,nop,TS val 142830957 ecr 844850834], length 5
+1796000338.056316 IP 10.0.0.1.48834 > 10.0.0.2.7: Flags [.], ack 6, win 63, options [nop,nop,TS val 844850834 ecr 142830957], length 0
+1796000338.056455 IP 10.0.0.1.48834 > 10.0.0.2.7: Flags [F.], seq 6, ack 6, win 63, options [nop,nop,TS val 844850834 ecr 142830957], length 0
+1796000338.056493 IP 10.0.0.2.7 > 10.0.0.1.48834: Flags [.], ack 7, win 2047, options [nop,nop,TS val 142830957 ecr 844850834], length 0
+1796000338.056516 IP 10.0.0.2.7 > 10.0.0.1.48834: Flags [F.], seq 6, ack 7, win 2047, options [nop,nop,TS val 142830957 ecr 844850834], length 0
+1796000338.056530 IP 10.0.0.1.48834 > 10.0.0.2.7: Flags [.], ack 7, win 63, options [nop,nop,TS val 844850834 ecr 142830957], length 0
+1796000338.556702 IP 10.0.0.1.48836 > 10.0.0.2.7: Flags [S], seq 849151919, win 64240, options [mss 1460,sackOK,TS val 900832516 ecr 0,nop,wscale 10], length 0
+1796000338.556752 IP 10.0.0.2.7 > 10.0.0.1.48836: Flags [S.], seq 3021896644, ack 849151920, win 65535, options [mss 1460,sackOK,TS val 1764555354 ecr 900832516,nop,wscale 7], length 0
+== linux-on-1.pcap (the client only: host 10.0.0.1 or 10.0.3.1, port 7)
+1796000725.498535 IP 10.0.3.1.42308 > 10.0.3.2.7: Flags [S], seq 3744207990, win 64240, options [mss 1460,sackOK,TS val 3772437556 ecr 0,nop,wscale 10], length 0
+1796000725.498551 IP 10.0.3.2.7 > 10.0.3.1.42308: Flags [S.], seq 2828601851, ack 3744207991, win 65160, options [mss 1460,sackOK,TS val 2787084939 ecr 3772437556,nop,wscale 10], length 0
+1796000725.498566 IP 10.0.3.1.42308 > 10.0.3.2.7: Flags [.], ack 1, win 63, options [nop,nop,TS val 3772437556 ecr 2787084939], length 0
+1796000725.498628 IP 10.0.3.1.42308 > 10.0.3.2.7: Flags [P.], seq 1:6, ack 1, win 63, options [nop,nop,TS val 3772437556 ecr 2787084939], length 5
+1796000725.498638 IP 10.0.3.2.7 > 10.0.3.1.42308: Flags [.], ack 6, win 63, options [nop,nop,TS val 2787084957 ecr 3772437556], length 0
+1796000725.498912 IP 10.0.3.2.7 > 10.0.3.1.42308: Flags [P.], seq 1:6, ack 6, win 63, options [nop,nop,TS val 2787084957 ecr 3772437556], length 5
+1796000725.498924 IP 10.0.3.1.42308 > 10.0.3.2.7: Flags [.], ack 6, win 63, options [nop,nop,TS val 3772437556 ecr 2787084957], length 0
+1796000725.499097 IP 10.0.3.1.42308 > 10.0.3.2.7: Flags [F.], seq 6, ack 6, win 63, options [nop,nop,TS val 3772437557 ecr 2787084957], length 0
+1796000725.499196 IP 10.0.3.2.7 > 10.0.3.1.42308: Flags [F.], seq 6, ack 7, win 63, options [nop,nop,TS val 2787084958 ecr 3772437557], length 0
+1796000725.499202 IP 10.0.3.1.42308 > 10.0.3.2.7: Flags [.], ack 7, win 63, options [nop,nop,TS val 3772437557 ecr 2787084958], length 0
+1796000725.999343 IP 10.0.3.1.42324 > 10.0.3.2.7: Flags [S], seq 3872089862, win 64240, options [mss 1460,sackOK,TS val 90295910 ecr 0,nop,wscale 10], length 0
+1796000725.999356 IP 10.0.3.2.7 > 10.0.3.1.42324: Flags [S.], seq 1235511320, ack 3872089863, win 65160, options [mss 1460,sackOK,TS val 592114388 ecr 90295910,nop,wscale 10], length 0
+== rnet-off-1.pcap (the client only: host 10.0.0.1 or 10.0.3.1, port 7)
+1796000299.333393 IP 10.0.0.1.54560 > 10.0.0.2.7: Flags [S], seq 2844088015, win 64240, options [mss 1460,sackOK,TS val 609083076 ecr 0,nop,wscale 10], length 0
+1796000300.390142 IP 10.0.0.1.54560 > 10.0.0.2.7: Flags [S], seq 2844088015, win 64240, options [mss 1460,sackOK,TS val 609084133 ecr 0,nop,wscale 10], length 0
+1796000301.413093 IP 10.0.0.1.54560 > 10.0.0.2.7: Flags [S], seq 2844088015, win 64240, options [mss 1460,sackOK,TS val 609085156 ecr 0,nop,wscale 10], length 0
+1796000302.836502 IP 10.0.0.1.54574 > 10.0.0.2.7: Flags [S], seq 3370578973, win 64240, options [mss 1460,sackOK,TS val 2248204786 ecr 0,nop,wscale 10], length 0
+1796000303.845125 IP 10.0.0.1.54574 > 10.0.0.2.7: Flags [S], seq 3370578973, win 64240, options [mss 1460,sackOK,TS val 2248205795 ecr 0,nop,wscale 10], length 0
+1796000304.869135 IP 10.0.0.1.54574 > 10.0.0.2.7: Flags [S], seq 3370578973, win 64240, options [mss 1460,sackOK,TS val 2248206819 ecr 0,nop,wscale 10], length 0
+1796000306.337552 IP 10.0.0.1.47332 > 10.0.0.2.7: Flags [S], seq 133033095, win 64240, options [mss 1460,sackOK,TS val 2906594874 ecr 0,nop,wscale 10], length 0
+1796000307.365104 IP 10.0.0.1.47332 > 10.0.0.2.7: Flags [S], seq 133033095, win 64240, options [mss 1460,sackOK,TS val 2906595902 ecr 0,nop,wscale 10], length 0
+1796000308.389094 IP 10.0.0.1.47332 > 10.0.0.2.7: Flags [S], seq 133033095, win 64240, options [mss 1460,sackOK,TS val 2906596926 ecr 0,nop,wscale 10], length 0
+1796000309.838518 IP 10.0.0.1.47346 > 10.0.0.2.7: Flags [S], seq 2540216453, win 64240, options [mss 1460,sackOK,TS val 699399844 ecr 0,nop,wscale 10], length 0
+1796000310.885090 IP 10.0.0.1.47346 > 10.0.0.2.7: Flags [S], seq 2540216453, win 64240, options [mss 1460,sackOK,TS val 699400891 ecr 0,nop,wscale 10], length 0
+1796000311.909100 IP 10.0.0.1.47346 > 10.0.0.2.7: Flags [S], seq 2540216453, win 64240, options [mss 1460,sackOK,TS val 699401915 ecr 0,nop,wscale 10], length 0

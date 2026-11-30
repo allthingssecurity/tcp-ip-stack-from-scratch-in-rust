@@ -1,0 +1,6 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 15:31 UTC
+== server CPU, copy-n2
+cpu   user   5.6%  kernel   7.9%  softirq   0.6%  idle  85.9%
+cpu0  user   0.1%  kernel   0.1%  softirq   1.2%  idle  98.6%
+cpu1  user  10.3%  kernel  14.8%  softirq   0.1%  idle  74.8%
+over 20 s

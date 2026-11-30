@@ -1,0 +1,24 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 11:56 UTC
+xsk built with Ubuntu rustc 1.97.1, aya 0.14.0, aya-ebpf 0.2.1
+== driver: gve, queues: rx 1 tx 1 combined n/a (current)
+none    bind ens4 queue 0 zc frame 2048: ok, zero-copy yes 
+none    bind ens4 queue 0 zc frame 4096: ok, zero-copy yes 
+none    bind ens4 queue 0 copy frame 2048: ok, zero-copy no 
+none    bind ens4 queue 0 copy frame 4096: ok, zero-copy no 
+native  steer attached to ens4 in native mode, target 10.255.255.254 bind ens4 queue 0 zc frame 2048: ok, zero-copy yes 
+native  steer attached to ens4 in native mode, target 10.255.255.254 bind ens4 queue 0 zc frame 4096: ok, zero-copy yes 
+native  steer attached to ens4 in native mode, target 10.255.255.254 bind ens4 queue 0 copy frame 2048: ok, zero-copy no 
+native  steer attached to ens4 in native mode, target 10.255.255.254 bind ens4 queue 0 copy frame 4096: ok, zero-copy no 
+skb     steer attached to ens4 in skb mode, target 10.255.255.254 bind ens4 queue 0 copy frame 2048: ok, zero-copy no 
+skb     steer attached to ens4 in skb mode, target 10.255.255.254 bind ens4 queue 0 copy frame 4096: ok, zero-copy no 
+== dmesg
+gve 0000:00:04.0 ens4: Device link is up.
+gve 0000:00:04.0 ens4: Device link is up.
+gve 0000:00:04.0 ens4: Device link is up.
+gve 0000:00:04.0 ens4: Device link is up.
+gve 0000:00:04.0 ens4: Device link is up.
+gve 0000:00:04.0 ens4: Device link is up.
+gve 0000:00:04.0 ens4: Device link is up.
+gve 0000:00:04.0 ens4: Device link is up.
+== xdp left on ens4: 0
+DONE

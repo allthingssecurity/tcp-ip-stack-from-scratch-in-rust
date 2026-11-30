@@ -1,0 +1,12 @@
+# One small segment without PSH: when is it acknowledged? RFC 9293
+# 3.8.6.3 lets the receiver wait (up to 0.5 s, SHOULD less); rnet waits
+# its delayed-ACK time, 40 ms. Linux starts every connection in
+# quick-ACK mode and answers at once.
+%option sack=off,timestamps=off
+0      listen 8080
++0     < S 0:0(0) win 65535 <mss 1460,nop,wscale 7>
++0     > S. 0:0(0) ack 1 <mss 1460,nop,wscale *>
++0.01  < . 1:1(0) ack 1 win 502
++0     accept
++0     < . 1:101(100) ack 1 win 502
++0.040 > . 1:1(0) ack 101

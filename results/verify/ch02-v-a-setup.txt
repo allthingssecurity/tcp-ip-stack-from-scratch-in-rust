@@ -1,0 +1,17 @@
+v-a is up
+Failed to stop iperf3.service: Unit iperf3.service not loaded.
+kernel 7.0.0-1018-gcp
+rustc 1.97.1 (8bab26f4f 2026-07-14) (built from a source tarball)
+cargo 1.97.1 (c980f4866 2026-06-30) (built from a source tarball)
+rustfmt 1.9.0
+clippy 0.1.97
+tcpdump version 4.99.4
+TShark (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
+iperf 3.16 (cJSON 1.7.15)
+nginx version: nginx/1.24.0 (Ubuntu)
+nghttp2-client	1.59.0-1ubuntu0.4
+wrk	4.1.0-4build2
+xdp-tools	1.4.2-1ubuntu4
+bpftrace v0.20.2
+ethtool version 6.7
+./setup-vm.sh v-a  2.62s user 0.98s system 0% cpu 6:30.72 total

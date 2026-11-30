@@ -1,0 +1,10 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:27 UTC
+net.ipv4.ipfrag_high_thresh = 4194304
+net.ipv4.ipfrag_time = 30
+net.ipv4.tcp_syncookies = 1
+net.ipv4.tcp_max_syn_backlog = 512
+net.core.somaxconn = 4096
+net.ipv4.tcp_rmem = 4096	131072	33554432
+net.ipv4.tcp_mem = 93900	125201	187800
+net.ipv4.neigh.default.unres_qlen_bytes = 212992
+net.ipv4.neigh.default.gc_thresh3 = 1024

@@ -1,0 +1,14 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 13:34 UTC
+reading from file /home/user/code/ch02-lab/out/ch02-first.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+1795959029.111917 02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+	0x0000:  ffff ffff ffff 0200 0000 0001 0806 0001
+	0x0010:  0800 0604 0001 0200 0000 0001 0a00 0001
+	0x0020:  0000 0000 0000 0a00 0002
+1795959030.130748 02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+	0x0000:  ffff ffff ffff 0200 0000 0001 0806 0001
+	0x0010:  0800 0604 0001 0200 0000 0001 0a00 0001
+	0x0020:  0000 0000 0000 0a00 0002
+1795959031.154720 02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+	0x0000:  ffff ffff ffff 0200 0000 0001 0806 0001
+	0x0010:  0800 0604 0001 0200 0000 0001 0a00 0001
+	0x0020:  0000 0000 0000 0a00 0002

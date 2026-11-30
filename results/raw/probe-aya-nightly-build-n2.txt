@@ -1,0 +1,31 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:11 UTC
+== clean build, aya-ebpf 0.3.0 + aya 0.16.0, rustup nightly-2026-11-25 for both crates
+error[E0308]: mismatched types
+217 |         t.set(0, u32::from(target).to_be(), 0)?;
+note: method defined here
+ 73 | impl<T: BorrowMut<MapData>, V: Pod> Array<T, V> {
+...
+ 80 |     pub fn set(&mut self, index: u32, value: &V, flags: u64) -> Result<(), MapError> {
+help: consider borrowing here
+217 |         t.set(0, &u32::from(target).to_be(), 0)?;
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `xsk` (bin "xsk") due to 1 previous error
+Command exited with non-zero status 101
+fetch+build: 70.06 s wall, 943932 KB max RSS of the largest process
+BUILD-EXIT 101
+-rw-rw-r-- 2 user user  102248 Nov 29 12:10 target-ebpf/bpfel-unknown-none/release/xsk-steer
+-rwxrwxr-x 2 user user 1787104 Nov 29 12:11 target/release/xsk
+incremental rebuild after the fix: 1.85 s wall, 274684 KB max RSS
+BUILD-EXIT 0
+name = "aya"
+version = "0.16.0"
+== bind test with the aya 0.16 build (zc, native)
+steer attached to ens4 in native mode, target 10.128.0.43
+bind ens4 queue 0 zc frame 4096: ok, zero-copy yes
+received 0 frames in 2 s; Stats { rx_dropped: 0, rx_invalid_descs: 0, tx_invalid_descs: 0, rx_ring_full: 0, rx_fill_ring_empty_descs: 0, tx_ring_empty_descs: 28 }
+0
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:13 UTC
+-rw-rw-r-- 2 user user  102248 Nov 29 12:12 target-ebpf/bpfel-unknown-none/release/xsk-steer
+-rwxrwxr-x 2 user user 1787104 Nov 29 12:13 target/release/xsk
+clean build (registry cached): 70.57 s wall, 951208 KB max RSS
+BUILD-EXIT 0

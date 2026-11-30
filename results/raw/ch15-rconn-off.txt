@@ -1,0 +1,206 @@
+# VM tcp-c3, c3-standard-8, kernel 7.0.0-1018-gcp, 2026-11-30 02:01 UTC
+steer attached to ens3 (Driver), frames for 10.128.0.53 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens3
+== rconn on queues 0-3, CPUs 0,1,2,3
+xsk: ens3 queue 2, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+xsk: ens3 queue 0, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+xsk: ens3 queue 1, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+xsk: ens3 queue 3, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+rconn[2]: port 59970 -> queue 0: no answer in time
+rconn[2]: port 60596 -> queue 3: no answer in time
+rconn[2]: port 49224 -> queue 3: no answer in time
+rconn[2]: port 59619 -> queue 1: no answer in time
+rconn[2]: port 60748 -> queue 0: no answer in time
+rconn[2]: port 53270 -> queue 0: no answer in time
+rconn[2]: port 64610 -> queue 1: no answer in time
+rconn[2]: port 64332 -> queue 1: no answer in time
+rconn[2]: port 59620 -> queue 0: no answer in time
+rconn[2]: port 52435 -> queue 3: no answer in time
+rconn[2]: port 54801 -> queue 2: answered in 561 us
+rconn[2]: port 57971 -> queue 2: answered in 614 us
+rconn[2]: port 57056 -> queue 2: answered in 642 us
+rconn[2]: port 56856 -> queue 2: answered in 366 us
+rconn[2]: port 64591 -> queue 2: answered in 371 us
+rconn[2]: port 54687 -> queue 2: answered in 239 us
+rconn[2]: port 59880 -> queue 2: answered in 270 us
+rconn[2]: port 56976 -> queue 3: no answer in time
+rconn[2]: port 53350 -> queue 1: no answer in time
+rconn[2]: port 56139 -> queue 1: no answer in time
+rconn[2]: port 61999 -> queue 0: no answer in time
+rconn[2]: port 59413 -> queue 1: no answer in time
+rconn[2]: port 64486 -> queue 1: no answer in time
+rconn[2]: port 51703 -> queue 0: no answer in time
+rconn[2]: port 60411 -> queue 1: no answer in time
+rconn[2]: 25 connections, 7 answered (median 371 us); replies hashed to queue 2: 7, of them answered 7
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                        50
+  ip_rx                         50
+  ip_tx                         93
+  tcp_rx                        50
+  tcp_no_socket                 22
+  tcp_tx                        93
+  tcp_rst_tx                    22
+  tcp_active_opens              25
+  tcp_retransmits               18
+  tcp_timeouts                  18
+xsk counters (ens3 queue 2):
+  rx_frames                           50
+  rx_batches                          42
+  tx_frames                           93
+  tx_kicks                            41
+  completions                         93
+  fill_ring_now                     1026
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs              982
+rconn[1]: port 60847 -> queue 1: answered in 2610 us
+rconn[1]: port 54028 -> queue 1: answered in 401 us
+rconn[1]: port 62787 -> queue 1: answered in 3303 us
+rconn[1]: port 55853 -> queue 1: answered in 689 us
+rconn[1]: port 50389 -> queue 1: answered in 322 us
+rconn[1]: port 52790 -> queue 0: no answer in time
+rconn[1]: port 60826 -> queue 0: no answer in time
+rconn[1]: port 56163 -> queue 2: no answer in time
+rconn[1]: port 60739 -> queue 2: no answer in time
+rconn[1]: port 53760 -> queue 3: no answer in time
+rconn[1]: port 57412 -> queue 3: no answer in time
+rconn[1]: port 62687 -> queue 0: no answer in time
+rconn[1]: port 51316 -> queue 2: no answer in time
+rconn[1]: port 59490 -> queue 1: answered in 560 us
+rconn[1]: port 63523 -> queue 1: answered in 635 us
+rconn[1]: port 56559 -> queue 1: answered in 635 us
+rconn[1]: port 53618 -> queue 1: answered in 332 us
+rconn[1]: port 55000 -> queue 1: answered in 442 us
+rconn[1]: port 59207 -> queue 0: no answer in time
+rconn[1]: port 53680 -> queue 2: no answer in time
+rconn[1]: port 63190 -> queue 0: no answer in time
+rconn[1]: port 53471 -> queue 3: no answer in time
+rconn[1]: port 52766 -> queue 3: no answer in time
+rconn[1]: port 50269 -> queue 0: no answer in time
+rconn[1]: port 65205 -> queue 2: no answer in time
+rconn[1]: 25 connections, 10 answered (median 635 us); replies hashed to queue 1: 10, of them answered 10
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                        84
+  ip_rx                         84
+  ip_tx                        124
+  tcp_rx                        84
+  tcp_no_socket                 44
+  tcp_tx                       124
+  tcp_rst_tx                    44
+  tcp_active_opens              25
+  tcp_retransmits               15
+  tcp_timeouts                  15
+xsk counters (ens3 queue 1):
+  rx_frames                           84
+  rx_batches                          53
+  tx_frames                          124
+  tx_kicks                            50
+  completions                        124
+  fill_ring_now                     1026
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs             1033
+rconn[3]: port 54441 -> queue 3: answered in 2727 us
+rconn[3]: port 57418 -> queue 3: answered in 316 us
+rconn[3]: port 60965 -> queue 3: answered in 3283 us
+rconn[3]: port 63407 -> queue 3: answered in 3292 us
+rconn[3]: port 51811 -> queue 3: answered in 3374 us
+rconn[3]: port 63346 -> queue 3: answered in 348 us
+rconn[3]: port 53829 -> queue 3: answered in 3799 us
+rconn[3]: port 63950 -> queue 3: answered in 321 us
+rconn[3]: port 63139 -> queue 1: no answer in time
+rconn[3]: port 54294 -> queue 2: no answer in time
+rconn[3]: port 49475 -> queue 0: no answer in time
+rconn[3]: port 55436 -> queue 0: no answer in time
+rconn[3]: port 51772 -> queue 0: no answer in time
+rconn[3]: port 65244 -> queue 3: answered in 703 us
+rconn[3]: port 57291 -> queue 1: no answer in time
+rconn[3]: port 61626 -> queue 2: no answer in time
+rconn[3]: port 57981 -> queue 2: no answer in time
+rconn[3]: port 65233 -> queue 0: no answer in time
+rconn[3]: port 56944 -> queue 1: no answer in time
+rconn[3]: port 53086 -> queue 0: no answer in time
+rconn[3]: port 58159 -> queue 1: no answer in time
+rconn[3]: port 51910 -> queue 1: no answer in time
+rconn[3]: port 60052 -> queue 0: no answer in time
+rconn[3]: port 60435 -> queue 0: no answer in time
+rconn[3]: port 59754 -> queue 1: no answer in time
+rconn[3]: 25 connections, 9 answered (median 2727 us); replies hashed to queue 3: 9, of them answered 9
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                        70
+  ip_rx                         70
+  ip_tx                        111
+  tcp_rx                        70
+  tcp_no_socket                 34
+  tcp_tx                       111
+  tcp_rst_tx                    34
+  tcp_active_opens              25
+  tcp_retransmits               16
+  tcp_timeouts                  16
+xsk counters (ens3 queue 3):
+  rx_frames                           70
+  rx_batches                          45
+  tx_frames                          111
+  tx_kicks                            48
+  completions                        111
+  fill_ring_now                     1026
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs             1000
+rconn[0]: port 63994 -> queue 0: answered in 2720 us
+rconn[0]: port 51648 -> queue 0: answered in 3487 us
+rconn[0]: port 49221 -> queue 0: answered in 273 us
+rconn[0]: port 60704 -> queue 1: no answer in time
+rconn[0]: port 63453 -> queue 3: no answer in time
+rconn[0]: port 53863 -> queue 2: no answer in time
+rconn[0]: port 57267 -> queue 3: no answer in time
+rconn[0]: port 50023 -> queue 3: no answer in time
+rconn[0]: port 65520 -> queue 1: no answer in time
+rconn[0]: port 64359 -> queue 1: no answer in time
+rconn[0]: port 61415 -> queue 3: no answer in time
+rconn[0]: port 51809 -> queue 2: no answer in time
+rconn[0]: port 63874 -> queue 2: no answer in time
+rconn[0]: port 57899 -> queue 0: answered in 407 us
+rconn[0]: port 52869 -> queue 0: answered in 340 us
+rconn[0]: port 57110 -> queue 1: no answer in time
+rconn[0]: port 64564 -> queue 3: no answer in time
+rconn[0]: port 56371 -> queue 3: no answer in time
+rconn[0]: port 52106 -> queue 3: no answer in time
+rconn[0]: port 51435 -> queue 3: no answer in time
+rconn[0]: port 64997 -> queue 1: no answer in time
+rconn[0]: port 59915 -> queue 1: no answer in time
+rconn[0]: port 53825 -> queue 1: no answer in time
+rconn[0]: port 59099 -> queue 1: no answer in time
+rconn[0]: port 50518 -> queue 3: no answer in time
+rconn[0]: 25 connections, 5 answered (median 407 us); replies hashed to queue 0: 5, of them answered 5
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                        58
+  ip_rx                         58
+  ip_tx                        103
+  tcp_rx                        58
+  tcp_no_socket                 38
+  tcp_tx                       103
+  tcp_rst_tx                    38
+  tcp_active_opens              25
+  tcp_retransmits               20
+  tcp_timeouts                  20
+xsk counters (ens3 queue 0):
+  rx_frames                           58
+  rx_batches                          38
+  tx_frames                          103
+  tx_kicks                            40
+  completions                        103
+  fill_ring_now                     1026
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs              984
+rconn: 4 queues, 31 of 100 connections answered
+ens3: steer attached, target 10.128.0.53
+  redirected to AF_XDP              262
+  passed, not ours                    5
+  passed, no socket                   0
+steer detached from ens3

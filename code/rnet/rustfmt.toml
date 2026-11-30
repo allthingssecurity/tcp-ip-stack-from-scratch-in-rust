@@ -1,0 +1,2 @@
+# The book prints listings at most 80 columns wide.
+max_width = 80

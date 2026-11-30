@@ -1,0 +1,63 @@
+# VM v-b, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-30 08:20 UTC
+# run: ch11:2 (./run.sh 2) start 08:20:00 UTC
+== settings
+net.ipv4.tcp_congestion_control = cubic
+net.ipv4.tcp_sack = 1
+net.ipv4.tcp_timestamps = 1
+net.ipv4.tcp_window_scaling = 1
+net.ipv4.tcp_rmem = 4096	131072	7337952
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+== 2: two segments of one window lost, no SACK, 10 ms delay
+-- rnet, cc=reno, sack=off, run 1
+sink: 10.0.0.2:52061 200000 bytes in 0.063 s = 25.5 Mbit/s
+retrans:2 timeouts:0 fast_retrans:2
+1796026802.100005000	3977513665	1448
+1796026802.110518000	3977519457	1448
+-- rnet, cc=reno, sack=off, run 2
+sink: 10.0.0.2:54056 200000 bytes in 0.063 s = 25.5 Mbit/s
+retrans:2 timeouts:0 fast_retrans:2
+1796026804.855716000	3271481282	1448
+1796026804.865995000	3271487074	1448
+-- rnet, cc=reno, sack=off, run 3
+sink: 10.0.0.2:58697 200000 bytes in 0.062 s = 25.6 Mbit/s
+retrans:2 timeouts:0 fast_retrans:2
+1796026807.586600000	1896236311	1448
+1796026807.596928000	1896242103	1448
+-- rnet, cc=reno, sack=off, run 4
+sink: 10.0.0.2:50752 200000 bytes in 0.063 s = 25.6 Mbit/s
+retrans:2 timeouts:0 fast_retrans:2
+1796026810.342226000	3660975711	1448
+1796026810.352587000	3660981503	1448
+-- rnet, cc=reno, sack=off, run 5
+sink: 10.0.0.2:64329 200000 bytes in 0.063 s = 25.5 Mbit/s
+retrans:2 timeouts:0 fast_retrans:2
+1796026813.091771000	298736993	1448
+1796026813.102085000	298742785	1448
+-- rnet, cc=newreno, sack=off, run 1
+sink: 10.0.0.2:59204 200000 bytes in 0.073 s = 22.1 Mbit/s
+retrans:2 timeouts:0 fast_retrans:1
+1796026815.836721000	125101971	1448
+1796026815.846917000	125107763	1448
+-- rnet, cc=newreno, sack=off, run 2
+sink: 10.0.0.2:64280 200000 bytes in 0.074 s = 21.6 Mbit/s
+retrans:2 timeouts:0 fast_retrans:1
+1796026818.582062000	510581514	1448
+1796026818.592527000	510587306	1448
+-- rnet, cc=newreno, sack=off, run 3
+sink: 10.0.0.2:49737 200000 bytes in 0.073 s = 22.0 Mbit/s
+retrans:2 timeouts:0 fast_retrans:1
+1796026821.336651000	850067386	1448
+1796026821.347129000	850073178	1448
+-- rnet, cc=newreno, sack=off, run 4
+sink: 10.0.0.2:54343 200000 bytes in 0.073 s = 22.0 Mbit/s
+retrans:2 timeouts:0 fast_retrans:1
+1796026824.082983000	993791231	1448
+1796026824.093363000	993797023	1448
+-- rnet, cc=newreno, sack=off, run 5
+sink: 10.0.0.2:60374 200000 bytes in 0.073 s = 22.1 Mbit/s
+retrans:2 timeouts:0 fast_retrans:1
+1796026826.839914000	2060825934	1448
+1796026826.850258000	2060831726	1448
+# exit status 0 end 08:20:28 UTC

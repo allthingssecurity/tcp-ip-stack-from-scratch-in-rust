@@ -1,0 +1,30 @@
+# VM tcp-n2, n2-standard-2 (first tcp-n2: gVNIC, default queue count), kernel 7.0.0-1018-gcp, 2026-11-29 11:34 UTC
+Command '--version' is unknown, try 'xdp-bench help'.
+== xdp-loader features ens4
+NETDEV_XDP_ACT_BASIC:		yes
+NETDEV_XDP_ACT_REDIRECT:	yes
+NETDEV_XDP_ACT_NDO_XMIT:	no
+NETDEV_XDP_ACT_XSK_ZEROCOPY:	yes
+NETDEV_XDP_ACT_HW_OFFLOAD:	no
+NETDEV_XDP_ACT_RX_SG:		no
+NETDEV_XDP_ACT_NDO_XMIT_SG:	no
+== ethtool -l (max)
+Pre-set maximums:
+RX:		1
+TX:		1
+== xdp-bench pass native, 5 s
+  libbpf: prog 'tp_xdp_redirect_map_err': failed to find kernel BTF type ID of 'xdp_redirect_map_err': -3
+  libbpf: prog 'tp_xdp_redirect_map_err': failed to prepare load attributes: -3
+  libbpf: prog 'tp_xdp_redirect_map_err': failed to load: -3
+  libbpf: failed to load object 'xdp_basic'
+Failed to attach XDP program: No such process
+exit 0
+== dmesg
+== xdp-bench pass skb (generic), 5 s
+  libbpf: prog 'tp_xdp_redirect_map_err': failed to find kernel BTF type ID of 'xdp_redirect_map_err': -3
+  libbpf: prog 'tp_xdp_redirect_map_err': failed to prepare load attributes: -3
+  libbpf: prog 'tp_xdp_redirect_map_err': failed to load: -3
+  libbpf: failed to load object 'xdp_basic'
+Failed to attach XDP program: No such process
+== after
+(no xdp on ens4)

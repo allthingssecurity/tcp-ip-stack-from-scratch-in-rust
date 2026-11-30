@@ -1,0 +1,19 @@
+--- a/src/tcp/tcb.rs	2026-11-30 06:25:47
++++ b/src/tcp/tcb.rs	2026-11-30 06:25:47
+@@ -1046,9 +1046,14 @@
+             self.mark_lost(cfg);
+         }
+         // Window update: only from a segment newer than the last one we
+-        // took the window from (3.10.7.4, SND.WL1 and SND.WL2).
++        // took the window from (3.10.7.4, SND.WL1 and SND.WL2), or from
++        // any ACK that moves SND.UNA. SND.WND is an offset from SND.UNA:
++        // moving one without the other slides the right edge past what
++        // the peer offered (a retransmission with a newer ACK does that;
++        // Linux: tcp_may_update_window, `after(ack, tp->snd_una)`).
+         if self.snd_una.le(h.ack)
+-            && (self.snd_wl1.lt(h.seq)
++            && (advanced
++                || self.snd_wl1.lt(h.seq)
+                 || (self.snd_wl1 == h.seq && self.snd_wl2.le(h.ack)))
+         {
+             self.snd_wnd = self.peer_window(h);

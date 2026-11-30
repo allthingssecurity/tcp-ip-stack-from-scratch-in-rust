@@ -1,0 +1,49 @@
+# chapter 14 HTTP benchmark, tag vdn2: median (min-max) of the rounds; server CPU = busy share summed over its CPUs
+
+== c1
+mode      n requests/s                   p50 us                 p99 us                 server CPUs          us/request           cpu0 softirq   client CPUs
+zc        1 5,631                        156                    385                    0.115                20.43                0%             0.18
+copy      1 4,860                        182                    461                    0.088                18.12                0%             0.19
+tap       1 4,360                        212                    510                    0.102                23.45                0%             0.17
+nginx     1 4,945                        179                    435                    0.112                22.69                0%             0.18
+kernel    1 5,269                        167                    407                    0.087                16.43                0%             0.17
+
+== c50
+mode      n requests/s                   p50 us                 p99 us                 server CPUs          us/request           cpu0 softirq   client CPUs
+zc        1 100,204                      288                    672                    0.645                6.44                 1%             1.98
+copy      1 80,684                       379                    1,410                  0.502                6.22                 2%             1.84
+tap       1 93,218                       380                    900                    0.796                8.54                 3%             1.97
+nginx     1 91,530                       334                    697                    0.842                9.20                 4%             1.99
+kernel    1 93,123                       382                    767                    0.909                9.77                 6%             1.99
+
+== c50-16k
+mode      n requests/s                   p50 us                 p99 us                 server CPUs          us/request           cpu0 softirq   client CPUs
+zc        1 37,575                       1,030                  2,210                  0.919                24.47                1%             1.78
+copy      1 27,265                       1,510                  3,270                  0.926                33.95                1%             1.59
+tap       1 16,496                       2,920                  4,730                  1.021                61.89                1%             1.15
+nginx     1 36,227                       790                    1,790                  0.818                22.57                3%             2.00
+kernel    1 42,691                       646                    1,600                  0.657                15.39                4%             2.00
+
+== idle: server CPUs busy after the loads (background)
+zc       0.005
+copy     0.007
+tap      0.007
+nginx    0.006
+kernel   0.007
+
+== per round (mode load round: requests/s, server CPUs, us/request, per-CPU busy/softirq)
+zc c1 1: 5631.07 rps, 0.115, 20.43 us, cpu0=1%/0% cpu1=11%/2%
+zc c50 1: 100203.69 rps, 0.645, 6.44 us, cpu0=2%/1% cpu1=63%/11%
+zc c50-16k 1: 37574.79 rps, 0.919, 24.47 us, cpu0=1%/1% cpu1=91%/13%
+copy c1 1: 4860.1 rps, 0.088, 18.12 us, cpu0=1%/0% cpu1=8%/0%
+copy c50 1: 80683.72 rps, 0.502, 6.22 us, cpu0=3%/2% cpu1=47%/0%
+copy c50-16k 1: 27264.79 rps, 0.926, 33.95 us, cpu0=2%/1% cpu1=91%/0%
+tap c1 1: 4359.76 rps, 0.102, 23.45 us, cpu0=1%/0% cpu1=10%/0%
+tap c50 1: 93217.63 rps, 0.796, 8.54 us, cpu0=3%/3% cpu1=76%/0%
+tap c50-16k 1: 16495.51 rps, 1.021, 61.89 us, cpu0=2%/1% cpu1=100%/0%
+nginx c1 1: 4944.64 rps, 0.112, 22.69 us, cpu0=1%/0% cpu1=10%/0%
+nginx c50 1: 91529.8 rps, 0.842, 9.20 us, cpu0=5%/4% cpu1=79%/0%
+nginx c50-16k 1: 36227.08 rps, 0.818, 22.57 us, cpu0=4%/3% cpu1=78%/0%
+kernel c1 1: 5269.23 rps, 0.087, 16.43 us, cpu0=1%/0% cpu1=8%/0%
+kernel c50 1: 93123.21 rps, 0.909, 9.77 us, cpu0=7%/6% cpu1=84%/0%
+kernel c50-16k 1: 42691.16 rps, 0.657, 15.39 us, cpu0=4%/4% cpu1=61%/0%

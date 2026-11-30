@@ -1,0 +1,17 @@
+--- a/src/run.rs
++++ b/src/run.rs
+@@ -12,8 +12,12 @@
+ use std::time::{SystemTime, UNIX_EPOCH};
+ 
+ /// Frames taken from the device per wakeup before the stack gets to run
+-/// its timers and the application gets a turn.
+-pub const RX_BATCH: usize = 64;
++/// its timers and the application gets a turn. At least as many as one
++/// flush can write (the TAP's 256 transmit slots): every frame we write
++/// makes the kernel's TCP answer into the TAP's queue (txqueuelen, 1000
++/// frames), and a smaller batch lets those answers pile up until the
++/// kernel drops them (chapter 13, txroom.sh).
++pub const RX_BATCH: usize = 256;
+ 
+ /// What the application wants after its turn.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]

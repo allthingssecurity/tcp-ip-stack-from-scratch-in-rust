@@ -1,0 +1,127 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 13:30 UTC
+== 1, 2: rping answers; the kernel pings, then arping asks
+-- ip neigh show dev tap0 (before)
+-- ping -c 1 10.0.0.2
+64 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=0.243 ms
+-- ip neigh show dev tap0 (after)
+10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+-- sudo arping -c 2 -I tap0 10.0.0.2
+ARPING 10.0.0.2 from 10.0.0.1 tap0
+Unicast reply from 10.0.0.2 [02:00:00:00:00:02]  0.683ms
+Unicast reply from 10.0.0.2 [02:00:00:00:00:02]  0.722ms
+Sent 2 probes (1 broadcast(s))
+Received 2 response(s)
+-- rping's trace and counters
+rping: answering on tap0 as 10.0.0.2 (02:00:00:00:00:02)
+1795959053.513764 In  02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+1795959053.513764 Out 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype ARP (0x0806), length 60: Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1795959053.513908 In  02:00:00:00:00:01 > 02:00:00:00:00:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 64, id 40756, offset 0, flags [DF], proto ICMP (1), length 84) 10.0.0.1 > 10.0.0.2: ICMP echo request, id 11565, seq 1, length 64
+1795959053.513908 Out 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 64, id 37131, offset 0, flags [DF], proto ICMP (1), length 84) 10.0.0.2 > 10.0.0.1: ICMP echo reply, id 11565, seq 1, length 64
+1795959053.539554 In  02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 (ff:ff:ff:ff:ff:ff) tell 10.0.0.1, length 28
+1795959053.539554 Out 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype ARP (0x0806), length 60: Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1795959054.539714 In  02:00:00:00:00:01 > 02:00:00:00:00:02, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 (02:00:00:00:00:02) tell 10.0.0.1, length 28
+1795959054.539714 Out 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype ARP (0x0806), length 60: Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+arp cache:
+  10.0.0.1        02:00:00:00:00:01  expires in 56s
+counters:
+  eth_rx                         4
+  arp_rx                         3
+  arp_requests_answered          3
+  ip_rx                          1
+  ip_tx                          1
+  icmp_rx                        1
+  icmp_echo_requests_rx          1
+  icmp_echo_replies_tx           1
+== 3: rnet asks for 10.0.0.1, then for 10.0.0.9
+PING 10.0.0.1 (10.0.0.1) 56(84) bytes of data.
+1795959058.520378 Out 02:00:00:00:00:02 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959058.520529 In  02:00:00:00:00:01 > 02:00:00:00:00:02, ethertype ARP (0x0806), length 42: Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959058.520529 Out 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 64, id 38745, offset 0, flags [DF], proto ICMP (1), length 84) 10.0.0.2 > 10.0.0.1: ICMP echo request, id 49096, seq 1, length 64
+1795959058.520596 In  02:00:00:00:00:01 > 02:00:00:00:00:02, ethertype IPv4 (0x0800), length 98: (tos 0x0, ttl 64, id 44788, offset 0, flags [none], proto ICMP (1), length 84) 10.0.0.1 > 10.0.0.2: ICMP echo reply, id 49096, seq 1, length 64
+64 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=0.218 ms
+--- 10.0.0.1 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.218/0.218/0.218/0.000 ms
+arp cache:
+  10.0.0.1        02:00:00:00:00:01  expires in 59s
+counters:
+  eth_rx                         2
+  arp_rx                         1
+  arp_replies_rx                 1
+  arp_requests_tx                1
+  ip_rx                          1
+  ip_tx                          1
+  icmp_rx                        1
+PING 10.0.0.9 (10.0.0.9) 56(84) bytes of data.
+1795959058.524915 Out 02:00:00:00:00:02 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 10.0.0.9 tell 10.0.0.2, length 46
+1795959059.526156 Out 02:00:00:00:00:02 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 10.0.0.9 tell 10.0.0.2, length 46
+1795959060.527363 Out 02:00:00:00:00:02 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 10.0.0.9 tell 10.0.0.2, length 46
+--- 10.0.0.9 ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 4001ms
+arp cache:
+counters:
+  arp_requests_tx                3
+  arp_unresolved_drops           1
+  ip_tx                          1
+== 4: the kernel's entry for 10.0.0.2 over 70 s
+net.ipv4.neigh.tap0.base_reachable_time_ms = 30000
+net.ipv4.neigh.tap0.delay_first_probe_time = 5
+net.ipv4.neigh.tap0.ucast_solicit = 3
+net.ipv4.neigh.tap0.mcast_solicit = 3
+net.ipv4.neigh.tap0.retrans_time_ms = 1000
+  0s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+  2s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+  4s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+  6s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+  8s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 10s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 12s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 14s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 16s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 18s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 20s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 22s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 24s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 26s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 28s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 30s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 32s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 34s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 36s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 38s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 40s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 42s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 44s  10.0.0.2 lladdr 02:00:00:00:00:02 STALE 
+ 46s  10.0.0.2 lladdr 02:00:00:00:00:02 STALE 
+ 48s  10.0.0.2 lladdr 02:00:00:00:00:02 STALE 
+ 50s  10.0.0.2 lladdr 02:00:00:00:00:02 DELAY 
+ 52s  10.0.0.2 lladdr 02:00:00:00:00:02 DELAY 
+ 54s  10.0.0.2 lladdr 02:00:00:00:00:02 DELAY 
+ 56s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 58s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 60s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 62s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 64s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 66s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+ 68s  10.0.0.2 lladdr 02:00:00:00:00:02 REACHABLE 
+-- rping's trace (ARP only)
+1795959063.568269 In  02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+1795959063.568269 Out 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype ARP (0x0806), length 60: Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1795959119.154818 In  02:00:00:00:00:01 > 02:00:00:00:00:02, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+1795959119.154818 Out 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype ARP (0x0806), length 60: Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+== tcpdump -n -e -tt -r ch03-arp.pcap arp
+1795959053.513715 02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+1795959053.513883 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype ARP (0x0806), length 60: Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1795959053.539496 02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 (ff:ff:ff:ff:ff:ff) tell 10.0.0.1, length 28
+1795959053.539608 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype ARP (0x0806), length 60: Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1795959054.539663 02:00:00:00:00:01 > 02:00:00:00:00:02, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 (02:00:00:00:00:02) tell 10.0.0.1, length 28
+1795959054.539774 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype ARP (0x0806), length 60: Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1795959058.520411 02:00:00:00:00:02 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959058.520454 02:00:00:00:00:01 > 02:00:00:00:00:02, ethertype ARP (0x0806), length 42: Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959058.524951 02:00:00:00:00:02 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 10.0.0.9 tell 10.0.0.2, length 46
+1795959059.526192 02:00:00:00:00:02 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 10.0.0.9 tell 10.0.0.2, length 46
+1795959060.527396 02:00:00:00:00:02 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 10.0.0.9 tell 10.0.0.2, length 46
+1795959063.568213 02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+1795959063.568394 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype ARP (0x0806), length 60: Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1795959119.154725 02:00:00:00:00:01 > 02:00:00:00:00:02, ethertype ARP (0x0806), length 42: Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+1795959119.154887 02:00:00:00:00:02 > 02:00:00:00:00:01, ethertype ARP (0x0806), length 60: Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46

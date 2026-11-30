@@ -1,0 +1,13 @@
+--- a/src/tcp/tcb.rs
++++ b/src/tcp/tcb.rs
+@@ -1300,7 +1300,9 @@
+             }
+             self.rcv_nxt += ins.advanced;
+             self.counters.bytes_received += u64::from(ins.advanced);
+-            if self.released {
++            // Chapter 6 before its fix: data for any socket not owned by
++            // the application (one still in the accept queue, too) went.
++            if !self.owned {
+                 self.rx.discard();
+             }
+             if ins.out_of_order || ins.filled_gap || ins.advanced == 0 {

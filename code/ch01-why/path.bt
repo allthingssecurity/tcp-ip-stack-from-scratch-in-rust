@@ -1,0 +1,12 @@
+// Where tcp_v4_rcv() is called from, for one curl request over the veth
+// pair (the receive path runs in the sender's own context) and for any
+// other TCP segment (from the NIC: an interrupt, then NAPI).
+kprobe:tcp_v4_rcv /comm == "curl" || comm == "nginx"/ {
+  @veth[comm, kstack] = count();
+}
+kprobe:tcp_v4_rcv /comm != "curl" && comm != "nginx"/ {
+  @nic[kstack] = count();
+}
+kprobe:ep_poll_callback /comm == "curl"/ { @wakeup[kstack(14)] = count(); }
+END { print(@veth); print(@nic, 1); print(@wakeup);
+      clear(@veth); clear(@nic); clear(@wakeup); }

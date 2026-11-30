@@ -1,0 +1,21 @@
+# Passive open with every option, one request, one answer, then the
+# peer closes. Both stacks offer the same options; the window and the
+# window scale they pick are their own business, so not checked.
+0      listen 8080
++0     < S 0:0(0) win 65535 <mss 1460,sackOK,TS val 100 ecr 0,nop,wscale 7>
++0     > S. 0:0(0) ack 1 <mss 1460,sackOK,TS val * ecr 100,nop,wscale *>
++0.01  < . 1:1(0) ack 1 win 502 <nop,nop,TS val 110 ecr *>
++0     accept
+# A request with PSH: both answer it at once (rnet: ack_push).
++0     < P. 1:101(100) ack 1 win 502 <nop,nop,TS val 120 ecr *>
++0     > . 1:1(0) ack 101 <nop,nop,TS val * ecr 120>
++0     read 100
++0     write 1000
++0     > P. 1:1001(1000) ack 101 <nop,nop,TS val * ecr 120>
++0.01  < . 101:101(0) ack 1001 win 502 <nop,nop,TS val 130 ecr *>
+# The peer closes: the FIN is acknowledged at once, then our close.
++0     < F. 101:101(0) ack 1001 win 502 <nop,nop,TS val 140 ecr *>
++0     > . 1001:1001(0) ack 102 <nop,nop,TS val * ecr 140>
++0     close
++0     > F. 1001:1001(0) ack 102 <nop,nop,TS val * ecr 140>
++0.01  < . 102:102(0) ack 1002 win 502 <nop,nop,TS val 150 ecr *>

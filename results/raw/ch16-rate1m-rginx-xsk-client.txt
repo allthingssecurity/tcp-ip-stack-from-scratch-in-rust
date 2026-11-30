@@ -1,0 +1,10 @@
+# VM tcp-load, n2-highcpu-16, kernel 7.0.0-1018-gcp, 2026-11-30 07:30 UTC
+curl, kept connection: 0.001192 s
+curl, kept connection: 0.001209 s
+curl, kept connection: 0.001086 s
+-- wrk2 -t1 -c50 -R200 -d30s
+== result requests 6001 secs 30.003 rps 200.0 p50 1800 p99 2827 p999 2989 max 3046 errors connect 0 read 0 write 0 status 0 timeout 0
+-- wrk2 -t16 -c16 -R200 -d30s
+== result requests 6004 secs 30.007 rps 200.1 p50 6519 p99 8527 p999 9231 max 9560 errors connect 0 read 0 write 0 status 0 timeout 0
+-- wrk2 -t16 -c50 -R200 -d30s
+== result requests 6014 secs 30.017 rps 200.4 p50 16231 p99 21183 p999 594431 max 1021440 errors connect 0 read 0 write 0 status 0 timeout 0

@@ -1,0 +1,45 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 14:55 UTC
+steer attached to ens4 (Driver), frames for 10.128.0.46 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens4
+xsk: ens4 queue 0, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, rings of 2048, need_wakeup
+recho: echoing UDP on 10.128.0.46:7
+1795964102.783390 In  IP 10.128.0.44 > 10.128.0.46: ICMP echo request, id 11155, seq 1, length 64
+1795964102.783390 Out IP 10.128.0.46 > 10.128.0.44: ICMP echo reply, id 11155, seq 1, length 64
+1795964112.906454 In  IP 10.128.0.44 > 10.128.0.46: ICMP echo request, id 11223, seq 1, length 64
+1795964112.906454 Out IP 10.128.0.46 > 10.128.0.44: ICMP echo reply, id 11223, seq 1, length 64
+1795964113.407174 In  IP 10.128.0.44 > 10.128.0.46: ICMP echo request, id 11223, seq 2, length 64
+1795964113.407174 Out IP 10.128.0.46 > 10.128.0.44: ICMP echo reply, id 11223, seq 2, length 64
+1795964113.909273 In  IP 10.128.0.44 > 10.128.0.46: ICMP echo request, id 11223, seq 3, length 64
+1795964113.909273 Out IP 10.128.0.46 > 10.128.0.44: ICMP echo reply, id 11223, seq 3, length 64
+1795964113.913469 In  IP 10.128.0.44.37092 > 10.128.0.46.7: UDP, length 6
+recho: 6 bytes from 10.128.0.44:37092
+1795964113.913469 Out IP 10.128.0.46.7 > 10.128.0.44.37092: UDP, length 6
+1795964114.920705 In  IP 10.128.0.44.58725 > 10.128.0.46.7: UDP, length 1400
+recho: 1400 bytes from 10.128.0.44:58725
+1795964114.920705 Out IP 10.128.0.46.7 > 10.128.0.44.58725: UDP, length 1400
+recho: echoed 2 datagrams
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                         6
+  ip_rx                          6
+  ip_tx                          6
+  icmp_rx                        4
+  icmp_echo_requests_rx          4
+  icmp_echo_replies_tx           4
+  udp_rx                         2
+  udp_tx                         2
+xsk counters:
+  rx_frames                            6
+  rx_batches                           6
+  tx_frames                            6
+  tx_kicks                             6
+  completions                          6
+  fill_ring_now                     2048
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs               34
+ens4: steer attached, target 10.128.0.46
+  redirected to AF_XDP                6
+  passed, not ours                    8
+  passed, no socket                   0
+steer detached from ens4

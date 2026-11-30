@@ -1,0 +1,11 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:18 UTC
+== sudo XSK_OBJ=xdp-c/steer.o ./xsk ens4 0 10.128.0.43 zc native 25 4096 (C program from clang 18, Rust loader on aya 0.14.0)
+steer attached to ens4 in native mode, target 10.128.0.43
+bind ens4 queue 0 zc frame 4096: ok, zero-copy yes
+  12.896 rx   98 bytes  10.128.0.41 > 10.128.0.43 ICMP type 8
+  13.911 rx   98 bytes  10.128.0.41 > 10.128.0.43 ICMP type 8
+  14.935 rx   98 bytes  10.128.0.41 > 10.128.0.43 ICMP type 8
+  16.038 rx   74 bytes  10.128.0.41:55088 > 10.128.0.43:7000 TCP flags 0x02
+  17.047 rx   74 bytes  10.128.0.41:55088 > 10.128.0.43:7000 TCP flags 0x02
+  18.043 rx   53 bytes  10.128.0.41:47145 > 10.128.0.43:7001 UDP
+received 6 frames in 25 s; Stats { rx_dropped: 0, rx_invalid_descs: 0, tx_invalid_descs: 0, rx_ring_full: 0, rx_fill_ring_empty_descs: 0, tx_ring_empty_descs: 280 }

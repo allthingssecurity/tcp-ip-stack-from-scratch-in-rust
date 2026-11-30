@@ -1,0 +1,28 @@
+# VM v-b2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 07:58 UTC
+# run: ch09tput (env RUNS=5 sh tput.sh) start 07:53:54 UTC
+== netem
+qdisc netem 8025: root refcnt 2 limit 10000 delay 10ms
+qdisc netem 8026: root refcnt 2 limit 10000 delay 10ms
+== 1: the kernel sends 20000000 bytes to rnet (recv_buf 4 MiB)
+window_scale=7 run 1: 1.398 s, 114.4 Mbit/s (wscale:10,7), kernel retransmitted 1803, tap0 dropped 1804, netem dropped 0
+window_scale=7 run 2: 1.583 s, 101.1 Mbit/s (wscale:10,7), kernel retransmitted 1537, tap0 dropped 1538, netem dropped 0
+window_scale=7 run 3: 1.177 s, 135.9 Mbit/s (wscale:10,7), kernel retransmitted 1453, tap0 dropped 1454, netem dropped 0
+window_scale=7 run 4: 1.391 s, 115.0 Mbit/s (wscale:10,7), kernel retransmitted 1814, tap0 dropped 1815, netem dropped 0
+window_scale=7 run 5: 1.731 s, 92.4 Mbit/s (wscale:10,7), kernel retransmitted 1503, tap0 dropped 1504, netem dropped 0
+window_scale=off run 1: 6.370 s, 25.1 Mbit/s (no wscale), kernel retransmitted 0, tap0 dropped 1, netem dropped 0
+window_scale=off run 2: 6.371 s, 25.1 Mbit/s (no wscale), kernel retransmitted 0, tap0 dropped 1, netem dropped 0
+window_scale=off run 3: 6.375 s, 25.1 Mbit/s (no wscale), kernel retransmitted 0, tap0 dropped 1, netem dropped 0
+window_scale=off run 4: 6.372 s, 25.1 Mbit/s (no wscale), kernel retransmitted 0, tap0 dropped 1, netem dropped 0
+window_scale=off run 5: 6.374 s, 25.1 Mbit/s (no wscale), kernel retransmitted 0, tap0 dropped 1, netem dropped 0
+== 2: rnet sends 20000000 bytes to the kernel (cc=none)
+window_scale=7 run 1: 0.240 s, 666.7 Mbit/s (wscale:10,7), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=7 run 2: 0.208 s, 769.2 Mbit/s (wscale:10,7), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=7 run 3: 0.213 s, 751.2 Mbit/s (wscale:10,7), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=7 run 4: 0.220 s, 727.3 Mbit/s (wscale:10,7), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=7 run 5: 0.219 s, 730.6 Mbit/s (wscale:10,7), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=off run 1: 6.321 s, 25.3 Mbit/s (no wscale), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=off run 2: 6.300 s, 25.4 Mbit/s (no wscale), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=off run 3: 6.342 s, 25.2 Mbit/s (no wscale), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=off run 4: 6.318 s, 25.3 Mbit/s (no wscale), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=off run 5: 6.342 s, 25.2 Mbit/s (no wscale), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+# exit status 0 end 07:55:18 UTC

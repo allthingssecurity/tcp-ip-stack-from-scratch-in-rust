@@ -1,0 +1,18 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 13:34 UTC
+reading from file /home/user/code/ch05-udp/out/ch05-nic.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+1795959221.221333 IP (tos 0x0, ttl 63, id 38745, offset 0, flags [DF], proto UDP (17), length 57)
+    10.128.0.43.56898 > 169.254.169.254.53: 5+ A? example.com. (29)
+1795959221.223967 IP (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 89)
+    169.254.169.254.53 > 10.128.0.43.56898: 5 2/0/0 example.com. A 172.66.147.243, example.com. A 104.20.23.154 (61)
+1795959221.227638 IP (tos 0x0, ttl 63, id 7436, offset 0, flags [DF], proto UDP (17), length 57)
+    10.128.0.43.59785 > 169.254.169.254.53: 22835+ AAAA? example.com. (29)
+1795959221.245682 IP (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 113)
+    169.254.169.254.53 > 10.128.0.43.59785: 22835 2/0/0 example.com. AAAA 2606:4700:10::ac42:93f3, example.com. AAAA 2606:4700:10::6814:179a (85)
+1795959221.253167 IP (tos 0x0, ttl 63, id 25348, offset 0, flags [DF], proto UDP (17), length 66)
+    10.128.0.43.63224 > 169.254.169.254.53: 52744+ A? no-such-name.invalid. (38)
+1795959221.261045 IP (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 141)
+    169.254.169.254.53 > 10.128.0.43.63224: 52744 NXDomain 0/1/0 (113)
+1795959221.275325 IP (tos 0x0, ttl 64, id 51728, offset 0, flags [none], proto UDP (17), length 80)
+    10.128.0.43.53470 > 169.254.169.254.53: 55979+ [1au] A? example.com. (52)
+1795959221.283412 IP (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 100)
+    169.254.169.254.53 > 10.128.0.43.53470: 55979 2/0/1 example.com. A 104.20.23.154, example.com. A 172.66.147.243 (72)

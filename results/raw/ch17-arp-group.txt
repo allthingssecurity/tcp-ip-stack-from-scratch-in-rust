@@ -1,0 +1,10 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 19:44 UTC
+-- sender MAC ff:ff:ff:ff:ff:ff: ip neigh
+10.0.0.9 lladdr ff:ff:ff:ff:ff:ff STALE 
+-- sender MAC 01:00:5e:00:00:01: ip neigh
+10.0.0.9 lladdr 01:00:5e:00:00:01 STALE 
+19:44:02.150407 ff:ff:ff:ff:ff:ff > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 10.0.0.1 tell 10.0.0.9, length 46
+19:44:02.619534 02:00:00:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype IPv4 (0x0800), length 98: 10.0.0.1 > 10.0.0.9: ICMP echo request, id 40415, seq 1, length 64
+19:44:05.222637 01:00:5e:00:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 60: Request who-has 10.0.0.1 tell 10.0.0.9, length 46
+19:44:05.222729 02:00:00:00:00:01 > 01:00:5e:00:00:01, ethertype ARP (0x0806), length 42: Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+19:44:05.691179 02:00:00:00:00:01 > 01:00:5e:00:00:01, ethertype IPv4 (0x0800), length 98: 10.0.0.1 > 10.0.0.9: ICMP echo request, id 40424, seq 1, length 64

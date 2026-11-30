@@ -1,0 +1,32 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 11:38 UTC
+               total        used        free      shared  buff/cache   available
+Mem:             953         363         214           0         499         590
+2
+rustc 1.97.1 (8bab26f4f 2026-07-14) (built from a source tarball)
+cargo 1.97.1 (c980f4866 2026-06-30) (built from a source tarball)
+== cargo fetch (empty registry)
+fetch: 1.71 s wall, 68120 KB max RSS
+name = "libc"
+version = "0.2.191"
+== cargo build --release (clean)
+   Compiling libc v0.2.191
+   Compiling tap-read v0.1.0 (/home/user/code/ch00-probe/tap-read)
+    Finished `release` profile [optimized] target(s) in 11.44s
+build: 11.67 s wall, 3.00 s user, 255864 KB max RSS (largest single process)
+-rwxrwxr-x 2 user user 469440 Nov 29 11:39 ../target/release/tap-read
+== cargo clippy
+clippy: 2.94 s wall, 246832 KB max RSS
+== rustfmt --check
+Diff in /home/user/code/ch00-probe/tap-read/src/main.rs:44:
+         let n = tap.read(&mut buf)?; // one read() returns one whole frame
+         let f = &buf[..n];
+         let ty = u16::from_be_bytes([f[12], f[13]]);
+-        print!("{n:4} bytes {} > {} type {ty:#06x}", mac(&f[6..12]), mac(&f[..6]));
++        print!(
++            "{n:4} bytes {} > {} type {ty:#06x}",
++            mac(&f[6..12]),
++            mac(&f[..6])
++        );
+         if ty == 0x0806 && n >= 42 {
+             let ip = |o: usize| format!("{}.{}.{}.{}", f[o], f[o + 1], f[o + 2], f[o + 3]);
+             let op = u16::from_be_bytes([f[20], f[21]]);

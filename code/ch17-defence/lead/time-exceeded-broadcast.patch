@@ -1,0 +1,29 @@
+--- a/src/stack.rs
++++ b/src/stack.rs
+@@ -231,7 +231,11 @@
+             self.stats.ip_not_for_us += 1;
+             return;
+         }
+-        if !ipv4::is_unicast_host(h.src) {
++        // RFC 1122 3.2.1.3: our subnet's broadcast address is not a host
++        // either, though is_unicast_host cannot know it.
++        if !ipv4::is_unicast_host(h.src)
++            || self.routes.is_subnet_broadcast(h.src)
++        {
+             self.stats.ip_bad_source += 1;
+             return;
+         }
+@@ -621,6 +625,13 @@
+         if h.frag_offset != 0 || !ipv4::is_unicast_host(h.src) {
+             return;
+         }
++        // RFC 1122 3.2.2: never about a datagram to a broadcast or
++        // multicast address. The receive path knows about broadcasts; the
++        // reassembly timeout only has the first fragment's header, so the
++        // check belongs here (Linux: icmp_send's RTCF_BROADCAST test).
++        if h.dst != self.cfg.ip {
++            return;
++        }
+         if h.proto == ipv4::PROTO_ICMP {
+             let t = packet.get(h.header_len).copied();
+             let is_error =

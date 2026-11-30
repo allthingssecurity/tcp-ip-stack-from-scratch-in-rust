@@ -1,0 +1,17 @@
+# rnet-xdp: loads the XDP program (../ebpf) onto an interface, tells it
+# our IP address, and pins its link and maps in bpffs so that it stays
+# attached after the loader exits and rnet can find the XSKMAP. Its own
+# workspace, like ../ebpf: rnet itself depends on libc only.
+[package]
+name = "rnet-xdp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+
+[dependencies]
+# aya 0.15 and later need rustc 1.98; Ubuntu's is 1.97.
+aya = "=0.14.0"
+
+[workspace]
+resolver = "3"

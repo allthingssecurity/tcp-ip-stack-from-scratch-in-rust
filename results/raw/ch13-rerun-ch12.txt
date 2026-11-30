@@ -1,0 +1,161 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:07 UTC
+== 1: the handshake
+rnc: received 0 bytes in 0.004 s
+rnc: TIME-WAIT 10.0.0.2:65237 10.0.0.1:5001 wscale:10,7 rto:1000 backoff:0 rtt:0.667/1.025 mss:1448 snd_wnd:65536 rcv_wnd:262016 unacked:0 segs_out:4 segs_in:2 retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack cubic cwnd:10
+1796000557.295213 IP 10.0.0.2.65237 > 10.0.0.1.5001: Flags [S], seq 1547990455, win 65535, options [mss 1460,sackOK,TS val 1011442333 ecr 0,nop,wscale 7], length 0
+1796000557.295252 IP 10.0.0.1.5001 > 10.0.0.2.65237: Flags [S.], seq 2928603502, ack 1547990456, win 65160, options [mss 1460,sackOK,TS val 309947775 ecr 1011442333,nop,wscale 10], length 0
+1796000557.295311 IP 10.0.0.2.65237 > 10.0.0.1.5001: Flags [.], ack 2928603503, win 2048, options [nop,nop,TS val 1011442333 ecr 309947775], length 0
+1796000557.295352 IP 10.0.0.2.65237 > 10.0.0.1.5001: Flags [FP.], seq 1547990456:1547990462, ack 2928603503, win 2048, options [nop,nop,TS val 1011442333 ecr 309947775], length 6
+== 2: four losses in one window, rnet sends 300 kB, 10 ms
+-- sack=on, run 1
+sink: 10.0.0.2:55643 300000 bytes in 0.064 s = 37.6 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796000560.544553000	10.0.0.2	2819338308	1448
+1796000560.544556000	10.0.0.2	2819341204	1448
+1796000560.544559000	10.0.0.2	2819344100	1448
+1796000560.544562000	10.0.0.2	2819346996	1448
+-- sack=on, run 2
+sink: 10.0.0.2:64938 300000 bytes in 0.083 s = 28.9 Mbit/s
+retrans:6 timeouts:0 fast_retrans:1  tcp_rescue_retransmits 1
+-- sack=on, run 3
+sink: 10.0.0.2:64281 300000 bytes in 0.083 s = 28.9 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 -- sack=off, run 1
+sink: 10.0.0.2:51931 300000 bytes in 0.095 s = 25.3 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796000564.401140000	10.0.0.2	2987431951	1448
+1796000564.412241000	10.0.0.2	2987434847	1448
+1796000564.422472000	10.0.0.2	2987437743	1448
+1796000564.432886000	10.0.0.2	2987440639	1448
+-- sack=off, run 2
+sink: 10.0.0.2:51735 300000 bytes in 0.094 s = 25.7 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 -- sack=off, run 3
+sink: 10.0.0.2:63429 300000 bytes in 0.103 s = 23.2 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 == 4: random loss on what rnet sends: 2 MB, 10 ms
+-- loss 1%, sack=on, run 1
+sink: 10.0.0.2:52857 2000000 bytes in 0.295 s = 54.2 Mbit/s
+retrans:11 timeouts:0 fast_retrans:6 lost_retrans:1  tcp_rescue_retransmits 1
+-- loss 1%, sack=on, run 2
+sink: 10.0.0.2:65229 2000000 bytes in 0.531 s = 30.1 Mbit/s
+retrans:7 timeouts:0 fast_retrans:6 -- loss 1%, sack=on, run 3
+sink: 10.0.0.2:64048 2000000 bytes in 0.865 s = 18.5 Mbit/s
+retrans:14 timeouts:0 fast_retrans:12 lost_retrans:1 -- loss 1%, sack=off, run 1
+sink: 10.0.0.2:54560 2000000 bytes in 0.575 s = 27.8 Mbit/s
+retrans:16 timeouts:0 fast_retrans:11 -- loss 1%, sack=off, run 2
+sink: 10.0.0.2:62411 2000000 bytes in 0.980 s = 16.3 Mbit/s
+retrans:15 timeouts:1 fast_retrans:12 -- loss 1%, sack=off, run 3
+sink: 10.0.0.2:51676 2000000 bytes in 0.409 s = 39.1 Mbit/s
+retrans:12 timeouts:0 fast_retrans:8 -- loss 5%, sack=on, run 1
+sink: 10.0.0.2:58747 2000000 bytes in 2.152 s = 7.4 Mbit/s
+retrans:65 timeouts:0 fast_retrans:47 lost_retrans:1 -- loss 5%, sack=on, run 2
+sink: 10.0.0.2:49740 2000000 bytes in 2.005 s = 8.0 Mbit/s
+retrans:71 timeouts:0 fast_retrans:45 lost_retrans:6  tcp_rescue_retransmits 1
+-- loss 5%, sack=on, run 3
+sink: 10.0.0.2:52632 2000000 bytes in 2.055 s = 7.8 Mbit/s
+retrans:63 timeouts:0 fast_retrans:46 lost_retrans:2 -- loss 5%, sack=on, run 4
+sink: 10.0.0.2:59266 2000000 bytes in 1.595 s = 10.0 Mbit/s
+retrans:80 timeouts:1 fast_retrans:34 lost_retrans:4  tcp_rescue_retransmits 1
+-- loss 5%, sack=on, run 5
+sink: 10.0.0.2:62658 2000000 bytes in 2.334 s = 6.9 Mbit/s
+retrans:74 timeouts:0 fast_retrans:54 lost_retrans:3 -- loss 5%, sack=off, run 1
+sink: 10.0.0.2:64025 2000000 bytes in 2.982 s = 5.4 Mbit/s
+retrans:132 timeouts:5 fast_retrans:44 -- loss 5%, sack=off, run 2
+sink: 10.0.0.2:52141 2000000 bytes in 2.411 s = 6.6 Mbit/s
+retrans:85 timeouts:2 fast_retrans:43 -- loss 5%, sack=off, run 3
+sink: 10.0.0.2:49817 2000000 bytes in 4.811 s = 3.3 Mbit/s
+retrans:123 timeouts:12 fast_retrans:43 -- loss 5%, sack=off, run 4
+sink: 10.0.0.2:57168 2000000 bytes in 2.602 s = 6.1 Mbit/s
+retrans:131 timeouts:3 fast_retrans:42 -- loss 5%, sack=off, run 5
+sink: 10.0.0.2:55757 2000000 bytes in 2.252 s = 7.1 Mbit/s
+retrans:259 timeouts:7 fast_retrans:14 == 5: random loss on what the kernel sends to rnet: 2 MB, 10 ms
+-- loss 1%, rnet sack=on, run 1
+received 2000000 bytes in 1.798 s
+TcpRetransSegs 23 0.0;TcpExtTCPSackRecovery 19 0.0;TcpExtTCPFastRetrans 23 0.0;TcpExtTCPSackMerged 175 0.0;TcpExtTCPSackShiftFallback 22 0.0;
+-- loss 1%, rnet sack=on, run 2
+received 2000000 bytes in 0.183 s
+TcpRetransSegs 16 0.0;TcpExtTCPSackRecovery 5 0.0;TcpExtTCPFastRetrans 16 0.0;TcpExtTCPSackMerged 589 0.0;TcpExtTCPSackShiftFallback 14 0.0;
+-- loss 1%, rnet sack=on, run 3
+received 2000000 bytes in 0.784 s
+TcpRetransSegs 16 0.0;TcpExtTCPSackRecovery 9 0.0;TcpExtTCPFastRetrans 16 0.0;TcpExtTCPSackMerged 322 0.0;TcpExtTCPSackShiftFallback 15 0.0;
+-- loss 1%, rnet sack=off, run 1
+received 2000000 bytes in 0.232 s
+TcpRetransSegs 11 0.0;TcpExtTCPRenoRecovery 5 0.0;TcpExtTCPFastRetrans 11 0.0;
+-- loss 1%, rnet sack=off, run 2
+received 2000000 bytes in 0.981 s
+TcpRetransSegs 14 0.0;TcpExtTCPRenoRecovery 12 0.0;TcpExtTCPFastRetrans 14 0.0;
+-- loss 1%, rnet sack=off, run 3
+received 2000000 bytes in 0.993 s
+TcpRetransSegs 13 0.0;TcpExtTCPRenoRecovery 11 0.0;TcpExtTCPFastRetrans 13 0.0;
+-- loss 5%, rnet sack=on, run 1
+received 2000000 bytes in 3.478 s
+TcpRetransSegs 63 0.0;TcpExtTCPSackRecovery 46 0.0;TcpExtTCPLostRetransmit 4 0.0;TcpExtTCPFastRetrans 63 0.0;TcpExtTCPSackMerged 237 0.0;TcpExtTCPSackShiftFallback 56 0.0;
+-- loss 5%, rnet sack=on, run 2
+received 2000000 bytes in 2.834 s
+TcpRetransSegs 68 0.0;TcpExtTCPSackRecovery 42 0.0;TcpExtTCPLostRetransmit 4 0.0;TcpExtTCPFastRetrans 67 0.0;TcpExtTCPSackMerged 492 0.0;TcpExtTCPSackShiftFallback 62 0.0;
+-- loss 5%, rnet sack=on, run 3
+received 2000000 bytes in 3.615 s
+TcpRetransSegs 69 0.0;TcpExtTCPSackRecovery 53 0.0;TcpExtTCPFastRetrans 69 0.0;TcpExtTCPSackMerged 263 0.0;TcpExtTCPSackShiftFallback 66 0.0;
+-- loss 5%, rnet sack=on, run 4
+received 2000000 bytes in 3.324 s
+TcpRetransSegs 64 0.0;TcpExtTCPSackRecovery 49 0.0;TcpExtTCPFastRetrans 64 0.0;TcpExtTCPSackMerged 273 0.0;TcpExtTCPSackShiftFallback 62 0.0;
+-- loss 5%, rnet sack=on, run 5
+received 2000000 bytes in 3.903 s
+TcpRetransSegs 83 0.0;TcpExtTCPSackRecovery 57 0.0;TcpExtTCPLostRetransmit 1 0.0;TcpExtTCPFastRetrans 83 0.0;TcpExtTCPSackMerged 251 0.0;TcpExtTCPSackShiftFallback 74 0.0;
+-- loss 5%, rnet sack=off, run 1
+received 2000000 bytes in 6.163 s
+TcpRetransSegs 146 0.0;TcpExtTCPRenoRecovery 40 0.0;TcpExtTCPLostRetransmit 8 0.0;TcpExtTCPFastRetrans 54 0.0;TcpExtTCPTimeouts 12 0.0;TcpExtTCPRenoRecoveryFail 8 0.0;
+-- loss 5%, rnet sack=off, run 2
+received 2000000 bytes in 6.377 s
+TcpRetransSegs 181 0.0;TcpExtTCPRenoRecovery 36 0.0;TcpExtTCPLostRetransmit 33 0.0;TcpExtTCPFastRetrans 55 0.0;TcpExtTCPTimeouts 14 0.0;TcpExtTCPRenoRecoveryFail 6 0.0;
+-- loss 5%, rnet sack=off, run 3
+received 2000000 bytes in 5.490 s
+TcpRetransSegs 80 0.0;TcpExtTCPRenoRecovery 46 0.0;TcpExtTCPLostRetransmit 2 0.0;TcpExtTCPFastRetrans 62 0.0;TcpExtTCPTimeouts 6 0.0;TcpExtTCPRenoRecoveryFail 3 0.0;
+-- loss 5%, rnet sack=off, run 4
+received 2000000 bytes in 7.543 s
+TcpRetransSegs 87 0.0;TcpExtTCPRenoRecovery 54 0.0;TcpExtTCPLostRetransmit 2 0.0;TcpExtTCPFastRetrans 69 0.0;TcpExtTCPTimeouts 12 0.0;TcpExtTCPRenoRecoveryFail 5 0.0;
+-- loss 5%, rnet sack=off, run 5
+received 2000000 bytes in 3.914 s
+TcpRetransSegs 280 0.0;TcpExtTCPRenoRecovery 14 0.0;TcpExtTCPLostRetransmit 16 0.0;TcpExtTCPFastRetrans 42 0.0;TcpExtTCPTimeouts 11 0.0;TcpExtTCPRenoRecoveryFail 3 0.0;
+== 6: the kernel on both ends, the same loss and delay
+kernel, sack=1, loss 1%: 0.352 s, 13 retransmissions, 0 timeouts, netem dropped 13
+kernel, sack=1, loss 1%: 1.402 s, 18 retransmissions, 0 timeouts, netem dropped 16
+kernel, sack=1, loss 1%: 0.851 s, 13 retransmissions, 0 timeouts, netem dropped 11
+kernel, sack=0, loss 1%: 0.606 s, 18 retransmissions, 0 timeouts, netem dropped 18
+kernel, sack=0, loss 1%: 0.626 s, 16 retransmissions, 1 timeouts, netem dropped 10
+kernel, sack=0, loss 1%: 0.770 s, 12 retransmissions, 0 timeouts, netem dropped 11
+kernel, sack=1, loss 5%: 3.373 s, 78 retransmissions, 0 timeouts, netem dropped 78
+kernel, sack=1, loss 5%: 2.248 s, 64 retransmissions, 0 timeouts, netem dropped 63
+kernel, sack=1, loss 5%: 2.824 s, 55 retransmissions, 0 timeouts, netem dropped 56
+kernel, sack=1, loss 5%: 4.367 s, 80 retransmissions, 1 timeouts, netem dropped 80
+kernel, sack=1, loss 5%: 3.434 s, 71 retransmissions, 0 timeouts, netem dropped 69
+kernel, sack=0, loss 5%: 4.931 s, 72 retransmissions, 6 timeouts, netem dropped 70
+kernel, sack=0, loss 5%: 6.060 s, 81 retransmissions, 9 timeouts, netem dropped 79
+kernel, sack=0, loss 5%: 8.010 s, 83 retransmissions, 13 timeouts, netem dropped 83
+kernel, sack=0, loss 5%: 6.949 s, 93 retransmissions, 13 timeouts, netem dropped 75
+kernel, sack=0, loss 5%: 4.694 s, 65 retransmissions, 3 timeouts, netem dropped 65
+== 7a: the last of 5 segments lost three times, timestamps on and off
+-- timestamps=off
+sink: 10.0.0.2:52438 7240 bytes in 7.015 s = 0.0 Mbit/s
+retrans:3 timeouts:3 fast_retrans:0 rto:8000 backoff:3 rtt:16.173/8.571
+-- timestamps=on
+sink: 10.0.0.2:59732 7240 bytes in 7.016 s = 0.0 Mbit/s
+retrans:3 timeouts:3 fast_retrans:0 rto:1000 backoff:0 rtt:15.590/8.221
+== 7b: PAWS, an old segment replayed into the window
+-- rnet, timestamps=on
+saved the frame of A: seq 1546070136, TS (1256393113, 2800139336)
+replayed it with seq 1546070336
+rnc received: A*100 B*100 C*100
+  tcp_paws_rejected              1
+-- rnet, timestamps=off
+saved the frame of A: seq 3118652809, TS None
+replayed it with seq 3118653009
+rnc received: A*100 B*100 A*100
+  tcp_out_of_window              2
+-- the kernel on both ends, net.ipv4.tcp_timestamps=1
+saved the frame of A: seq 291785177, TS (3510883135, 2701774771)
+replayed it with seq 291785377
+cat: 300 bytes: A*100 B*100 C*100
+TcpExtPAWSEstab                 1                  0.0
+-- the kernel on both ends, net.ipv4.tcp_timestamps=0
+saved the frame of A: seq 1861282047, TS None
+replayed it with seq 1861282247
+cat: 300 bytes: A*100 B*100 A*100
+TcpExtDelayedACKLost            1                  0.0
+== ch12-sack: exit 0 after 215 s

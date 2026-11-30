@@ -1,0 +1,13 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 12:29 UTC
+== clean build (incl. crates.io fetch), xsk-ebpf (aya-ebpf 0.2.1) + xsk (aya 0.14.0), Ubuntu rustc 1.97.1, RUSTC_BOOTSTRAP=1; started 12:05 UTC
+-rw-rw-r-- 2 user user   85816 Nov 29 12:18 target-ebpf/bpfel-unknown-none/release/xsk-steer
+-rwxrwxr-x 2 user user 1673336 Nov 29 12:28 target/release/xsk
+fetch+build: 1371.43 s wall, 649428 KB max RSS of the largest process
+BUILD-EXIT 0
+               total        used        free      shared  buff/cache   available
+Mem:             953         303         254           0         508         649
+Swap:           2047          62        1985
+NAME      TYPE SIZE  USED PRIO
+/swapfile file   2G 62.9M   -1
+-rw-rw-r-- 2 user user   85816 12:18:25 /home/user/code/ch00-probe/target-ebpf/bpfel-unknown-none/release/xsk-steer
+-rwxrwxr-x 2 user user 1673336 12:28:40 /home/user/code/ch00-probe/target/release/xsk

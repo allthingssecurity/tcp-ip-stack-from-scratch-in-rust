@@ -1,0 +1,33 @@
+# VM v-d-cl, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 07:52 UTC
+ready after 1
+-- echo hello | nc -N 10.128.0.62 7
+hello
+-- 100000 bytes through the echo: sha256 sent, sha256 back
+565c078fa2822b0e8d895973eecb137353a1223f6551bcc83ac04d1c096ea996  -
+565c078fa2822b0e8d895973eecb137353a1223f6551bcc83ac04d1c096ea996  -
+== tcpdump -n -tt -r ch14-tcp-echo.pcap (on the client), first lines
+1796025170.443612 IP 10.128.0.61.38552 > 10.128.0.62.7: Flags [S], seq 3006178864, win 65320, options [mss 1420,sackOK,TS val 1055833552 ecr 0,nop,wscale 10], length 0
+1796025170.443960 IP 10.128.0.62.7 > 10.128.0.61.38552: Flags [S.], seq 4035280566, ack 3006178865, win 65535, options [mss 1420,sackOK,TS val 2923003205 ecr 1055833552,nop,wscale 7], length 0
+1796025170.443998 IP 10.128.0.61.38552 > 10.128.0.62.7: Flags [.], ack 1, win 64, options [nop,nop,TS val 1055833552 ecr 2923003205], length 0
+1796025170.444073 IP 10.128.0.61.38552 > 10.128.0.62.7: Flags [P.], seq 1:7, ack 1, win 64, options [nop,nop,TS val 1055833552 ecr 2923003205], length 6
+1796025170.444161 IP 10.128.0.61.38552 > 10.128.0.62.7: Flags [F.], seq 7, ack 1, win 64, options [nop,nop,TS val 1055833552 ecr 2923003205], length 0
+1796025170.444259 IP 10.128.0.62.7 > 10.128.0.61.38552: Flags [P.], seq 1:7, ack 7, win 2048, options [nop,nop,TS val 2923003206 ecr 1055833552], length 6
+1796025170.444282 IP 10.128.0.61.38552 > 10.128.0.62.7: Flags [.], ack 7, win 64, options [nop,nop,TS val 1055833552 ecr 2923003206], length 0
+1796025170.444378 IP 10.128.0.62.7 > 10.128.0.61.38552: Flags [.], ack 8, win 2047, options [nop,nop,TS val 2923003206 ecr 1055833552], length 0
+1796025170.444378 IP 10.128.0.62.7 > 10.128.0.61.38552: Flags [F.], seq 7, ack 8, win 2047, options [nop,nop,TS val 2923003206 ecr 1055833552], length 0
+1796025170.444396 IP 10.128.0.61.38552 > 10.128.0.62.7: Flags [.], ack 8, win 64, options [nop,nop,TS val 1055833552 ecr 2923003206], length 0
+1796025170.451750 IP 10.128.0.61.38568 > 10.128.0.62.7: Flags [S], seq 662769328, win 65320, options [mss 1420,sackOK,TS val 3428654815 ecr 0,nop,wscale 10], length 0
+1796025170.452073 IP 10.128.0.62.7 > 10.128.0.61.38568: Flags [S.], seq 2776385306, ack 662769329, win 65535, options [mss 1420,sackOK,TS val 2970427262 ecr 3428654815,nop,wscale 7], length 0
+1796025170.452099 IP 10.128.0.61.38568 > 10.128.0.62.7: Flags [.], ack 1, win 64, options [nop,nop,TS val 3428654815 ecr 2970427262], length 0
+1796025170.452209 IP 10.128.0.61.38568 > 10.128.0.62.7: Flags [P.], seq 1:7041, ack 1, win 64, options [nop,nop,TS val 3428654815 ecr 2970427262], length 7040
+1796025170.452274 IP 10.128.0.61.38568 > 10.128.0.62.7: Flags [P.], seq 7041:14081, ack 1, win 64, options [nop,nop,TS val 3428654815 ecr 2970427262], length 7040
+1796025170.452483 IP 10.128.0.62.7 > 10.128.0.61.38568: Flags [.], ack 2817, win 2026, options [nop,nop,TS val 2970427262 ecr 3428654815], length 0
+1796025170.452483 IP 10.128.0.62.7 > 10.128.0.61.38568: Flags [.], ack 5633, win 2004, options [nop,nop,TS val 2970427262 ecr 3428654815], length 0
+1796025170.452483 IP 10.128.0.62.7 > 10.128.0.61.38568: Flags [P.], seq 1:7041, ack 7041, win 2048, options [nop,nop,TS val 2970427262 ecr 3428654815], length 7040
+1796025170.452504 IP 10.128.0.61.38568 > 10.128.0.62.7: Flags [P.], seq 14081:19713, ack 1, win 64, options [nop,nop,TS val 3428654816 ecr 2970427262], length 5632
+1796025170.452535 IP 10.128.0.62.7 > 10.128.0.61.38568: Flags [.], ack 9857, win 2026, options [nop,nop,TS val 2970427262 ecr 3428654815], length 0
+1796025170.452535 IP 10.128.0.62.7 > 10.128.0.61.38568: Flags [.], ack 12673, win 2004, options [nop,nop,TS val 2970427262 ecr 3428654815], length 0
+1796025170.452535 IP 10.128.0.62.7 > 10.128.0.61.38568: Flags [P.], seq 7041:14081, ack 14081, win 2048, options [nop,nop,TS val 2970427262 ecr 3428654815], length 7040
+1796025170.452700 IP 10.128.0.62.7 > 10.128.0.61.38568: Flags [.], ack 16897, win 2026, options [nop,nop,TS val 2970427262 ecr 3428654816], length 0
+1796025170.452700 IP 10.128.0.62.7 > 10.128.0.61.38568: Flags [.], ack 19713, win 2004, options [nop,nop,TS val 2970427262 ecr 3428654816], length 0
+... 72 packets

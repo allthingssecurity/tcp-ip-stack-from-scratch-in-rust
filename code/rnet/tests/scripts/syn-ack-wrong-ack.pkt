@@ -1,0 +1,13 @@
+# Our SYN is answered with an ACK for something else (a TIME-WAIT socket
+# of an old connection does that, chapters 7 and 10). RFC 9293 3.10.7.3:
+# send a RST with that ACK as its sequence number, and stay in SYN-SENT.
+# rnet sends its SYN again when the retransmission timer fires (1 s);
+# Linux re-arms the timer to 2 jiffies (tcp_rcv_synsent_state_process).
+%option sack=off,timestamps=off,window_scale=off
+0      connect 9000
++0     > S 0:0(0) <mss 1460>
++0     < . 5000:5000(0) ack 7777 win 65535
++0     > R 7777:7777(0)
++1     > S 0:0(0) <mss 1460>
++0     < S. 0:0(0) ack 1 win 65535 <mss 1460>
++0     > . 1:1(0) ack 1

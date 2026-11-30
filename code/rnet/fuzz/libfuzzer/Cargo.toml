@@ -1,0 +1,24 @@
+# Route (a): the same targets under libFuzzer, through the libfuzzer-sys
+# crate, which compiles libFuzzer's C++ sources with the system's C++
+# compiler. Its own workspace: the only crates.io dependency of the
+# fuzzing chapter lives here (see Cargo.lock for libfuzzer-sys's own:
+# arbitrary, cc, jobserver, libc, shlex, ...).
+[package]
+name = "rnet-libfuzzer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+[dependencies]
+libfuzzer-sys = "0.4"
+rnet-fuzz = { path = "../targets" }
+
+[workspace]
+resolver = "3"
+
+[profile.release]
+debug-assertions = true
+overflow-checks = true
+debug = "line-tables-only"

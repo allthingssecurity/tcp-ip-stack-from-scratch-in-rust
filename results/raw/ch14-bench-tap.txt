@@ -1,0 +1,43 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 14:37 UTC
+== window 1, run 1
+udpbench: 10.0.0.2:7 64-byte requests, window 1, 5.00 s: sent 149318 received 149318 lost 0 stray 0
+udpbench: 29863 req/s, rtt us p50 31.4 p90 36.8 p99 57.3 p999 200.6 max 1305.6
+== window 1, run 2
+udpbench: 10.0.0.2:7 64-byte requests, window 1, 5.00 s: sent 149213 received 149213 lost 0 stray 0
+udpbench: 29843 req/s, rtt us p50 31.4 p90 36.9 p99 57.8 p999 206.5 max 1136.9
+== window 1, run 3
+udpbench: 10.0.0.2:7 64-byte requests, window 1, 5.00 s: sent 146806 received 146806 lost 0 stray 0
+udpbench: 29361 req/s, rtt us p50 31.5 p90 37.8 p99 63.8 p999 223.2 max 702.7
+== window 1, run 4
+udpbench: 10.0.0.2:7 64-byte requests, window 1, 5.00 s: sent 148101 received 148101 lost 0 stray 0
+udpbench: 29620 req/s, rtt us p50 31.5 p90 37.3 p99 61.1 p999 212.8 max 437.8
+== window 1, run 5
+udpbench: 10.0.0.2:7 64-byte requests, window 1, 5.00 s: sent 149306 received 149306 lost 0 stray 0
+udpbench: 29861 req/s, rtt us p50 31.3 p90 37.0 p99 57.9 p999 199.7 max 2072.6
+== window 32, run 1
+udpbench: 10.0.0.2:7 64-byte requests, window 32, 5.00 s: sent 871504 received 871473 lost 0 stray 0
+udpbench: 174294 req/s, rtt us p50 180.7 p90 204.6 p99 308.0 p999 424.3 max 773.8
+== window 32, run 2
+udpbench: 10.0.0.2:7 64-byte requests, window 32, 5.00 s: sent 869761 received 869730 lost 0 stray 0
+udpbench: 173944 req/s, rtt us p50 180.4 p90 204.6 p99 307.6 p999 496.8 max 4245.9
+== window 32, run 3
+udpbench: 10.0.0.2:7 64-byte requests, window 32, 5.00 s: sent 857876 received 857845 lost 0 stray 0
+udpbench: 171569 req/s, rtt us p50 181.1 p90 206.7 p99 336.5 p999 511.1 max 4303.4
+== window 32, run 4
+udpbench: 10.0.0.2:7 64-byte requests, window 32, 5.00 s: sent 864175 received 864144 lost 0 stray 0
+udpbench: 172829 req/s, rtt us p50 180.2 p90 204.0 p99 325.5 p999 1168.1 max 3021.1
+== window 32, run 5
+udpbench: 10.0.0.2:7 64-byte requests, window 32, 5.00 s: sent 856080 received 856049 lost 0 stray 0
+udpbench: 171210 req/s, rtt us p50 180.9 p90 207.6 p99 339.1 p999 1469.9 max 2632.9
+recho: echoing UDP on 10.0.0.2:7
+recho: echoed 5062140 datagrams
+arp cache:
+  10.0.0.1        02:00:00:00:00:01  expires in 39s
+counters:
+  eth_rx                   5062143
+  arp_rx                         3
+  arp_requests_answered          3
+  ip_rx                    5062140
+  ip_tx                    5062140
+  udp_rx                   5062140
+  udp_tx                   5062140

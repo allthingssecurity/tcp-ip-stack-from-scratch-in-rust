@@ -1,0 +1,21 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 11:41 UTC
+== ss -ti during curl to localhost nginx
+Recv-Q Send-Q  Local Address:Port Peer Address:Port Process
+0      2619320     127.0.0.1:80      127.0.0.1:34398
+	 cubic wscale:7,7 rto:201 rtt:0.046/0.021 ato:40 mss:65483 pmtu:65535 rcvmss:536 advmss:65483 cwnd:10 bytes_sent:16317925 bytes_retrans:130966 bytes_acked:16055993 bytes_received:79 segs_out:272 segs_in:162 data_segs_out:267 data_segs_in:1 send 113883478261bps lastsnd:9 lastrcv:2038 lastack:13 pacing_rate 225317849456bps delivery_rate 30815529408bps delivered:265 busy:2038ms rwnd_limited:2037ms(100.0%) unacked:2 retrans:0/2 dsack_dups:1 rcv_space:65483 rcv_ssthresh:65483 notsent:2488354 minrtt:0.006 snd_wnd:175104
+full speed: 50000000 bytes in 0.022576 s
+== iperf3 a -> b over veth, 5 s, no loss
+[  5]   0.00-5.00   sec  14.7 GBytes  25.3 Gbits/sec    0             sender
+[  5]   0.00-5.00   sec  14.7 GBytes  25.3 Gbits/sec                  receiver
+== netem loss 1% delay 10ms on va
+qdisc netem 8001: root refcnt 3 limit 1000 delay 10ms loss 1%
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+5 packets transmitted, 5 received, 0% packet loss, time 802ms
+rtt min/avg/max/mdev = 10.106/10.130/10.165/0.025 ms
+== iperf3 a -> b, 5 s, with netem
+[  5]   0.00-5.00   sec  10.6 MBytes  17.8 Mbits/sec   69             sender
+[  5]   0.00-5.01   sec  10.5 MBytes  17.6 Mbits/sec                  receiver
+qdisc netem 8001: root refcnt 3 limit 1000 delay 10ms loss 1%
+ Sent 11546484 bytes 7648 pkt (dropped 35, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

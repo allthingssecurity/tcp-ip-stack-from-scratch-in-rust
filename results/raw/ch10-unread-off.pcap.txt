@@ -1,0 +1,8 @@
+1795973118.424605 IP 10.0.0.1.57928 > 10.0.0.2.5019: Flags [S], seq 6501209, win 64240, options [mss 1460,sackOK,TS val 2549906065 ecr 0,nop,wscale 10], length 0
+1795973118.424661 IP 10.0.0.2.5019 > 10.0.0.1.57928: Flags [S.], seq 2960681277, ack 6501210, win 65535, options [mss 1460,sackOK,TS val 2581190817 ecr 2549906065,nop,wscale 7], length 0
+1795973118.424702 IP 10.0.0.1.57928 > 10.0.0.2.5019: Flags [.], ack 2960681278, win 63, options [nop,nop,TS val 2549906066 ecr 2581190817], length 0
+1795973118.424819 IP 10.0.0.1.57928 > 10.0.0.2.5019: Flags [P.], seq 6501210:6502210, ack 2960681278, win 63, options [nop,nop,TS val 2549906066 ecr 2581190817], length 1000
+1795973118.424872 IP 10.0.0.2.5019 > 10.0.0.1.57928: Flags [.], ack 6502210, win 2040, options [nop,nop,TS val 2581190817 ecr 2549906066], length 0
+1795973118.925566 IP 10.0.0.2.5019 > 10.0.0.1.57928: Flags [F.], seq 2960681278, ack 6502210, win 2048, options [nop,nop,TS val 2581191318 ecr 2549906066], length 0
+1795973118.925647 IP 10.0.0.1.57928 > 10.0.0.2.5019: Flags [.], ack 2960681279, win 63, options [nop,nop,TS val 2549906567 ecr 2581191318], length 0
+1795973118.925787 IP 10.0.0.1.57928 > 10.0.0.2.5019: Flags [F.], seq 6502210, ack 2960681279, win 63, options [nop,nop,TS val 2549906567 ecr 2581191318], length 0

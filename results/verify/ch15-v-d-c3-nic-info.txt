@@ -1,0 +1,86 @@
+# VM v-d-c3, c3-standard-8, kernel 7.0.0-1018-gcp, 2026-11-30 08:19 UTC
+== ens3: gve, 8 CPUs
+== ethtool -l
+Channel parameters for ens3:
+Pre-set maximums:
+RX:		8
+TX:		8
+Other:		n/a
+Combined:	n/a
+Current hardware settings:
+RX:		8
+TX:		8
+Other:		n/a
+Combined:	n/a
+== ethtool -x (RSS)
+
+RX flow hash indirection table for ens3 with 8 RX ring(s):
+    0:      0     1     2     3     4     5     6     7
+    8:      0     1     2     3     4     5     6     7
+   16:      0     1     2     3     4     5     6     7
+   24:      0     1     2     3     4     5     6     7
+   32:      0     1     2     3     4     5     6     7
+   40:      0     1     2     3     4     5     6     7
+   48:      0     1     2     3     4     5     6     7
+   56:      0     1     2     3     4     5     6     7
+   64:      0     1     2     3     4     5     6     7
+   72:      0     1     2     3     4     5     6     7
+   80:      0     1     2     3     4     5     6     7
+   88:      0     1     2     3     4     5     6     7
+   96:      0     1     2     3     4     5     6     7
+  104:      0     1     2     3     4     5     6     7
+  112:      0     1     2     3     4     5     6     7
+  120:      0     1     2     3     4     5     6     7
+RSS hash key:
+11:89:6f:5e:4d:3c:2b:1a:22:12:df:bc:9a:78:56:34:33:9b:4e:1b:e8:b4:81:4e:44:24:be:79:35:f1:ac:68:55:ad:2d:d8:82:2d:d8:82
+RSS hash function:
+    toeplitz: on
+    xor: off
+    crc32: off
+== ethtool -n (n-tuple rules)
+8 RX rings available
+Total 0 rules
+
+== ethtool -k: ntuple and hashing
+ntuple-filters: off
+receive-hashing: on
+== ethtool -n rx-flow-hash tcp4
+Cannot get RX network flow hashing options: Operation not supported
+== gve in the kernel log
+[    2.082768] gve 0000:00:03.0: BUFFER SIZES device option enabled with max_rx_buffer_size of 4096, header_buf_size of 128.
+[    2.082770] gve 0000:00:03.0: FLOW STEERING device option enabled with max rule limit of 20000.
+[    2.082781] gve 0000:00:03.0: TX queues 8, RX queues 8
+[    2.082782] gve 0000:00:03.0: Max TX queues 8, Max RX queues 8
+[    2.177879] gve 0000:00:03.0: GVE version 1.0.0
+[    2.177882] gve 0000:00:03.0: GVE queue format 3
+[    2.180503] gve 0000:00:03.0 ens3: renamed from eth0
+[  381.168653] gve 0000:00:03.0 ens3: XDP load failed: The number of configured RX queues 8 should be equal to the number of configured TX queues 8 and the number of configured RX/TX queues should be less than or equal to half the maximum number of RX/TX queues 8.
+== interrupts: name, IRQ, effective CPU
+31   gve-ntfy-blk0@pci:0000:00:03.0       cpu 0
+32   gve-ntfy-blk1@pci:0000:00:03.0       cpu 1
+33   gve-ntfy-blk2@pci:0000:00:03.0       cpu 2
+34   gve-ntfy-blk3@pci:0000:00:03.0       cpu 3
+35   gve-ntfy-blk4@pci:0000:00:03.0       cpu 4
+36   gve-ntfy-blk5@pci:0000:00:03.0       cpu 5
+37   gve-ntfy-blk6@pci:0000:00:03.0       cpu 6
+38   gve-ntfy-blk7@pci:0000:00:03.0       cpu 7
+39   gve-ntfy-blk8@pci:0000:00:03.0       cpu 0
+40   gve-ntfy-blk9@pci:0000:00:03.0       cpu 1
+41   gve-ntfy-blk10@pci:0000:00:03.0      cpu 2
+42   gve-ntfy-blk11@pci:0000:00:03.0      cpu 3
+43   gve-ntfy-blk12@pci:0000:00:03.0      cpu 4
+44   gve-ntfy-blk13@pci:0000:00:03.0      cpu 5
+45   gve-ntfy-blk14@pci:0000:00:03.0      cpu 6
+46   gve-ntfy-blk15@pci:0000:00:03.0      cpu 7
+47   gve-mgmnt@pci:0000:00:03.0           cpu 1
+== irqbalance: inactive
+== CPUs and cores (lscpu -e)
+CPU CORE SOCKET NODE
+  0    0      0    0
+  1    1      0    0
+  2    2      0    0
+  3    3      0    0
+  4    0      0    0
+  5    1      0    0
+  6    2      0    0
+  7    3      0    0

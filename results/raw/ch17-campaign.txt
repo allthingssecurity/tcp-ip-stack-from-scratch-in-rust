@@ -1,0 +1,137 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 19:01 UTC
+== summary (summarize.py)
+target  route                        exec/s            edges   bugs/run
+eth     a libFuzzer  346488 [345468-353064]       19 [19-19]    0 [0-0]
+eth     b rfuzz      199583 [167337-210409]       19 [19-19]    0 [0-0]
+eth     c generator  187018 [147516-190417]       19 [19-19]    0 [0-0]
+arp     a libFuzzer  334495 [188745-343854]       30 [30-30]    0 [0-0]
+arp     b rfuzz      221245 [210715-224577]       30 [30-30]    0 [0-0]
+arp     c generator  271723 [271588-274737]       30 [30-33]    0 [0-0]
+ipv4    a libFuzzer  313234 [312346-321276]       49 [49-49]    0 [0-0]
+ipv4    b rfuzz      204549 [201657-207776]       50 [50-50]    0 [0-0]
+ipv4    c generator  173314 [168879-173825]       50 [50-50]    0 [0-0]
+icmp    a libFuzzer  256225 [235072-262227]    130 [129-130]    1 [1-1]
+icmp    b rfuzz         85204 [77815-94822]    129 [129-129]    1 [1-1]
+icmp    c generator  136602 [135680-136621]       52 [52-52]    0 [0-0]
+udp     a libFuzzer  331551 [303937-331860]       29 [29-29]    0 [0-0]
+udp     b rfuzz         88019 [86303-93731]       30 [30-30]    0 [0-0]
+udp     c generator  169691 [169666-169994]       30 [30-30]    0 [0-0]
+tcp     a libFuzzer  149700 [134032-174653]    186 [108-186]    1 [0-1]
+tcp     b rfuzz      131129 [104192-142432]    186 [109-186]    1 [0-1]
+tcp     c generator  174610 [174562-174984]    186 [186-186]    1 [1-1]
+trace   a libFuzzer     56579 [53305-58510]    270 [270-273]    0 [0-0]
+trace   b rfuzz         53091 [47559-58519]    292 [288-294]    0 [0-0]
+trace   c generator     59610 [59221-61609]    331 [327-333]    0 [0-0]
+frag    a libFuzzer     12957 [11469-14041]    306 [304-306]    0 [0-0]
+frag    b rfuzz            3627 [3427-3949]    305 [305-305]    0 [0-0]
+frag    c generator        2328 [2291-2504]    297 [297-297]    0 [0-0]
+stack   a libFuzzer        2351 [2345-2420] 1959 [1956-1960]    3 [3-3]
+stack   b rfuzz            2127 [1997-2204] 1972 [1966-1976]    2 [2-2]
+stack   c generator        2090 [2074-2100] 2079 [2073-2081]    5 [4-5]
+
+bug signature (target): found by route in runs, earliest time
+targets/src/parsers.rs:69 (icmp): a 3x 6.0s, b 3x 6.7s
+    echo reply from a request: Err(Checksum)
+rnet/src/tcp/sack.rs:88 (stack): c 2x 0.4s
+    attempt to add with overflow
+rnet/src/tcp/send.rs:79 (stack): c 3x 0.3s
+    range end index 1 out of range for slice of length 0
+rnet/src/tcp/tcb.rs:1471 (stack): c 3x 1.1s
+    attempt to subtract with overflow
+targets/src/check.rs:110 (stack): a 3x 0.0s, b 3x 0.0s, c 3x 0.0s
+    RFC 1122 3.3.6: unicast IP 10.0.0.1 in a link broadcast to 01:00:5e:00
+targets/src/check.rs:151 (stack): a 3x 10.1s
+    our ICMP: Checksum
+targets/src/check.rs:174 (stack): a 3x 3.7s, b 3x 4.2s, c 3x 0.0s
+    ICMP 11/1 about a packet to 255.255.255.255
+targets/src/parsers.rs:98 (tcp): a 2x 4.1s, b 2x 1.0s, c 3x 0.0s
+    options that parsed take 44 bytes in our layout
+
+== every run (campaign.sh)
+# rfuzz e912057a58d3, libfuzzer 5d3c4c8e0b86, cpu 0, 60 s x 3 runs
+RESULT run=1 engine=libfuzzer target=eth secs=60 execs=21536931 eps=353064 edges=19 lfcov=19 bugs=0
+RESULT run=1 engine=rfuzz target=eth secs=60 execs=11975168 eps=199583 edges=19 total=8623 corpus=3 bugs=0 cov=inline-8bit-counters
+RESULT run=1 engine=gen target=eth secs=60 execs=11221077 eps=187018 edges=19 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=libfuzzer target=eth secs=60 execs=21073595 eps=345468 edges=19 lfcov=19 bugs=0
+RESULT run=2 engine=rfuzz target=eth secs=60 execs=10040320 eps=167337 edges=19 total=8623 corpus=3 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=gen target=eth secs=60 execs=8850953 eps=147516 edges=19 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=libfuzzer target=eth secs=60 execs=21135783 eps=346488 edges=19 lfcov=19 bugs=0
+RESULT run=3 engine=rfuzz target=eth secs=60 execs=12624640 eps=210409 edges=19 total=8623 corpus=3 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=gen target=eth secs=60 execs=11425005 eps=190417 edges=19 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=1 engine=libfuzzer target=arp secs=60 execs=20975152 eps=343854 edges=30 lfcov=30 bugs=0
+RESULT run=1 engine=rfuzz target=arp secs=60 execs=12643072 eps=210715 edges=30 total=8623 corpus=6 bugs=0 cov=inline-8bit-counters
+RESULT run=1 engine=gen target=arp secs=60 execs=16303389 eps=271723 edges=33 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=libfuzzer target=arp secs=60 execs=20404220 eps=334495 edges=30 lfcov=30 bugs=0
+RESULT run=2 engine=rfuzz target=arp secs=60 execs=13274880 eps=221245 edges=30 total=8623 corpus=6 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=gen target=arp secs=60 execs=16295299 eps=271588 edges=30 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=libfuzzer target=arp secs=60 execs=11513456 eps=188745 edges=30 lfcov=30 bugs=0
+RESULT run=3 engine=rfuzz target=arp secs=60 execs=13474816 eps=224577 edges=30 total=8623 corpus=6 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=gen target=arp secs=60 execs=16484210 eps=274737 edges=30 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=1 engine=libfuzzer target=ipv4 secs=60 execs=19107295 eps=313234 edges=49 lfcov=49 bugs=0
+RESULT run=1 engine=rfuzz target=ipv4 secs=60 execs=12099584 eps=201657 edges=50 total=8623 corpus=11 bugs=0 cov=inline-8bit-counters
+RESULT run=1 engine=gen target=ipv4 secs=60 execs=10398855 eps=173314 edges=50 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=libfuzzer target=ipv4 secs=60 execs=19597866 eps=321276 edges=49 lfcov=49 bugs=0
+RESULT run=2 engine=rfuzz target=ipv4 secs=60 execs=12466688 eps=207776 edges=50 total=8623 corpus=11 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=gen target=ipv4 secs=60 execs=10132728 eps=168879 edges=50 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=libfuzzer target=ipv4 secs=60 execs=19053166 eps=312346 edges=49 lfcov=49 bugs=0
+RESULT run=3 engine=rfuzz target=ipv4 secs=60 execs=12273152 eps=204549 edges=50 total=8623 corpus=12 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=gen target=ipv4 secs=60 execs=10429537 eps=173825 edges=50 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=1 engine=libfuzzer target=icmp secs=60 execs=15995901 eps=262227 edges=130 lfcov=190 bugs=1
+RESULT run=1 engine=rfuzz target=icmp secs=60 execs=4668928 eps=77815 edges=129 total=8623 corpus=17 bugs=1 cov=inline-8bit-counters
+RESULT run=1 engine=gen target=icmp secs=60 execs=8140788 eps=135680 edges=52 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=libfuzzer target=icmp secs=60 execs=14339411 eps=235072 edges=129 lfcov=190 bugs=1
+RESULT run=2 engine=rfuzz target=icmp secs=60 execs=5112320 eps=85204 edges=129 total=8623 corpus=17 bugs=1 cov=inline-8bit-counters
+RESULT run=2 engine=gen target=icmp secs=60 execs=8197253 eps=136621 edges=52 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=libfuzzer target=icmp secs=60 execs=15629738 eps=256225 edges=130 lfcov=190 bugs=1
+RESULT run=3 engine=rfuzz target=icmp secs=60 execs=5689344 eps=94822 edges=129 total=8623 corpus=17 bugs=1 cov=inline-8bit-counters
+RESULT run=3 engine=gen target=icmp secs=60 execs=8196149 eps=136602 edges=52 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=1 engine=libfuzzer target=udp secs=60 execs=20243493 eps=331860 edges=29 lfcov=30 bugs=0
+RESULT run=1 engine=rfuzz target=udp secs=60 execs=5178368 eps=86303 edges=30 total=8623 corpus=17 bugs=0 cov=inline-8bit-counters
+RESULT run=1 engine=gen target=udp secs=60 execs=10181452 eps=169691 edges=30 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=libfuzzer target=udp secs=60 execs=18540166 eps=303937 edges=29 lfcov=30 bugs=0
+RESULT run=2 engine=rfuzz target=udp secs=60 execs=5624064 eps=93731 edges=30 total=8623 corpus=17 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=gen target=udp secs=60 execs=10179948 eps=169666 edges=30 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=libfuzzer target=udp secs=60 execs=20224635 eps=331551 edges=29 lfcov=30 bugs=0
+RESULT run=3 engine=rfuzz target=udp secs=60 execs=5281280 eps=88019 edges=30 total=8623 corpus=17 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=gen target=udp secs=60 execs=10199670 eps=169994 edges=30 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=1 engine=libfuzzer target=tcp secs=60 execs=10653882 eps=174653 edges=108 lfcov=109 bugs=0
+RESULT run=1 engine=rfuzz target=tcp secs=60 execs=7867904 eps=131129 edges=186 total=8623 corpus=83 bugs=1 cov=inline-8bit-counters
+RESULT run=1 engine=gen target=tcp secs=60 execs=10499060 eps=174984 edges=186 total=8623 corpus=0 bugs=1 cov=inline-8bit-counters
+RESULT run=2 engine=libfuzzer target=tcp secs=60 execs=9131725 eps=149700 edges=186 lfcov=246 bugs=1
+RESULT run=2 engine=rfuzz target=tcp secs=60 execs=8546048 eps=142432 edges=186 total=8623 corpus=84 bugs=1 cov=inline-8bit-counters
+RESULT run=2 engine=gen target=tcp secs=60 execs=10473712 eps=174562 edges=186 total=8623 corpus=0 bugs=1 cov=inline-8bit-counters
+RESULT run=3 engine=libfuzzer target=tcp secs=60 execs=8175988 eps=134032 edges=186 lfcov=246 bugs=1
+RESULT run=3 engine=rfuzz target=tcp secs=60 execs=6251520 eps=104192 edges=109 total=8623 corpus=97 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=gen target=tcp secs=60 execs=10476598 eps=174610 edges=186 total=8623 corpus=0 bugs=1 cov=inline-8bit-counters
+RESULT run=1 engine=libfuzzer target=trace secs=60 execs=3451346 eps=56579 edges=270 lfcov=282 bugs=0
+RESULT run=1 engine=rfuzz target=trace secs=60 execs=3511296 eps=58519 edges=294 total=8623 corpus=92 bugs=0 cov=inline-8bit-counters
+RESULT run=1 engine=gen target=trace secs=60 execs=3696527 eps=61609 edges=333 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=libfuzzer target=trace secs=60 execs=3569167 eps=58510 edges=270 lfcov=282 bugs=0
+RESULT run=2 engine=rfuzz target=trace secs=60 execs=2853632 eps=47559 edges=288 total=8623 corpus=77 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=gen target=trace secs=60 execs=3553259 eps=59221 edges=331 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=libfuzzer target=trace secs=60 execs=3251624 eps=53305 edges=273 lfcov=285 bugs=0
+RESULT run=3 engine=rfuzz target=trace secs=60 execs=3185664 eps=53091 edges=292 total=8623 corpus=83 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=gen target=trace secs=60 execs=3576613 eps=59610 edges=327 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+# done 18:07
+# rfuzz e912057a58d3, libfuzzer 5d3c4c8e0b86, cpu 0, 180 s x 3 runs
+RESULT run=1 engine=libfuzzer target=frag secs=180 execs=2076058 eps=11469 edges=304 lfcov=306 bugs=0
+RESULT run=1 engine=rfuzz target=frag secs=180 execs=710912 eps=3949 edges=305 total=8623 corpus=189 bugs=0 cov=inline-8bit-counters
+RESULT run=1 engine=gen target=frag secs=180 execs=419058 eps=2328 edges=297 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=libfuzzer target=frag secs=180 execs=2345265 eps=12957 edges=306 lfcov=306 bugs=0
+RESULT run=2 engine=rfuzz target=frag secs=180 execs=653056 eps=3627 edges=305 total=8623 corpus=176 bugs=0 cov=inline-8bit-counters
+RESULT run=2 engine=gen target=frag secs=180 execs=412415 eps=2291 edges=297 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=libfuzzer target=frag secs=180 execs=2541587 eps=14041 edges=306 lfcov=306 bugs=0
+RESULT run=3 engine=rfuzz target=frag secs=180 execs=616960 eps=3427 edges=305 total=8623 corpus=171 bugs=0 cov=inline-8bit-counters
+RESULT run=3 engine=gen target=frag secs=180 execs=450801 eps=2504 edges=297 total=8623 corpus=0 bugs=0 cov=inline-8bit-counters
+# done 18:34
+# rfuzz e912057a58d3, libfuzzer 5d3c4c8e0b86, cpu 1, 600 s x 3 runs
+RESULT run=1 engine=libfuzzer target=stack secs=600 execs=1409734 eps=2345 edges=1960 lfcov=1996 bugs=3
+RESULT run=1 engine=rfuzz target=stack secs=600 execs=1322752 eps=2204 edges=1972 total=8623 corpus=1055 bugs=2 cov=inline-8bit-counters
+RESULT run=1 engine=gen target=stack secs=600 execs=1244256 eps=2074 edges=2081 total=8623 corpus=0 bugs=5 cov=inline-8bit-counters
+RESULT run=2 engine=libfuzzer target=stack secs=600 execs=1454647 eps=2420 edges=1959 lfcov=2004 bugs=3
+RESULT run=2 engine=rfuzz target=stack secs=600 execs=1276160 eps=2127 edges=1966 total=8623 corpus=1019 bugs=2 cov=inline-8bit-counters
+RESULT run=2 engine=gen target=stack secs=600 execs=1253999 eps=2090 edges=2073 total=8623 corpus=0 bugs=4 cov=inline-8bit-counters
+RESULT run=3 engine=libfuzzer target=stack secs=600 execs=1413012 eps=2351 edges=1956 lfcov=1999 bugs=3
+RESULT run=3 engine=rfuzz target=stack secs=600 execs=1198336 eps=1997 edges=1976 total=8623 corpus=937 bugs=2 cov=inline-8bit-counters
+RESULT run=3 engine=gen target=stack secs=600 execs=1260252 eps=2100 edges=2079 total=8623 corpus=0 bugs=5 cov=inline-8bit-counters
+# done 18:33

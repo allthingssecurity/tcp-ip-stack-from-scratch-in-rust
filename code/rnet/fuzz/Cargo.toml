@@ -1,0 +1,28 @@
+# rnet's fuzzers (chapter 17): their own workspace, like ../xdp, so that
+# the stack's build, check.sh and the e2-micro never compile them.
+#
+# - targets: what is fuzzed (each parser on raw bytes, and the whole
+#   Stack::receive with its invariants checked), and the structure-aware
+#   generator of route (c);
+# - rfuzz: our coverage-guided fuzzer on LLVM's SanitizerCoverage, with
+#   the callbacks written in Rust (route b), plus the generator's driver;
+# - libfuzzer/ (route a) is a workspace of its own again: it is the only
+#   part that needs a crate from crates.io (libfuzzer-sys).
+#
+# No crates.io dependencies here: std and rnet only.
+[workspace]
+resolver = "3"
+members = ["targets", "rfuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+
+[profile.release]
+# A fuzzer's oracle in safe Rust is the panic: keep the checks that turn
+# a wrong length or an overflow into one.
+debug-assertions = true
+overflow-checks = true
+debug = "line-tables-only"

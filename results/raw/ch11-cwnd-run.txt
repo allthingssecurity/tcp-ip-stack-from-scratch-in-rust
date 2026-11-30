@@ -1,0 +1,38 @@
+# VM tcp3, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 18:34 UTC
+== settings
+net.ipv4.tcp_congestion_control = cubic
+net.ipv4.tcp_sack = 1
+net.ipv4.tcp_timestamps = 1
+net.ipv4.tcp_window_scaling = 1
+net.ipv4.tcp_rmem = 4096	131072	33554432
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+== 1: cwnd over time: 20 Mbit/s, 100 ms, netem limit 300, 60 s
+-- rnet, cc=reno
+sink: 10.0.0.2:61161 147521536 bytes in 63.190 s = 18.7 Mbit/s
+retrans:1052 timeouts:2 fast_retrans:5 dupacks_in:1729 challenge_acks:0 ts sack lost_retrans:2 reno cwnd:235 ssthresh:151
+986
+qdisc netem 8030: root refcnt 2 limit 300 delay 100ms rate 20Mbit
+ Sent 154598978 bytes 102122 pkt (dropped 819, overlimits 0 requeues 0) 
+-- rnet, cc=cubic
+sink: 10.0.0.2:55147 148635648 bytes in 63.193 s = 18.8 Mbit/s
+retrans:1431 timeouts:0 fast_retrans:11 dupacks_in:3894 challenge_acks:0 ts sack lost_retrans:709 cubic cwnd:265 ssthresh:212
+47953
+qdisc netem 8031: root refcnt 2 limit 300 delay 100ms rate 20Mbit
+ Sent 155751662 bytes 102882 pkt (dropped 1206, overlimits 0 requeues 0) 
+-- the kernel, cc=cubic, between two namespaces, the same netem
+
+$ tc -n b qdisc show dev ifb0
+qdisc netem 8032: root refcnt 2 limit 300 delay 100ms rate 20Mbit
+send: cubic 144375808 bytes in 60.0 s
+State Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess
+ESTAB 0      1701472      10.0.3.1:50406     10.0.3.2:5005
+	 cubic wscale:10,10 rto:359 rtt:158.941/0.287 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:267 ssthresh:214 bytes_sent:143130456 bytes_retrans:69504 bytes_acked:142674337 segs_out:98849 segs_in:51652 data_segs_out:98847 send 19459598bps lastsnd:1 lastrcv:60091 lastack:1 pacing_rate 23351424bps delivery_rate 19154088bps delivered:98533 busy:60091ms unacked:267 retrans:0/48 rcv_space:14480 rcv_ssthresh:64088 notsent:1314856 minrtt:100.248 snd_wnd:2399232
+sink: 10.0.3.1:50406 144375808 bytes in 60.700 s = 19.0 Mbit/s
+51653 tcp_probe lines
+
+$ tc -n b -s qdisc show dev ifb0
+qdisc netem 8032: root refcnt 2 limit 300 delay 100ms rate 20Mbit
+ Sent 150956784 bytes 99712 pkt (dropped 48, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

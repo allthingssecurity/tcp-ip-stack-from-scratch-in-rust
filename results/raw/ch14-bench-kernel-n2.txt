@@ -1,0 +1,31 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 14:58 UTC
+== window 1, run 1
+udpbench: 10.128.0.45:7 64-byte requests, window 1, 5.00 s: sent 21435 received 21435 lost 0 stray 0
+udpbench: 4287 req/s, rtt us p50 217.7 p90 323.3 p99 464.5 p999 639.0 max 1591.5
+== window 1, run 2
+udpbench: 10.128.0.45:7 64-byte requests, window 1, 5.00 s: sent 22529 received 22529 lost 0 stray 0
+udpbench: 4506 req/s, rtt us p50 204.2 p90 315.6 p99 470.6 p999 610.8 max 1585.9
+== window 1, run 3
+udpbench: 10.128.0.45:7 64-byte requests, window 1, 5.00 s: sent 17663 received 17663 lost 0 stray 0
+udpbench: 3532 req/s, rtt us p50 268.2 p90 379.3 p99 507.6 p999 684.1 max 1068.4
+== window 1, run 4
+udpbench: 10.128.0.45:7 64-byte requests, window 1, 5.00 s: sent 21295 received 21295 lost 0 stray 0
+udpbench: 4259 req/s, rtt us p50 218.5 p90 328.3 p99 477.6 p999 628.2 max 5331.7
+== window 1, run 5
+udpbench: 10.128.0.45:7 64-byte requests, window 1, 5.00 s: sent 23818 received 23818 lost 0 stray 0
+udpbench: 4763 req/s, rtt us p50 191.6 p90 302.0 p99 451.6 p999 604.5 max 1040.9
+== window 32, run 1
+udpbench: 10.128.0.45:7 64-byte requests, window 32, 5.00 s: sent 606030 received 605999 lost 0 stray 0
+udpbench: 121196 req/s, rtt us p50 232.8 p90 354.4 p99 882.3 p999 1210.3 max 1925.3
+== window 32, run 2
+udpbench: 10.128.0.45:7 64-byte requests, window 32, 5.00 s: sent 619386 received 619355 lost 0 stray 0
+udpbench: 123871 req/s, rtt us p50 222.6 p90 343.8 p99 953.6 p999 1273.2 max 2212.2
+== window 32, run 3
+udpbench: 10.128.0.45:7 64-byte requests, window 32, 5.00 s: sent 644393 received 644362 lost 0 stray 0
+udpbench: 128872 req/s, rtt us p50 212.9 p90 326.9 p99 983.7 p999 1306.5 max 6433.2
+== window 32, run 4
+udpbench: 10.128.0.45:7 64-byte requests, window 32, 5.00 s: sent 607208 received 607177 lost 0 stray 0
+udpbench: 121435 req/s, rtt us p50 232.7 p90 349.7 p99 877.9 p999 1179.6 max 2087.4
+== window 32, run 5
+udpbench: 10.128.0.45:7 64-byte requests, window 32, 5.00 s: sent 600591 received 600560 lost 0 stray 0
+udpbench: 120112 req/s, rtt us p50 231.4 p90 371.2 p99 892.1 p999 1239.3 max 1819.0

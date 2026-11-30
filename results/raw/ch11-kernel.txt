@@ -1,0 +1,28 @@
+# VM tcp3, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 17:19 UTC
+== 4: the kernel on both ends (ref-kernel/f-cc.sh)
+RESULT cc=cubic loss=1% run=1 sender_cc=cubic received_mbit=6.4 sent_mbit=6.8 retransmits=90 seconds=15.02 cpu_sender=0.1%
+RESULT cc=cubic loss=1% run=2 sender_cc=cubic received_mbit=6.4 sent_mbit=6.6 retransmits=86 seconds=15.02 cpu_sender=0.1%
+RESULT cc=cubic loss=1% run=3 sender_cc=cubic received_mbit=7.9 sent_mbit=9.0 retransmits=96 seconds=15.02 cpu_sender=0.1%
+RESULT cc=reno loss=1% run=1 sender_cc=reno received_mbit=6.4 sent_mbit=6.6 retransmits=92 seconds=15.02 cpu_sender=0.1%
+RESULT cc=reno loss=1% run=2 sender_cc=reno received_mbit=7.5 sent_mbit=7.8 retransmits=99 seconds=15.02 cpu_sender=0.1%
+RESULT cc=reno loss=1% run=3 sender_cc=reno received_mbit=7.9 sent_mbit=8.7 retransmits=98 seconds=15.02 cpu_sender=0.1%
+RESULT cc=bbr loss=1% run=1 sender_cc=bbr received_mbit=575.6 sent_mbit=576.9 retransmits=7751 seconds=15.02 cpu_sender=5.0%
+RESULT cc=bbr loss=1% run=2 sender_cc=bbr received_mbit=576.9 sent_mbit=579.5 retransmits=7678 seconds=15.02 cpu_sender=5.0%
+RESULT cc=bbr loss=1% run=3 sender_cc=bbr received_mbit=570.8 sent_mbit=573.2 retransmits=7435 seconds=15.02 cpu_sender=4.7%
+RESULT cc=cubic loss=0% run=1 sender_cc=cubic received_mbit=1234.0 sent_mbit=1235.6 retransmits=5 seconds=15.02 cpu_sender=29.3%
+RESULT cc=cubic loss=0% run=2 sender_cc=cubic received_mbit=1256.9 sent_mbit=1258.6 retransmits=0 seconds=15.02 cpu_sender=27.7%
+RESULT cc=cubic loss=0% run=3 sender_cc=cubic received_mbit=1238.0 sent_mbit=1239.7 retransmits=0 seconds=15.02 cpu_sender=28.4%
+RESULT cc=reno loss=0% run=1 sender_cc=reno received_mbit=1244.5 sent_mbit=1246.3 retransmits=0 seconds=15.02 cpu_sender=27.8%
+RESULT cc=reno loss=0% run=2 sender_cc=reno received_mbit=1227.0 sent_mbit=1228.7 retransmits=0 seconds=15.02 cpu_sender=28.7%
+RESULT cc=reno loss=0% run=3 sender_cc=reno received_mbit=1236.7 sent_mbit=1238.5 retransmits=0 seconds=15.02 cpu_sender=28.0%
+RESULT cc=bbr loss=0% run=1 sender_cc=bbr received_mbit=1191.6 sent_mbit=1193.3 retransmits=0 seconds=15.02 cpu_sender=18.7%
+RESULT cc=bbr loss=0% run=2 sender_cc=bbr received_mbit=1191.8 sent_mbit=1193.5 retransmits=2 seconds=15.02 cpu_sender=17.9%
+RESULT cc=bbr loss=0% run=3 sender_cc=bbr received_mbit=1203.7 sent_mbit=1205.8 retransmits=24 seconds=15.02 cpu_sender=18.1%
+$ summary: Mbit/s received, mean, min and max of 3 runs
+ loss cc         mean      min      max  retransmits per run
+   1% cubic       6.9      6.4      7.9  90 86 96
+   1% reno        7.3      6.4      7.9  92 99 98
+   1% bbr       574.4    570.8    576.9  7751 7678 7435
+   0% cubic    1243.0   1234.0   1256.9  5 0 0
+   0% reno     1236.1   1227.0   1244.5  0 0 0
+   0% bbr      1195.7   1191.6   1203.7  0 2 24

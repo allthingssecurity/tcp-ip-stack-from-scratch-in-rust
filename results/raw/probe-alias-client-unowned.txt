@@ -1,0 +1,10 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 12:02 UTC
+== ping -c 3 10.128.0.43 (no local route on tcp-n2)
+PING 10.128.0.43 (10.128.0.43) 56(84) bytes of data.
+
+--- 10.128.0.43 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2075ms
+
+== nc -z -v -w 3 10.128.0.43 7000
+nc: connect to 10.128.0.43 port 7000 (tcp) timed out: Operation now in progress
+exit 1

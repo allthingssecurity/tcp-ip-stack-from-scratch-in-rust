@@ -1,0 +1,20 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 15:05 UTC
+steer attached to ens4 (Skb), frames for 10.128.0.47 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens4
+xsk: ens4 queue 0, copy (XDP_OPTIONS zero-copy: no), 4096 frames of 2048 bytes, rings of 2048, need_wakeup
+recho: echoing UDP on 10.128.0.47:7
+xsk counters:
+  rx_frames                        91220
+  rx_batches                       58444
+  tx_frames                        91220
+  tx_kicks                         58444
+  completions                      91215
+  fill_ring_now                     2020
+  tx_free_frames_now                2043
+  k_tx_ring_empty_descs           172512
+recho: xsk: fill ring has no room
+ens4: steer attached, target 10.128.0.47
+  redirected to AF_XDP            91252
+  passed, not ours                   19
+  passed, no socket                  50
+steer detached from ens4

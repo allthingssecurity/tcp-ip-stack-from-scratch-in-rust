@@ -1,0 +1,50 @@
+# VM v-d-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 07:53 UTC
+steer attached to ens4 (Driver), frames for 10.128.0.62 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens4
+xsk: ens4 queue 0, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+1796025201.129672 --- 10.128.0.62.55386 > 10.128.0.61.8000: CLOSED -> SYN-SENT
+1796025201.129672 Out IP 10.128.0.62.55386 > 10.128.0.61.8000: Flags [S], seq 2470958151, win 65535, options [mss 1420,sackOK,TS val 699996244 ecr 0,nop,wscale 7], length 0
+1796025201.131295 In  IP 10.128.0.61.8000 > 10.128.0.62.55386: Flags [S.], seq 1606628746, ack 2470958152, win 64768, options [mss 1420,sackOK,TS val 4203840744 ecr 699996244,nop,wscale 10], length 0
+1796025201.131295 --- 10.128.0.62.55386 > 10.128.0.61.8000: SYN-SENT -> ESTABLISHED
+1796025201.131295 Out IP 10.128.0.62.55386 > 10.128.0.61.8000: Flags [.], ack 1606628747, win 2048, options [nop,nop,TS val 699996245 ecr 4203840744], length 0
+rnc: connected to 10.128.0.61:8000
+1796025201.131295 --- 10.128.0.62.55386 > 10.128.0.61.8000: ESTABLISHED -> FIN-WAIT-1
+1796025201.131295 Out IP 10.128.0.62.55386 > 10.128.0.61.8000: Flags [FP.], seq 2470958152:2470958189, ack 1606628747, win 2048, options [nop,nop,TS val 699996245 ecr 4203840744], length 37
+1796025201.138033 In  IP 10.128.0.61.8000 > 10.128.0.62.55386: Flags [P.], seq 1606628747:1606628932, ack 2470958190, win 64, options [nop,nop,TS val 4203840751 ecr 699996245], length 185
+1796025201.138033 --- 10.128.0.62.55386 > 10.128.0.61.8000: FIN-WAIT-1 -> FIN-WAIT-2
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.12.3
+Date: Mon, 30 Nov 2026 07:53:21 GMT
+Content-type: text/html
+Content-Length: 30
+Last-Modified: Mon, 30 Nov 2026 07:53:13 GMT
+
+1796025201.138033 Out IP 10.128.0.62.55386 > 10.128.0.61.8000: Flags [.], ack 1606628932, win 2046, options [nop,nop,TS val 699996252 ecr 4203840751], length 0
+1796025201.138114 In  IP 10.128.0.61.8000 > 10.128.0.62.55386: Flags [FP.], seq 1606628932:1606628962, ack 2470958190, win 64, options [nop,nop,TS val 4203840751 ecr 699996245], length 30
+1796025201.138114 --- 10.128.0.62.55386 > 10.128.0.61.8000: FIN-WAIT-2 -> TIME-WAIT
+1796025201.138114 Out IP 10.128.0.62.55386 > 10.128.0.61.8000: Flags [.], ack 1606628963, win 2046, options [nop,nop,TS val 699996252 ecr 4203840751], length 0
+hello from the kernel's stack
+rnc: TIME-WAIT 10.128.0.62:55386 10.128.0.61:8000 wscale:10,7 rto:1000 backoff:0 rtt:2.263/1.887 mss:1408 snd_wnd:65536 rcv_wnd:261888 unacked:0 segs_out:5 segs_in:3 retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack cubic cwnd:10
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                         3
+  ip_rx                          3
+  ip_tx                          5
+  tcp_rx                         3
+  tcp_tx                         5
+  tcp_active_opens               1
+xsk counters (ens4 queue 0):
+  rx_frames                            3
+  rx_batches                           3
+  tx_frames                            5
+  tx_kicks                             4
+  completions                          4
+  fill_ring_now                     2048
+  tx_free_frames_now                2047
+  k_tx_ring_empty_descs               12
+ens4: steer attached, target 10.128.0.62
+  redirected to AF_XDP                3
+  passed, not ours                    0
+  passed, no socket                   0
+steer detached from ens4

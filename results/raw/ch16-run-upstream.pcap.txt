@@ -1,0 +1,10 @@
+1796018832.473487 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [S], seq 2572741234, win 65535, options [mss 1460,sackOK,TS val 2581603176 ecr 0,nop,wscale 7], length 0
+1796018832.473593 IP 10.0.2.2.6379 > 10.0.0.2.49393: Flags [S.], seq 557708578, ack 2572741235, win 65535, options [mss 1460,sackOK,TS val 2533883537 ecr 2581603176,nop,wscale 7], length 0
+1796018832.473663 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [.], ack 557708579, win 2048, options [nop,nop,TS val 2581603177 ecr 2533883537], length 0
+1796018832.473676 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [P.], seq 2572741235:2572741262, ack 557708579, win 2048, options [nop,nop,TS val 2581603177 ecr 2533883537], length 27: RESP "GET" "greeting"
+1796018832.473727 IP 10.0.2.2.6379 > 10.0.0.2.49393: Flags [.], ack 2572741262, win 2047, options [nop,nop,TS val 2533883537 ecr 2581603177], length 0
+1796018832.473769 IP 10.0.2.2.6379 > 10.0.0.2.49393: Flags [P.], seq 557708579:557708601, ack 2572741262, win 2047, options [nop,nop,TS val 2533883538 ecr 2581603177], length 22: RESP "hello from rnet"
+1796018832.473850 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [.], ack 557708601, win 2047, options [nop,nop,TS val 2581603177 ecr 2533883538], length 0
+1796018832.482981 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [P.], seq 2572741262:2572741289, ack 557708601, win 2047, options [nop,nop,TS val 2581603186 ecr 2533883538], length 27: RESP "GET" "greeting"
+1796018832.483067 IP 10.0.2.2.6379 > 10.0.0.2.49393: Flags [P.], seq 557708601:557708623, ack 2572741289, win 2046, options [nop,nop,TS val 2533883547 ecr 2581603186], length 22: RESP "hello from rnet"
+1796018832.483138 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [.], ack 557708623, win 2047, options [nop,nop,TS val 2581603186 ecr 2533883547], length 0

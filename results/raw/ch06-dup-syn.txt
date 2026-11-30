@@ -1,0 +1,16 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 14:48 UTC
+# Section 4 of an earlier run of code/ch06-handshake/run.sh (rnc's trace, then
+# tcpdump on tap0 was not kept for this run). Copied from the run's output file
+# /tmp/ch06-run.txt; the recorded run is ch06-run.txt.
+-- rnc 10.0.0.1 9 (nothing listens on the kernel's port 9)
+1795963710.331407 --- 10.0.0.2.52866 > 10.0.0.1.9: CLOSED -> SYN-SENT
+1795963710.331407 Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795963711.332594 Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795963711.332803 In  ARP, Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795963711.332803 Out IP 10.0.0.2.52866 > 10.0.0.1.9: Flags [S], seq 3769716206, win 65535, options [mss 1460], length 0
+1795963711.332803 Out IP 10.0.0.2.52866 > 10.0.0.1.9: Flags [S], seq 3769716206, win 65535, options [mss 1460], length 0
+1795963711.332887 In  IP 10.0.0.1.9 > 10.0.0.2.52866: Flags [R.], seq 0, ack 3769716207, win 0, length 0
+1795963711.332887 --- 10.0.0.2.52866 > 10.0.0.1.9: SYN-SENT -> CLOSED
+1795963711.332887 In  IP 10.0.0.1.9 > 10.0.0.2.52866: Flags [R.], seq 0, ack 3769716207, win 0, length 0
+rnc: connection refused
+rnc exit status 1

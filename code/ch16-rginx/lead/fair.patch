@@ -1,0 +1,54 @@
+diff -ru a/src/stack/tcp.rs b/src/stack/tcp.rs
+--- a/src/stack/tcp.rs	2026-11-30 07:16:51
++++ b/src/stack/tcp.rs	2026-11-30 07:31:50
+@@ -276,7 +276,21 @@
+         self.tcp.now = now;
+         let handles: Vec<Handle> =
+             self.tcp.sockets.iter().map(|(h, _)| h).collect();
+-        for hd in handles {
++        // Chapter 16: when the device's queue fills part way through the
++        // walk, the sockets after that point send nothing this turn. The
++        // next walk starts just after the socket that filled it, so the
++        // same sockets are not left waiting turn after turn (with 50
++        // connections fetching 16 KiB files, p99 was 600 ms with no
++        // segment lost).
++        let n = handles.len();
++        let start = if n == 0 { 0 } else { self.tcp.poll_next % n };
++        let mut filled = None;
++        for k in 0..n {
++            let at = (start + k) % n;
++            let hd = handles[at];
++            if filled.is_none() && tx.room() == 0 {
++                filled = Some(at);
++            }
+             let tcp = &mut self.tcp;
+             if let Some(s) = tcp.sockets.get_mut(hd) {
+                 // Chapter 16: in a busy server most sockets have nothing
+@@ -303,6 +317,7 @@
+             }
+             self.tcp_after(now, hd, Mode::Poll, tx);
+         }
++        self.tcp.poll_next = filled.unwrap_or(start);
+     }
+ 
+     pub(super) fn tcp_poll_at(&self) -> Option<Instant> {
+diff -ru a/src/tcp/mod.rs b/src/tcp/mod.rs
+--- a/src/tcp/mod.rs	2026-11-30 07:16:51
++++ b/src/tcp/mod.rs	2026-11-30 07:31:50
+@@ -66,6 +66,8 @@
+     pub now: Instant,
+     /// Reused for each outgoing segment's data.
+     pub scratch: Vec<u8>,
++    /// Where the next poll starts its walk over the sockets (chapter 16).
++    pub poll_next: usize,
+ }
+ 
+ impl Tcp {
+@@ -80,6 +82,7 @@
+             ports: Rng::new(cfg.seed ^ 0x7463_705f_706f_7274), // "tcp_port"
+             now: Instant::ZERO,
+             scratch: Vec::with_capacity(65536),
++            poll_next: 0,
+         }
+     }
+ }

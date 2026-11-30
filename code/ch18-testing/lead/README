@@ -1,0 +1,46 @@
+Proposed fixes for bugs chapter 18's tools found in code the chapter does
+not own (results/raw/warstories-ch18.md has the evidence). Each patch is
+against today's rnet (patch -p1 in code/rnet). verify: sim.sh part 3
+applies all of them to a scratch copy, runs 20,000 seeds both ways and the
+ignored tests; sh scratch.sh lead lead/*.patch, then ./check.sh in
+~/ch18-scratch/lead, runs the rest.
+
+closing.patch (tcp/tcb.rs)            war story 1
+  CLOSING sends queued data and the FIN: sending(), fin_ready() and the
+  FIN flag in data_segment(). Without it a connection whose peer closes
+  while our FIN waits behind data hangs for ever (105 of 2,000 seeds).
+
+window-update.patch (tcp/tcb.rs)      war story 2
+  Take the window from every ACK that moves SND.UNA, as Linux's
+  tcp_may_update_window() does; RFC 9293's WL1/WL2 rule alone lets a
+  retransmission with a newer ACK slide the right edge past what the peer
+  offered (11 of 2,000 seeds).
+
+closed-tcb-rst.patch (stack/tcp.rs)   war story 3
+  A CLOSED socket the application still holds is not a TCB: segments for
+  it go to the listener or draw a RST (RFC 9293 3.10.7.1). Test:
+  tests/ch18_scripts.rs data_after_reset_draws_a_rst (ignored until then).
+
+rtx-again.patch (tcp/tcb.rs)          war story 4
+  Trim a sent range from the lost-retransmission queue entry that holds
+  it, not only from the front entry. Without it the segment at SND.UNA
+  can go again and again in one instant, for ever (seed 14101).
+
+ts-recent-lost-ack.patch (tcp/tcb.rs) war story 5
+  A copy of old data ending at RCV.NXT (the answer to a lost ACK) updates
+  TS.Recent before the duplicate ACK, so the sender's RTT sample does not
+  include its own timeout; without it each lost ACK lengthens the next RTO
+  until it is 60 s (seed 14678). Linux: tcp_sequence() uses rcv_wup.
+
+After applying: remove the #[ignore] of data_after_reset_draws_a_rst,
+seed_17_slides_the_window, seed_14101_keeps_time_moving,
+seed_14678_finishes and twenty_seeds_with_random_faults, and
+"data-after-reset.pkt" from KNOWN in tests/ch18_scripts.rs
+(two_thousand_seeds stays ignored: it is the long run).
+
+APPLIED 2026-11-30: all five patches, in rnet (check.sh green on
+tcp1). closed-tcb-rst.patch with one line wrapped as rustfmt wants. The
+#[ignore]s above are removed and data-after-reset.pkt is out of KNOWN;
+twenty_request_response_seeds now runs seed 17 too. sim.sh part 2 now runs
+on a scratch copy with before/ch18-five-bugs.patch (the five bugs put back),
+part 3 on today's rnet; before.sh no longer applies lead/*.patch.

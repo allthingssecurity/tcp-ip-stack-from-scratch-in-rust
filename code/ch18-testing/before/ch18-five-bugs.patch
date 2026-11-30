@@ -1,0 +1,148 @@
+Chapter 18's five rnet bugs (warstories-ch18.md 1 to 5), put back: the
+reverse of lead/closing.patch, window-update.patch, closed-tcb-rst.patch,
+rtx-again.patch and ts-recent-lost-ack.patch, which were applied
+to rnet on 2026-11-30. sim.sh part 2 runs the seeds on a scratch copy of
+rnet with this patch, to show what the simulator found.
+
+--- a/src/stack/tcp.rs	2026-11-30 08:29:07
++++ b/src/stack/tcp.rs	2026-11-30 08:29:07
+@@ -48,19 +48,7 @@
+         };
+         let local = SocketAddrV4::new(ip.dst, h.dst_port);
+         let remote = SocketAddrV4::new(ip.src, h.src_port);
+-        // RFC 9293 3.10.7.1: a CLOSED connection has no TCB, even while
+-        // the application still holds the handle (a RST ended it): the
+-        // segment goes to the listener or draws a RST, as in Linux,
+-        // which unhashes the socket when it is reset (tcp_done).
+-        let live = |hd: &Handle| {
+-            self.tcp
+-                .sockets
+-                .get(*hd)
+-                .is_some_and(|s| s.state != State::Closed)
+-        };
+-        if let Some(&hd) =
+-            self.tcp.conns.get(&(local, remote)).filter(|hd| live(hd))
+-        {
++        if let Some(&hd) = self.tcp.conns.get(&(local, remote)) {
+             // RFC 9293 MAY-2, RFC 6191: a new SYN may end TIME-WAIT early
+             // and start the next connection, with an ISS beyond anything
+             // the old one used (chapter 10).
+--- a/src/tcp/tcb.rs	2026-11-30 08:29:07
++++ b/src/tcp/tcb.rs	2026-11-30 08:29:07
+@@ -853,21 +853,6 @@
+             // be made to accept valid ACKs" (a zero-window probe's ACK).
+             if self.rcv_wnd() == 0 && h.seq == self.rcv_nxt && h.has(ACK) {
+                 self.ack_field(now, cfg, h, data.len(), stats);
+-            }
+-            // A copy of data we already took, ending exactly at RCV.NXT:
+-            // the sender timed out because our ACK was lost. Echo this
+-            // copy's timestamp (R3), or the sender's RTT sample runs from
+-            // the first copy and includes its timeout, and every lost ACK
+-            // makes the next RTO longer (RFC 7323 Appendix H (f)(1);
+-            // Linux's tcp_sequence() keeps such a segment in the window).
+-            if self.ts_ok
+-                && seg_len > 0
+-                && h.seq + seg_len == self.rcv_nxt
+-                && let Some((val, _)) = h.options.timestamps
+-                && !ts_before(val, self.ts_recent)
+-            {
+-                self.ts_recent = val;
+-                self.ts_recent_at = Some(now);
+             }
+             if self.state == State::TimeWait && h.has(FIN) {
+                 // The peer did not get our ACK of its FIN: ACK it again
+@@ -1061,14 +1046,9 @@
+             self.mark_lost(cfg);
+         }
+         // Window update: only from a segment newer than the last one we
+-        // took the window from (3.10.7.4, SND.WL1 and SND.WL2), or from
+-        // any ACK that moves SND.UNA. SND.WND is an offset from SND.UNA:
+-        // moving one without the other slides the right edge past what
+-        // the peer offered (a retransmission with a newer ACK does that;
+-        // Linux: tcp_may_update_window, `after(ack, tp->snd_una)`).
++        // took the window from (3.10.7.4, SND.WL1 and SND.WL2).
+         if self.snd_una.le(h.ack)
+-            && (advanced
+-                || self.snd_wl1.lt(h.seq)
++            && (self.snd_wl1.lt(h.seq)
+                 || (self.snd_wl1 == h.seq && self.snd_wl2.le(h.ack)))
+         {
+             self.snd_wnd = self.peer_window(h);
+@@ -1529,15 +1509,11 @@
+     }
+ 
+     fn sending(&self) -> bool {
+-        // CLOSING too: the peer's FIN can arrive while our FIN still
+-        // waits behind unsent data (RFC 9293 3.10.4 enters FIN-WAIT-1 at
+-        // CLOSE, before the FIN is sent; Linux keeps sending there).
+         matches!(
+             self.state,
+             State::Established
+                 | State::CloseWait
+                 | State::FinWait1
+-                | State::Closing
+                 | State::LastAck
+         )
+     }
+@@ -1779,10 +1755,7 @@
+         self.fin_queued
+             && self.fin_seq.is_none()
+             && self.snd_nxt == self.tx.end()
+-            && matches!(
+-                self.state,
+-                State::FinWait1 | State::Closing | State::LastAck
+-            )
++            && matches!(self.state, State::FinWait1 | State::LastAck)
+     }
+ 
+     /// Whether `next_segment` has something to send.
+@@ -2026,10 +1999,7 @@
+         let again = self.again_seq();
+         let (seq, limit, rescue) = match (again, self.rtx_seq()) {
+             (Some(s), _) => {
+-                // The range that holds `s`: the queue is in the order the
+-                // losses were found, not in sequence order.
+-                let holds = |r: &&(Seq, Seq)| r.0.le(s) && s.lt(r.1);
+-                let e = self.rtx_again.iter().find(holds).map(|r| r.1);
++                let e = self.rtx_again.iter().find(|r| s.lt(r.1)).map(|r| r.1);
+                 (s, stop(s, e.unwrap_or(s)), false)
+             }
+             (None, Some(s)) => (s, stop(s, self.rtx_end), false),
+@@ -2061,17 +2031,16 @@
+             self.rescue_rxt = Some(self.recover);
+             stats.tcp_rescue_retransmits += 1;
+         } else if again.is_some() {
+-            // Off the queue of lost retransmissions: trim the range that
+-            // was sent from the entry that holds it, wherever it is in the
+-            // queue. Trimming only the front left an entry further back
+-            // unchanged, and the segment at SND.UNA went again and again
+-            // in the same instant (warstories-ch18.md).
+-            for r in self.rtx_again.iter_mut() {
+-                if r.0.le(seq) && seq.lt(r.1) {
+-                    r.0 = end.min(r.1);
++            // Off the queue of lost retransmissions; the rest of a range
++            // stays at its front.
++            while let Some(&(_, e)) = self.rtx_again.front() {
++                if e.le(end) {
++                    self.rtx_again.pop_front();
++                } else {
++                    self.rtx_again[0].0 = end.max(self.rtx_again[0].0);
++                    break;
+                 }
+             }
+-            self.rtx_again.retain(|r| r.0.lt(r.1));
+         } else {
+             self.rtx_next = end;
+         }
+@@ -2096,10 +2065,7 @@
+             // the last segment of a write, too).
+             flags |= PSH;
+             if self.fin_queued
+-                && matches!(
+-                    self.state,
+-                    State::FinWait1 | State::Closing | State::LastAck
+-                )
++                && matches!(self.state, State::FinWait1 | State::LastAck)
+             {
+                 flags |= FIN;
+                 self.fin_seq = Some(end);

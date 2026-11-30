@@ -1,0 +1,362 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 19:20 UTC
+======== icmp-b5d5d91d9687a6af (target icmp)
+targets/src/parsers.rs:69: 8 bytes, echo reply from a request: Err(Checksum)
+-- shrunk input, hex
+0000000 08 00 f7 ff 00 00 00 00
+0000008
+-- replay
+PANIC targets/src/parsers.rs:69: echo reply from a request: Err(Checksum)
+======== stack-0514c057ca087bad (target stack)
+rnet/src/tcp/sack.rs:88: 1749 bytes, attempt to add with overflow
+-- shrunk input, hex
+0000000 00 00 00 00 00 00 00 00 4a 02 00 00 00 00 02 02
+0000016 00 00 00 00 01 08 00 45 95 00 3c ee f1 00 00 40
+0000032 06 77 33 0a 00 00 01 0a 00 00 02 c3 4c 00 50 ca
+0000048 7d cc ab 00 00 00 00 a0 02 fa f0 de 45 00 00 02
+0000064 04 05 b4 04 02 08 0a 00 00 00 01 00 00 00 00 01
+0000080 03 03 07 10 00 20 02 00 00 00 00 02 16 e0 4b da
+0000096 70 5e 08 00 bb 28 06 3c 73 67 88 8d fe 82 4c c3
+0000112 18 3b c8 96 96 62 13 00 46 02 00 a8 00 00 02 02
+0000128 00 00 00 00 01 08 00 45 00 00 38 03 95 00 00 40
+0000144 01 63 2e 0a 00 00 01 0a 00 00 02 03 05 f1 be 00
+0000160 00 00 00 45 47 00 25 37 7a 00 00 40 06 2f 10 d6
+0000176 00 00 02 0a 00 00 ba 08 00 43 72 bf c8 00 01 12
+0000192 00 3c ff ff ff ff ff ff 02 00 00 00 00 01 08 06
+0000208 00 01 08 00 06 04 00 01 02 00 00 00 00 01 0a 00
+0000224 00 01 00 00 00 00 00 00 0a 00 00 02 00 00 00 00
+0000240 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 00
+0000256 2e 02 00 00 02 43 c5 3a ce 21 39 08 dd a2 e7 9b
+0000272 93 ce 6f 71 48 ba 04 19 be 18 6b b3 ae 23 0d ea
+0000288 d0 47 bc 2e a0 4b 05 f0 15 d9 d6 38 8e 10 00 57
+0000304 02 00 00 00 00 02 02 00 00 00 00 01 08 00 45 00
+0000320 00 49 f9 e6 40 00 40 2f 2c 9d 0a 00 00 01 0a 00
+0000336 00 02 7b 23 00 c3 f0 0f 1e 13 b6 d4 ac 5d ed c9
+0000352 ac a6 83 03 d6 fe 99 1f ea 14 fe e6 72 65 88 65
+0000368 bf 85 c0 8f b4 b3 9d 99 a2 0c 2e a8 0f 03 82 b2
+0000384 5a 6f 36 9c 5d ea f7 00 00 66 02 00 00 00 00 02
+0000400 02 00 00 00 00 01 08 00 45 00 00 58 6c cb 40 00
+0000416 40 01 b9 d7 0a 00 00 01 0a 00 00 02 08 00 d4 1e
+0000432 d2 33 00 43 5f cb d6 2b 77 5e fb 85 32 ae 23 43
+0000448 a3 26 8b bd 32 c4 5e b9 7f 5d 15 81 05 33 f4 9f
+0000464 8a 52 89 0c 73 89 f4 3a 80 ed 90 86 7f 0d fe c2
+0000480 6d 85 f8 62 c6 ff 4e e0 6c 11 d1 ae 7c 53 c3 45
+0000496 00 00 6a 02 00 00 00 00 02 d6 81 7d 12 7a c2 08
+0000512 06 6a 2c 5e 34 9d 65 41 cb cb 23 32 d4 e2 c6 75
+0000528 4d 59 35 2b 9d 2f af 2f 0c 63 eb 09 97 92 d7 1d
+0000544 6d b9 1d 4f 5f 9a 5b 0f e4 6e 14 d3 fb 17 86 23
+0000560 41 a5 bf f1 bf c2 3e d0 8c fb f3 30 df b6 38 0d
+0000576 84 d1 8b fa 0e 92 86 d1 37 18 5b 57 09 e6 ae d5
+0000592 9e 15 fd 08 bf 3c f6 71 1b aa b6 9e 50 14 00 3c
+0000608 02 00 00 00 00 02 02 00 00 00 00 89 08 00 45 00
+0000624 00 28 1e fa 40 00 40 06 07 4c 0a 00 00 89 0a 00
+-- replay
+#0 ctl 0x00 t=0.000000 In  bad frame (Truncated), length 0
+#1 ctl 0x00 t=0.000000 In  bad frame (Truncated), length 0
+#2 ctl 0x00 t=0.000000 In  IP (tos 0x95, ttl 64, id 61169, offset 0, flags [none], proto TCP (6), length 60) 10.0.0.1.49996 > 10.0.0.2.80: Flags [S], cksum 0xde45 (correct), seq 3397242027, win 64240, options [mss 1460,sackOK,TS val 1 ecr 0,nop,wscale 7], length 0
+#3 ctl 0x10 t=0.000000 In  IP bad header (Version), length 18
+#4 ctl 0x13 t=0.001000 In  IP (tos 0x0, ttl 64, id 917, offset 0, flags [none], proto ICMP (1), length 56) 10.0.0.1 > 10.0.0.2: ICMP bad (Checksum), length 36
+#5 ctl 0x12 t=0.002000 In  ARP, Request who-has 10.0.0.2 tell 10.0.0.1, length 46
+        Out IP (tos 0x0, ttl 64, id 38745, offset 0, flags [DF], proto ICMP (1), length 37) 10.0.0.2 > 10.0.0.1: ICMP echo request, id 49096, seq 1, length 17
+        Out IP (tos 0x0, ttl 64, id 38746, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [S], cksum 0xd007 (correct), seq 1000000, win 65535, options [mss 1460,sackOK,TS val 606796361 ecr 0,nop,wscale 7], length 0
+        Out IP (tos 0x0, ttl 64, id 38747, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.2.80 > 10.0.0.1.49996: Flags [S.], cksum 0xd5bc (correct), seq 1000000, ack 3397242028, win 65535, options [mss 1460,sackOK,TS val 3844529138 ecr 1,nop,wscale 7], length 0
+        Out ARP, Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+#6 ctl 0x02 t=0.003000 In  ethertype 0xa2e7, length 46
+#7 ctl 0x57 t=0.203000 In  ethertype 0x4500, length 512
+#8 ctl 0x01 t=0.203000 In  bad frame (NotEthernetII), length 512
+#9 ctl 0x00 t=0.203000 In  bad frame (Truncated), length 0
+#10 ctl 0x00 t=0.203000 In  bad frame (Truncated), length 0
+#11 ctl 0x00 t=0.203000 In  bad frame (Truncated), length 0
+#12 ctl 0x10 t=0.203000 In  IP (tos 0x0, ttl 64, id 48802, offset 0, flags [none], proto TCP (6), length 60) 10.0.0.1.41624 > 10.0.0.2.80: Flags [S], cksum 0x1793 (correct), seq 1752372765, win 64240, options [mss 1460,sackOK,TS val 1 ecr 0,nop,wscale 7], length 0
+        Out IP (tos 0x0, ttl 64, id 38748, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.2.80 > 10.0.0.1.41624: Flags [S.], cksum 0xd3f7 (correct), seq 1000000, ack 1752372766, win 65535, options [mss 1460,sackOK,TS val 2215999510 ecr 1,nop,wscale 7], length 0
+#13 ctl 0x10 t=0.203000 In  IP (tos 0x0, ttl 64, id 10544, offset 0, flags [DF], proto UDP (17), length 45) 10.0.0.1.54665 > 10.0.0.2.50841: UDP, length 17
+        Out IP (tos 0x0, ttl 64, id 38749, offset 0, flags [DF], proto ICMP (1), length 73) 10.0.0.2 > 10.0.0.1: ICMP 10.0.0.2 udp port 50841 unreachable, length 53
+#14 ctl 0x14 t=0.213000 In  IP (tos 0x0, ttl 64, id 39689, offset 0, flags [DF], proto TCP (6), length 40) 10.0.0.1.49996 > 10.0.0.2.80: Flags [.], cksum 0xfeba (correct), ack 1000001, win 65535, length 0
+#15 ctl 0x02 t=0.214000 In  ethertype 0x08dd, length 108
+#16 ctl 0x10 t=0.214000 In  IP (tos 0x0, ttl 64, id 13355, offset 0, flags [DF], proto TCP (6), length 76) 10.0.0.1.49996 > 10.0.0.2.80: Flags [F.], cksum 0x34c1 (correct), seq 3397242028, ack 1000001, win 65535, options [sack 4 {1924752514:4022763070}{1523028039:3340979258}{2515835764:904495614}{782241114:2795644182},eol], length 0
+PANIC rnet/src/tcp/sack.rs:88: attempt to add with overflow
+PANIC rnet/src/tcp/sack.rs:88: attempt to add with overflow
+======== stack-8575a4cab375fa5b (target stack)
+rnet/src/tcp/tcb.rs:1471: 2176 bytes, attempt to subtract with overflow
+-- shrunk input, hex
+0000000 10 00 3c 02 00 00 00 00 02 02 00 00 00 00 01 08
+0000016 06 00 01 08 00 06 04 00 02 02 00 00 00 00 01 0a
+0000032 00 00 01 02 00 00 00 00 02 0a 00 00 02 00 00 00
+0000048 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0000064 00 46 02 00 00 00 00 02 02 ab 00 00 00 01 08 00
+0000080 45 00 00 38 a7 f5 40 00 40 01 7e cd 0a 00 00 01
+0000096 0a 00 00 02 0b 01 e9 c2 00 00 00 00 45 6b 00 25
+0000112 87 96 00 00 3e 06 de cf 0a 00 00 02 0a 00 00 01
+0000128 08 00 43 72 bf c8 00 01 10 00 3c 02 00 00 00 00
+0000144 02 02 00 00 00 00 01 08 00 45 00 00 29 5b 61 40
+0000160 00 40 01 cb 70 0a 00 00 01 0a 00 00 02 03 08 06
+0000176 fb 00 00 00 00 45 00 00 1c 6e e5 40 00 40 35 b7
+0000192 c5 0a 00 00 00 00 00 00 00 67 f6 18 d0 c2 9c 20
+0000208 cd 22 a4 51 7d 65 70 4a 03 f6 e6 ed e0 5c 1f d4
+0000224 25 3f d2 fe 62 93 79 96 ee 0c 58 31 4a d2 52 b0
+0000240 82 b3 89 a0 ad 5c 39 e5 6e b4 08 0e b3 db 63 90
+0000256 e2 59 cd 10 dd c0 59 9f 1c 24 45 30 18 b0 05 62
+0000272 a3 73 a3 39 e3 7e ef 3c 8d be ea 69 7b 85 74 4d
+0000288 aa 34 1b 54 6d d4 73 22 cf 48 50 be ea 00 1b 28
+0000304 f8 10 00 5e 02 00 00 00 00 02 5a f0 0b 2a aa 11
+0000320 08 00 a6 66 1d 0b 5e e9 a7 12 b0 cd ef 1e 1c 10
+0000336 3b 30 bc 20 b8 04 61 af e2 7b f5 2b e1 82 f6 c6
+0000352 c3 0d 8e 70 9e c0 2f b9 c6 13 c8 bc e9 8d e3 e9
+0000368 86 9f d5 62 0a 6f a7 70 a6 e6 8f 5e 41 25 8e e3
+0000384 c1 8b 4f ad b1 82 c9 52 84 fb 3f 3b e9 cf b3 3d
+0000400 5c 21 00 00 3c ff ff ff ff ff ff 02 00 00 00 00
+0000416 01 08 06 00 01 08 00 06 04 00 01 02 00 00 00 00
+0000432 01 0a 00 00 01 00 00 00 00 00 00 0a 00 00 02 00
+0000448 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0000464 00 0a 00 4a ff ff ff ff ff ff 02 00 00 00 00 01
+0000480 08 00 45 00 00 3c f7 38 00 00 99 06 15 84 0a 00
+0000496 00 01 0a 00 00 ff 13 88 ef aa dd bb 3a 2c 00 0f
+0000512 42 41 a0 12 ff ff d6 81 00 00 02 04 05 b4 04 02
+0000528 08 0a 00 00 00 01 00 00 00 00 01 03 03 07 54 00
+0000544 4a 02 00 00 00 00 02 02 00 00 00 00 01 08 00 45
+0000560 00 00 3c 6b 31 40 00 40 06 bb 88 0a 00 00 01 0a
+0000576 00 00 02 13 88 ef aa 1d 30 aa be 00 0e c7 cc a0
+0000592 12 ff ff a0 f0 00 00 02 04 05 b4 04 02 08 0a 00
+0000608 00 00 01 00 00 00 00 01 03 03 07 56 00 66 02 00
+0000624 00 00 00 02 02 00 00 00 00 01 08 00 4c 00 00 58
+-- replay
+#4 ctl 0x10 t=0.000000 In  IP bad header (Version), length 80
+#5 ctl 0x00 t=0.000000 In  ARP, Request who-has 10.0.0.2 tell 10.0.0.1, length 46
+        Out ARP, Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+#6 ctl 0x0a t=3.000000 In  IP (tos 0x0, ttl 153, id 63288, offset 0, flags [none], proto TCP (6), length 60) 10.0.0.1.5000 > 10.0.0.255.61354: Flags [S.], cksum 0xd584 (correct), seq 3720034860, ack 1000001, win 65535, options [mss 1460,sackOK,TS val 1 ecr 0,nop,wscale 7], length 0
+        Out IP (tos 0x0, ttl 64, id 38747, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [S], cksum 0xc44f (correct), seq 1000000, win 65535, options [mss 1460,sackOK,TS val 606799361 ecr 0,nop,wscale 7], length 0
+#7 ctl 0x54 t=3.010000 In  IP (tos 0x0, ttl 64, id 27441, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.1.5000 > 10.0.0.2.61354: Flags [S.], cksum 0xa0f0 (correct), seq 489728702, ack 968652, win 65535, options [mss 1460,sackOK,TS val 1 ecr 0,nop,wscale 7], length 0
+        Out IP (tos 0x0, ttl 64, id 38748, offset 0, flags [DF], proto TCP (6), length 40) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [R], cksum 0xd0d0 (correct), seq 968652, win 0, length 0
+#8 ctl 0x56 t=3.210000 In  IP (tos 0x0, ttl 64, id 56261, offset 0, flags [none], proto TCP (6), length 88) 10.0.0.1.44662 > 10.0.0.2.80: Flags [S], cksum 0x505d (correct), seq 3588908029, win 64240, options [mss 1460,sackOK,TS val 1 ecr 0,nop,wscale 7], length 0
+        Out IP (tos 0x0, ttl 64, id 38749, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.2.80 > 10.0.0.1.44662: Flags [S.], cksum 0x11d2 (correct), seq 1000000, ack 3588908030, win 65535, options [mss 1460,sackOK,TS val 2315218204 ecr 1,nop,wscale 7], length 0
+#9 ctl 0x10 t=3.210000 In  IP (tos 0x0, ttl 64, id 3929, offset 0, flags [none], proto UDP (17), length 58) 10.0.0.1.30733 > 10.0.0.2.52045: UDP, length 30
+        Out IP (tos 0x0, ttl 64, id 38750, offset 0, flags [DF], proto ICMP (1), length 86) 10.0.0.2 > 10.0.0.1: ICMP 10.0.0.2 udp port 52045 unreachable, length 66
+#10 ctl 0x10 t=3.210000 In  IP bad header (TotalLen), length 46
+#11 ctl 0x44 t=3.220000 In  IP (tos 0x0, ttl 64, id 5520, offset 0, flags [DF], proto TCP (6), length 40) 10.0.0.1.44662 > 10.0.0.2.80: Flags [.], cksum 0x70d2 (correct), ack 1000001, win 0, length 0
+#12 ctl 0x10 t=3.220000 In  IP (tos 0x0, ttl 64, id 60194, offset 0, flags [none], proto TCP (6), length 75) 10.0.0.1.44662 > 10.0.0.2.80: Flags [P.], cksum 0xec3a (correct), seq 3588908030:3588908065, ack 1000000, win 65535, length 35
+        Out IP (tos 0x0, ttl 64, id 38751, offset 0, flags [DF], proto TCP (6), length 52) 10.0.0.2.80 > 10.0.0.1.44662: Flags [.], cksum 0x3871 (correct), ack 3588908065, win 2048, options [nop,nop,TS val 2315218214 ecr 1], length 0
+#13 ctl 0x12 t=3.221000 In  IP (tos 0x0, ttl 231, id 13922, offset 0, flags [none], proto unknown (2), length 39) 10.0.0.1 > 10.0.0.2: ip-proto-2 46
+        Out IP (tos 0x0, ttl 64, id 38752, offset 0, flags [DF], proto ICMP (1), length 67) 10.0.0.2 > 10.0.0.1: ICMP 10.0.0.2 protocol 2 unreachable, length 47
+#14 ctl 0x10 t=3.221000 In  ethertype 0x9e09, length 60
+#15 ctl 0x10 t=3.221000 In  IP (tos 0x0, ttl 64, id 62787, offset 0, flags [none], proto ICMP (1), length 54) 10.0.0.1 > 10.0.0.2: ICMP type 3, code 9, length 34
+#16 ctl 0x01 t=3.221000 In  IP (tos 0x0, ttl 64, id 40317, offset 0, flags [none], proto UDP (17), length 34) 10.0.0.1.34131 > 10.0.0.2.177: UDP, length 6
+#17 ctl 0x10 t=3.221000 In  ARP, Request who-has 10.0.0.1 tell 10.0.0.1, length 46
+#18 ctl 0x10 t=3.221000 In  IP (tos 0x0, ttl 64, id 43638, offset 0, flags [none], proto TCP (6), length 80) 10.0.0.1.44662 > 10.0.0.255.80: Flags [P.], cksum 0xada1 (correct), seq 3588908066:3588908106, ack 1000002, win 65535, length 40
+#19 ctl 0x50 t=3.221000 In  IP (tos 0x0, ttl 64, id 5116, offset 0, flags [DF], proto TCP (6), length 40) 10.0.0.1.44662 > 10.0.0.2.80: Flags [.], cksum 0x4738 (correct), ack 1000001, win 10615, length 0
+        Out IP (tos 0x0, ttl 64, id 38753, offset 0, flags [DF], proto TCP (6), length 87) 10.0.0.2.80 > 10.0.0.1.44662: Flags [P.], cksum 0xb3d7 (correct), seq 1000001:1000036, ack 3588908065, win 2048, options [nop,nop,TS val 2315218215 ecr 1], length 35
+        Out IP (tos 0x0, ttl 64, id 38754, offset 0, flags [DF], proto TCP (6), length 1500) 10.0.0.2.80 > 10.0.0.1.44662: Flags [.], cksum 0x7df0 (correct), seq 1000036:1001484, ack 3588908065, win 2048, options [nop,nop,TS val 2315218215 ecr 1], length 1448
+        Out IP (tos 0x0, ttl 64, id 38755, offset 0, flags [DF], proto TCP (6), length 1500) 10.0.0.2.80 > 10.0.0.1.44662: Flags [.], cksum 0x7848 (correct), seq 1001484:1002932, ack 3588908065, win 2048, options [nop,nop,TS val 2315218215 ecr 1], length 1448
+#20 ctl 0x50 t=3.221000 In  bad frame (NotEthernetII), length 84
+        Out IP (tos 0x0, ttl 64, id 38756, offset 0, flags [DF], proto TCP (6), length 1500) 10.0.0.2.80 > 10.0.0.1.44662: Flags [.], cksum 0x72a0 (correct), seq 1002932:1004380, ack 3588908065, win 2048, options [nop,nop,TS val 2315218215 ecr 1], length 1448
+        Out IP (tos 0x0, ttl 64, id 38757, offset 0, flags [DF], proto TCP (6), length 1500) 10.0.0.2.80 > 10.0.0.1.44662: Flags [.], cksum 0x6cf8 (correct), seq 1004380:1005828, ack 3588908065, win 2048, options [nop,nop,TS val 2315218215 ecr 1], length 1448
+        Out IP (tos 0x0, ttl 64, id 38758, offset 0, flags [DF], proto TCP (6), length 1500) 10.0.0.2.80 > 10.0.0.1.44662: Flags [.], cksum 0x6750 (correct), seq 1005828:1007276, ack 3588908065, win 2048, options [nop,nop,TS val 2315218215 ecr 1], length 1448
+#21 ctl 0x00 t=3.221000 In  bad frame (Truncated), length 0
+#22 ctl 0x10 t=3.221000 In  IP bad header (Version), length 82
+#23 ctl 0x10 t=3.221000 In  IP (tos 0x0, ttl 64, id 36242, offset 0, flags [DF], proto TCP (6), length 77) 10.0.0.1.44662 > 10.0.0.2.80: Flags [PE], cksum 0x6a5b (correct), seq 3588908065:3588908102, win 65535, length 37
+#24 ctl 0x08 t=4.221000 In  ARP, bad (Unsupported), length 68
+        Out IP (tos 0x0, ttl 64, id 38759, offset 0, flags [DF], proto TCP (6), length 1500) 10.0.0.2.80 > 10.0.0.1.44662: Flags [.], cksum 0x6dbe (correct), seq 1000001:1001449, ack 3588908065, win 2048, options [nop,nop,TS val 2315219215 ecr 1], length 1448
+#25 ctl 0x10 t=4.221000 In  ARP, bad (Unsupported), length 90
+#26 ctl 0x10 t=4.221000 In  ARP, Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 46
+#27 ctl 0x10 t=4.221000 In  IP (tos 0x0, ttl 64, id 48031, offset 0, flags [DF], proto TCP (6), length 121) 10.0.0.1.44662 > 10.0.0.2.80: Flags [P.], cksum 0x6702 (correct), seq 3588908065:3588908106, ack 1001449, win 65535, options [TS val 1873712333 ecr 3877840298,sack 3 {3390424003:3694696907}{1867101256:2970830457}{3752594502:3031940709},opt-8 [bad length 10]], length 41
+PANIC rnet/src/tcp/tcb.rs:1471: attempt to subtract with overflow
+PANIC rnet/src/tcp/tcb.rs:1471: attempt to subtract with overflow
+======== stack-cbf9eee67c5a62a1 (target stack)
+rnet/src/tcp/send.rs:79: 1514 bytes, range end index 1 out of range for slice of length 0
+-- shrunk input, hex
+0000000 10 03 01 02 00 00 00 00 02 02 00 00 00 00 05 08
+0000016 00 45 00 02 f3 d1 3b 00 00 40 11 92 b8 0a 00 00
+0000032 05 0a 00 00 02 67 a9 00 07 02 df 55 ea dc 7f e6
+0000048 d4 34 f5 5b f2 0e 00 7a b3 6b 9b 55 11 c3 a1 7f
+0000064 37 c4 b4 e0 ee a1 43 6b c4 04 4f f9 29 54 3e 4f
+0000080 04 30 d5 d1 63 fa a2 bb 1e b8 47 ee a3 f1 d0 31
+0000096 ff 8b 18 79 73 3b f9 fd 71 87 92 1a 76 67 38 2b
+0000112 ed 71 99 59 2a 6f 2a 2f 43 0a f8 57 9f 9a 32 f8
+0000128 73 82 04 c2 e7 12 27 64 78 6f 88 5a 3e 3e cf 6b
+0000144 b8 5c 9e fd 32 ee 94 ef b0 c9 ec 4d ee c7 a8 44
+0000160 52 a8 78 64 d0 fb 3c 18 b1 22 ee 45 78 e4 f5 fe
+0000176 86 df 52 b9 a8 0d 38 3e 3d 18 b5 08 21 6d e6 e3
+0000192 5f 5e da b1 8a f5 8a ff 4c 33 65 43 71 b5 f7 b0
+0000208 bd d3 30 e8 de d8 45 78 bd 49 80 4c 84 72 81 bd
+0000224 fe d0 d6 13 d3 79 7f 44 ab 03 b2 e9 d7 27 33 43
+0000240 6e f5 48 3d 3b a0 1f ab 39 e6 f6 4a a7 38 cf c4
+0000256 83 23 87 30 c8 bd 62 71 0d 95 7d a0 88 f9 9f c2
+0000272 e9 90 5b 6d ee 0b c8 cd 23 c5 86 cc a5 55 8d 23
+0000288 e0 33 8d 74 6d 61 33 0d 15 47 79 e5 9c 32 0c f3
+0000304 df 1c 02 f0 d2 43 d6 d8 ef e1 f9 dd 5f a7 7e 28
+0000320 90 06 e3 8f 8f dc a5 ec f5 b9 49 26 f7 9b 0d a2
+0000336 63 4b 44 da 1f 8d 9b 70 3d 68 51 2f b0 c6 86 fb
+0000352 fe 9e 57 e7 f8 db a8 31 b0 f5 06 d6 96 7f c9 ca
+0000368 01 15 a5 f4 eb a8 dd 1e 5b 47 5b f2 56 f1 72 e0
+0000384 8c b8 29 11 50 f6 85 64 9c 9a 29 15 5f 50 aa e8
+0000400 88 ac 2f ed 34 3f 4f 9f a7 1b c7 61 6d 61 6e 1b
+0000416 9e e2 21 76 79 20 0b a0 7b e9 3a 60 94 68 53 bb
+0000432 2f 8e 80 5e 55 32 a9 68 79 5d a2 34 3f f4 9d 1e
+0000448 76 c1 51 cb bf d3 f0 87 e5 de 40 35 97 2b bb 7e
+0000464 7e 82 85 2f 29 4e a6 de 67 38 35 83 aa 3a a7 49
+0000480 fa d8 79 e6 20 a1 4a b1 96 a9 36 77 9e f5 76 66
+0000496 dd 57 15 fe 0b f5 7c 87 17 a3 1b c4 47 52 e6 82
+0000512 ba a6 25 e5 d8 12 cf a6 10 59 75 39 fc c4 0f 13
+0000528 c9 5b 26 4f 0b 7c 63 87 81 f4 6c 8e b1 44 1c 07
+0000544 15 df ed a5 b3 14 05 7d be 79 68 62 21 12 5f 59
+0000560 5b b3 9e c4 e0 4f 22 44 9b cd cc c5 47 3a 27 13
+0000576 5b 8e 6e 0f bd 93 e6 30 e4 c3 03 7c 19 36 e3 cd
+0000592 28 5e 7f 73 82 9c 16 e4 d1 c8 ef 55 5c ea 8d ff
+0000608 ee 99 81 2e c6 ed 37 78 be 41 5b 8d 51 38 c7 80
+0000624 a7 9c ab 9e b2 3f e8 63 63 85 98 02 d1 c3 73 9b
+-- replay
+#0 ctl 0x10 t=0.000000 In  IP (tos 0x0, ttl 64, id 53563, offset 0, flags [none], proto UDP (17), length 755) 10.0.0.5.26537 > 10.0.0.2.7: UDP, length 727
+        Out ARP, Request who-has 10.0.0.5 tell 10.0.0.2, length 46
+#1 ctl 0x02 t=0.001000 In  ARP, Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 46
+        Out IP (tos 0x0, ttl 64, id 38745, offset 0, flags [DF], proto ICMP (1), length 37) 10.0.0.2 > 10.0.0.1: ICMP echo request, id 49096, seq 1, length 17
+        Out IP (tos 0x0, ttl 64, id 38746, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [S], cksum 0xd007 (correct), seq 1000000, win 65535, options [mss 1460,sackOK,TS val 606796361 ecr 0,nop,wscale 7], length 0
+#2 ctl 0x00 t=0.001000 In  ARP, Reply 10.0.0.5 is-at 02:00:00:00:00:05, length 46
+        Out IP (tos 0x0, ttl 64, id 38747, offset 0, flags [DF], proto UDP (17), length 755) 10.0.0.2.7 > 10.0.0.5.26537: UDP, length 727
+#3 ctl 0x10 t=0.001000 In  ethertype 0x71fb, length 45
+#4 ctl 0x52 t=0.002000 In  IP (tos 0x0, ttl 64, id 40730, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.1.5000 > 10.0.0.2.61354: Flags [S.], cksum 0x0f6e (correct), seq 2130927608, ack 1000001, win 65535, options [mss 1460,sackOK,TS val 1 ecr 0,nop,wscale 7], length 0
+        Out IP (tos 0x0, ttl 64, id 38748, offset 0, flags [DF], proto TCP (6), length 52) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [.], cksum 0x17c4 (correct), ack 2130927609, win 2048, options [nop,nop,TS val 606796363 ecr 1], length 0
+        Out IP (tos 0x0, ttl 64, id 38749, offset 0, flags [DF], proto TCP (6), length 1500) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [.], cksum 0x5d67 (correct), seq 1000001:1001449, ack 2130927609, win 2048, options [nop,nop,TS val 606796363 ecr 1], length 1448
+        Out IP (tos 0x0, ttl 64, id 38750, offset 0, flags [DF], proto TCP (6), length 1500) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [.], cksum 0x57bf (correct), seq 1001449:1002897, ack 2130927609, win 2048, options [nop,nop,TS val 606796363 ecr 1], length 1448
+        Out IP (tos 0x0, ttl 64, id 38751, offset 0, flags [DF], proto TCP (6), length 1156) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [P.], cksum 0x4458 (correct), seq 1002897:1004001, ack 2130927609, win 2048, options [nop,nop,TS val 606796363 ecr 1], length 1104
+#5 ctl 0x00 t=0.002000 In  bad frame (Truncated), length 1
+#6 ctl 0x10 t=0.002000 In  ethertype 0xb46b, length 102
+#7 ctl 0x00 t=0.002000 In  IP (tos 0x0, ttl 64, id 56603, offset 0, flags [none], proto TCP (6), length 40) 10.0.0.1.5000 > 10.0.0.2.61354: Flags [.], cksum 0xcbc0 (correct), ack 1004001, win 65535, length 0
+#8 ctl 0x20 t=0.002000 In  IP bad header (Version), length 90
+        Out IP (tos 0x0, ttl 64, id 38752, offset 0, flags [DF], proto TCP (6), length 52) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [F.], cksum 0x0823 (correct), seq 1004001, ack 2130927609, win 2048, options [nop,nop,TS val 606796363 ecr 1], length 0
+#9 ctl 0x00 t=0.002000 In  IP bad header (Version), length 9
+#10 ctl 0x10 t=0.002000 In  IP (tos 0x0, ttl 64, id 11288, offset 0, flags [DF], proto UDP (17), length 72) 10.0.0.85.23325 > 10.0.0.2.48662: UDP, length 44
+#11 ctl 0x1e t=61.002000 In  IP (tos 0x0, ttl 64, id 60543, offset 0, flags [DF], proto TCP (6), length 80) 10.0.0.1.5000 > 10.0.0.2.61354: Flags [.], cksum 0x0872 (correct), ack 1004001, win 65535, options [sack 4 {521226057:2638029077}{4091540098:1936186048}{1374038279:2016986943}{2659988584:1361140022},opt-173 [bad length 0]], length 0
+PANIC rnet/src/tcp/send.rs:79: range end index 1 out of range for slice of length 0
+PANIC rnet/src/tcp/send.rs:79: range end index 1 out of range for slice of length 0
+======== stack-d307698cc82bc4b3 (target stack)
+targets/src/check.rs:151: 621 bytes, our ICMP: Checksum
+-- shrunk input, hex
+0000000 0e 00 34 1a 90 33 b7 d2 b8 78 5d f9 4f 1d 87 98
+0000016 25 02 fe 7e 34 d8 29 78 1c c1 a7 02 00 00 00 00
+0000032 02 0a 00 00 02 00 00 00 00 00 00 00 00 00 00 00
+0000048 00 00 00 00 00 00 00 10 00 3c 02 00 00 00 00 02
+0000064 02 00 00 00 00 fb f8 f9 ff fe f7 ff f9 fc 00 02
+0000080 02 00 00 00 00 fb 0a 00 00 fb 02 00 00 00 00 02
+0000096 0a 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00
+0000112 00 00 00 00 00 00 50 00 1d 24 a1 df 70 4f 32 bf
+0000128 bb f8 f1 ee 4d 4a ec 18 63 1c 61 24 1c 0b c6 94
+0000144 49 ed 1e fb 6a b2 14 00 3c 02 00 00 00 00 02 02
+0000160 00 00 00 00 01 08 06 00 01 08 00 06 04 00 02 02
+0000176 00 00 00 00 01 0a 00 00 01 02 00 00 00 00 02 0a
+0000192 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00
+0000208 00 00 00 00 00 11 00 3c 02 00 00 00 00 02 02 00
+0000224 00 00 00 01 08 00 45 00 00 2b 1b a8 00 00 40 11
+0000240 4b 18 5b 00 00 01 0a 00 00 02 50 08 00 07 00 17
+0000256 31 84 1b b2 82 82 44 27 a0 06 74 6d cc 1b e6 2e
+0000272 c1 00 00 00 10 00 4a ff ff ff ff ff ff 02 00 00
+0000288 00 00 01 08 00 45 00 00 3c 50 10 40 00 40 06 d6
+0000304 a9 0a 00 00 01 0a 00 00 02 13 88 ef aa e7 0c 81
+0000320 ae 00 0f 84 08 a0 12 ff ff 43 e7 00 00 02 04 05
+0000336 b4 04 02 08 0a 00 00 00 01 00 00 00 00 01 03 03
+0000352 07 12 00 54 e0 e6 9c a2 d5 d8 0c b6 b9 c9 73 e6
+0000368 c8 2c 9c 57 1a 87 26 50 76 52 fe 5c 73 71 16 f1
+0000384 65 1d 01 d8 1e 3a 86 78 6a 9e cb 4d 1f 9c 8c 65
+0000400 2d 5e d9 ec 33 0b e4 2a 4b 2e 94 5b b9 ab 86 4a
+0000416 77 65 dd 23 4c 57 57 cb ce d6 2b 76 68 ba 19 ae
+0000432 a9 e1 7f 2f c3 67 da 6a 09 00 4a 02 00 00 00 00
+0000448 02 02 00 00 00 00 9e 08 00 45 00 00 3c 0e 2b 40
+0000464 00 fa 06 1c d1 0a 00 00 bf 0a 00 00 02 0d c8 00
+0000480 50 49 31 85 14 00 00 00 00 a0 02 fa f0 5b f0 c8
+0000496 00 02 04 05 b4 04 02 08 0a 00 00 00 01 00 00 00
+0000512 00 01 03 03 07 00 00 65 02 00 00 00 00 02 02 00
+0000528 00 00 00 01 08 00 45 00 00 57 74 1a 40 00 40 01
+0000544 01 74 61 63 59 b3 0a 00 00 02 08 00 02 00 00 00
+0000560 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+*
+0000608 00 00 00 00 00 00 00 00 00 00 00 00 00
+0000621
+-- replay
+#0 ctl 0x0e t=61.000000 In  ethertype 0x9825, length 52
+        Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+#1 ctl 0x10 t=61.000000 In  ethertype 0xf8f9, length 60
+#2 ctl 0x50 t=61.000000 In  ethertype 0x4aec, length 29
+#3 ctl 0x14 t=61.010000 In  ARP, Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 46
+        Out IP (tos 0x0, ttl 64, id 38745, offset 0, flags [DF], proto ICMP (1), length 37) 10.0.0.2 > 10.0.0.1: ICMP echo request, id 49096, seq 1, length 17
+        Out IP (tos 0x0, ttl 64, id 38746, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [S], cksum 0xd007 (correct), seq 1000000, win 65535, options [mss 1460,sackOK,TS val 606796361 ecr 0,nop,wscale 7], length 0
+#4 ctl 0x11 t=61.010000 In  IP bad header (Checksum), length 46
+#5 ctl 0x10 t=61.010000 In  IP (tos 0x0, ttl 64, id 20496, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.1.5000 > 10.0.0.2.61354: Flags [S.], cksum 0x43e7 (correct), seq 3876356526, ack 1016840, win 65535, options [mss 1460,sackOK,TS val 1 ecr 0,nop,wscale 7], length 0
+#6 ctl 0x12 t=61.011000 In  ethertype 0xc82c, length 84
+#7 ctl 0x09 t=62.011000 In  IP bad header (Checksum), length 60
+        Out IP (tos 0x0, ttl 64, id 38747, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [S], cksum 0xddcb (correct), seq 1000000, win 65535, options [mss 1460,sackOK,TS val 606858372 ecr 0,nop,wscale 7], length 0
+#8 ctl 0x00 t=62.011000 In  IP (tos 0x0, ttl 64, id 29722, offset 0, flags [DF], proto ICMP (1), length 87) 97.99.89.179 > 10.0.0.2: ICMP echo request, id 0, seq 0, length 67
+        Out IP (tos 0x0, ttl 64, id 38748, offset 0, flags [DF], proto ICMP (1), length 87) 10.0.0.2 > 97.99.89.179: ICMP bad (Checksum), length 67
+PANIC targets/src/check.rs:151: our ICMP: Checksum
+PANIC targets/src/check.rs:151: our ICMP: Checksum
+======== stack-d30e708cc831ef46 (target stack)
+targets/src/check.rs:174: 149 bytes, ICMP 11/1 about a packet to 255.255.255.255
+-- shrunk input, hex
+0000000 00 00 92 02 00 00 00 00 02 02 00 00 00 00 01 08
+0000016 00 45 00 00 84 23 1a 20 00 40 11 23 4d 0a 00 00
+0000032 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+0000048 ff ff 45 0e 32 c4 d0 20 03 dc 1a 8d 31 b9 69 11
+0000064 68 e6 f5 86 1a 70 53 ff ff ff 9a ca e6 aa c7 14
+0000080 22 93 60 ab c0 3a 6c 8b cf be 8d 50 b4 f6 4b 92
+0000096 72 d2 be 60 90 7c 3e 72 dd bd 46 a0 15 68 e7 9b
+0000112 e2 84 1f 29 bf 42 79 d3 89 d2 ad 3a df 4e 62 d9
+0000128 b5 0c ec 98 85 53 6c 85 4d 3a b2 f8 75 13 cf 24
+0000144 1b e9 f4 fe 0e
+0000149
+-- replay
+#0 ctl 0x00 t=0.000000 In  IP (tos 0x0, ttl 64, id 8986, offset 0, flags [+], proto UDP (17), length 132) 10.0.0.255.65535 > 255.255.255.255.65535: UDP, length 65527
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+finish  Out IP (tos 0x0, ttl 64, id 38751, offset 0, flags [DF], proto ICMP (1), length 56) 10.0.0.2 > 10.0.0.255: ICMP ip reassembly time exceeded, length 36
+PANIC in finish targets/src/check.rs:174: ICMP 11/1 about a packet to 255.255.255.255
+PANIC targets/src/check.rs:174: ICMP 11/1 about a packet to 255.255.255.255
+======== stack-d315008cc8374fa4 (target stack)
+targets/src/check.rs:110: 251 bytes, RFC 1122 3.3.6: unicast IP 10.0.0.1 in a link broadcast to 01:00:5e:00:00:01
+-- shrunk input, hex
+0000000 12 00 3c 02 00 00 00 00 02 02 00 00 00 00 01 08
+0000016 06 00 01 08 00 06 04 00 02 02 00 00 00 00 01 0a
+0000032 00 00 01 02 00 00 00 00 02 0a 00 00 02 00 00 00
+0000048 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 1e
+0000064 00 4d 02 00 00 00 00 02 26 1e 75 32 b2 63 08 dd
+0000080 85 bc 5d 8d 8c 07 76 0a d8 9f 9c 07 fc c3 a6 0d
+0000096 22 db 16 4d fb 0a 52 fd fd 0d d4 82 d5 7c 08 8b
+0000112 a7 ac 2f a6 83 e9 36 d9 f3 66 0a 9a ac c5 c4 85
+0000128 24 21 1f 1d 8d d8 05 b2 f9 d9 b8 b8 92 ab c7 04
+0000144 00 3c 02 00 00 00 00 02 02 00 00 00 00 01 08 06
+0000160 00 01 08 00 06 04 00 02 02 00 00 00 00 01 0a 00
+0000176 00 01 02 00 00 00 00 02 0a 00 00 02 00 00 00 00
+0000192 00 00 00 00 00 00 00 00 00 00 00 00 00 00 12 00
+0000208 3c ff ff ff ff ff ff 01 00 5e 00 00 01 08 06 00
+0000224 01 08 00 06 04 00 01 01 00 5e 00 00 01 0a 00 00
+0000240 01 00 00 00 00 00 00 00 00 00 00
+0000251
+-- replay
+#0 ctl 0x12 t=0.001000 In  ARP, Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 46
+        Out IP (tos 0x0, ttl 64, id 38745, offset 0, flags [DF], proto ICMP (1), length 37) 10.0.0.2 > 10.0.0.1: ICMP echo request, id 49096, seq 1, length 17
+        Out IP (tos 0x0, ttl 64, id 38746, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [S], cksum 0xd007 (correct), seq 1000000, win 65535, options [mss 1460,sackOK,TS val 606796361 ecr 0,nop,wscale 7], length 0
+#1 ctl 0x1e t=61.001000 In  ethertype 0x08dd, length 77
+        Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+#2 ctl 0x04 t=61.011000 In  ARP, Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 46
+        Out IP (tos 0x0, ttl 64, id 38747, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [S], cksum 0xe1bd (correct), seq 1000000, win 65535, options [mss 1460,sackOK,TS val 606857362 ecr 0,nop,wscale 7], length 0
+#3 ctl 0x12 t=61.012000 In  ARP, Request who-has 0.0.0.0 tell 10.0.0.1, length 28
+finish  Out IP (tos 0x0, ttl 64, id 38748, offset 0, flags [DF], proto TCP (6), length 60) 10.0.0.2.61354 > 10.0.0.1.5000: Flags [S], cksum 0xd9ed (correct), seq 1000000, win 65535, options [mss 1460,sackOK,TS val 606859362 ecr 0,nop,wscale 7], length 0
+PANIC in finish targets/src/check.rs:110: RFC 1122 3.3.6: unicast IP 10.0.0.1 in a link broadcast to 01:00:5e:00:00:01
+PANIC targets/src/check.rs:110: RFC 1122 3.3.6: unicast IP 10.0.0.1 in a link broadcast to 01:00:5e:00:00:01
+======== tcp-b5edd21d969c2cab (target tcp)
+targets/src/parsers.rs:98: 60 bytes, options that parsed take 44 bytes in our layout
+-- shrunk input, hex
+0000000 9c 40 00 50 60 f1 b3 57 00 00 00 07 f0 f2 ff ff
+0000016 6f ea 00 00 08 0a f2 02 00 49 26 df 8f 9e 02 04
+0000032 05 b4 05 1a aa fa 94 18 ef 6d 9c 81 12 ab 7f 29
+0000048 44 0b a4 7b 36 cd 62 41 83 0e ba db
+0000060
+-- replay
+PANIC targets/src/parsers.rs:98: options that parsed take 44 bytes in our layout

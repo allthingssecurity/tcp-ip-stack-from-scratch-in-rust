@@ -1,0 +1,12 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 16:51 UTC
+-- redis-cli -p 6390 PING
+PONG
+-- printf '*99999999999999
+' | nc -q 2 127.0.0.1 6390
+kvring-threads exit status 134
+-- its stderr
+kvring-threads listening on 127.0.0.1:6390
+memory allocation of 2399999999999976 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+-- redis-cli -p 6390 PING
+Could not connect to Redis at 127.0.0.1:6390: Connection refused

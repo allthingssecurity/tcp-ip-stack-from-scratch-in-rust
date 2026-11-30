@@ -1,0 +1,96 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 14:32 UTC
+steer attached to xv0 (Driver), frames for 10.14.0.2 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/xv0
+== 1: rping answers the peer's ping
+PING 10.14.0.2 (10.14.0.2) 56(84) bytes of data.
+64 bytes from 10.14.0.2: icmp_seq=1 ttl=64 time=0.322 ms
+64 bytes from 10.14.0.2: icmp_seq=2 ttl=64 time=0.244 ms
+64 bytes from 10.14.0.2: icmp_seq=3 ttl=64 time=0.281 ms
+
+--- 10.14.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 412ms
+rtt min/avg/max/mdev = 0.244/0.282/0.322/0.031 ms
+xsk: xv0 queue 0, copy (XDP_OPTIONS zero-copy: no), 4096 frames of 2048 bytes, rings of 2048, need_wakeup
+rping: answering on xsk:xv0:0:copy as 10.14.0.2 (02:00:00:00:0e:02)
+1795962743.513278 In  IP 10.14.0.1 > 10.14.0.2: ICMP echo request, id 6178, seq 1, length 64
+1795962743.513278 Out IP 10.14.0.2 > 10.14.0.1: ICMP echo reply, id 6178, seq 1, length 64
+1795962743.717405 In  IP 10.14.0.1 > 10.14.0.2: ICMP echo request, id 6178, seq 2, length 64
+1795962743.717405 Out IP 10.14.0.2 > 10.14.0.1: ICMP echo reply, id 6178, seq 2, length 64
+1795962743.925412 In  IP 10.14.0.1 > 10.14.0.2: ICMP echo request, id 6178, seq 3, length 64
+1795962743.925412 Out IP 10.14.0.2 > 10.14.0.1: ICMP echo reply, id 6178, seq 3, length 64
+arp cache:
+  10.14.0.1       02:00:00:00:0e:01  static
+counters:
+  eth_rx                         3
+  ip_rx                          3
+  ip_tx                          3
+  icmp_rx                        3
+  icmp_echo_requests_rx          3
+  icmp_echo_replies_tx           3
+xsk counters:
+  rx_frames                            3
+  rx_batches                           3
+  tx_frames                            3
+  tx_kicks                             3
+  completions                          3
+  fill_ring_now                     2048
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs               11
+== rping pings the peer
+xsk: xv0 queue 0, copy (XDP_OPTIONS zero-copy: no), 4096 frames of 2048 bytes, rings of 2048, need_wakeup
+PING 10.14.0.1 (10.14.0.1) 56(84) bytes of data.
+64 bytes from 10.14.0.1: icmp_seq=1 ttl=64 time=0.097 ms
+64 bytes from 10.14.0.1: icmp_seq=2 ttl=64 time=0.108 ms
+--- 10.14.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 200ms
+rtt min/avg/max/mdev = 0.097/0.103/0.108/0.005 ms
+== 2: recho
+0
+xsk: xv0 queue 0, copy (XDP_OPTIONS zero-copy: no), 4096 frames of 2048 bytes, rings of 2048, need_wakeup
+recho: echoing UDP on 10.14.0.2:7
+1795962746.242376 In  IP 10.14.0.1.32803 > 10.14.0.2.7: UDP, length 6
+1795962747.250704 In  IP 10.14.0.1.33631 > 10.14.0.2.7: UDP, length 1400
+recho: echoed 0 datagrams
+arp cache:
+  10.14.0.1       02:00:00:00:0e:01  static
+counters:
+  eth_rx                         2
+  ip_rx                          2
+  udp_bad                        2
+xsk counters:
+  rx_frames                            2
+  rx_batches                           2
+  fill_ring_now                     2048
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs                6
+== 3: the XDP program's counters
+xv0: steer attached, target 10.14.0.2
+  redirected to AF_XDP                7
+  passed, not ours                    0
+  passed, no socket                   0
+steer detached from xv0
+== tcpdump -n -tt -r ch14-veth.pcap (on xv1, the peer's side)
+1795962743.513084 IP (tos 0x0, ttl 64, id 3760, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.14.0.1 > 10.14.0.2: ICMP echo request, id 6178, seq 1, length 64
+1795962743.513357 IP (tos 0x0, ttl 64, id 37131, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.14.0.2 > 10.14.0.1: ICMP echo reply, id 6178, seq 1, length 64
+1795962743.717283 IP (tos 0x0, ttl 64, id 3831, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.14.0.1 > 10.14.0.2: ICMP echo request, id 6178, seq 2, length 64
+1795962743.717485 IP (tos 0x0, ttl 64, id 37132, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.14.0.2 > 10.14.0.1: ICMP echo reply, id 6178, seq 2, length 64
+1795962743.925246 IP (tos 0x0, ttl 64, id 3947, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.14.0.1 > 10.14.0.2: ICMP echo request, id 6178, seq 3, length 64
+1795962743.925487 IP (tos 0x0, ttl 64, id 37133, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.14.0.2 > 10.14.0.1: ICMP echo reply, id 6178, seq 3, length 64
+1795962745.030295 IP (tos 0x0, ttl 64, id 7436, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.14.0.2 > 10.14.0.1: ICMP echo request, id 45894, seq 1, length 64
+1795962745.030344 IP (tos 0x0, ttl 64, id 4123, offset 0, flags [none], proto ICMP (1), length 84)
+    10.14.0.1 > 10.14.0.2: ICMP echo reply, id 45894, seq 1, length 64
+1795962745.230732 IP (tos 0x0, ttl 64, id 7437, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.14.0.2 > 10.14.0.1: ICMP echo request, id 45894, seq 2, length 64
+1795962745.230775 IP (tos 0x0, ttl 64, id 4125, offset 0, flags [none], proto ICMP (1), length 84)
+    10.14.0.1 > 10.14.0.2: ICMP echo reply, id 45894, seq 2, length 64
+1795962746.242297 IP (tos 0x0, ttl 64, id 22446, offset 0, flags [DF], proto UDP (17), length 34)
+    10.14.0.1.32803 > 10.14.0.2.7: [bad udp cksum 0x143e -> 0x27ad!] UDP, length 6
+1795962747.250631 IP (tos 0x0, ttl 64, id 39425, offset 0, flags [DF], proto UDP (17), length 1428)
+    10.14.0.1.33631 > 10.14.0.2.7: [bad udp cksum 0x19b0 -> 0xf3ff!] UDP, length 1400

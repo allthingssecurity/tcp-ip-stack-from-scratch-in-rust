@@ -1,0 +1,10 @@
+# VM tcp-c3, c3-standard-8, kernel 7.0.0-1018-gcp, 2026-11-30 01:58 UTC
+RX Buf Len:		4096
+rx-gro-hw: on
+-- sudo ip link set dev ens3 xdpdrv obj xdp-pass.o sec xdp
+Error: gve: XDP is not supported when HW-GRO is on.
+-- sudo ethtool -K ens3 rx-gro-hw off, then again
+Error: gve: XDP is not supported for Rx buf len 4096, only 2048 supported.
+-- sudo ethtool -G ens3 rx-buf-len 2048, then again
+Error: gve: XDP load failed: The number of configured RX queues should be equal to the number of configured TX queues and the number of configured RX/TX queues should be less than or equal to half the maximum number of RX/TX queues.
+detached

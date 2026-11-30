@@ -1,0 +1,16 @@
+Chapter 17, fuzzing: two bugs in the non-TCP part of
+stack.rs, which chapter 17's code leaves alone. One patch,
+two hunks; see results/raw/warstories-ch17.md, story 3.
+
+1. send_icmp_error: rnet answers the reassembly timeout of a datagram
+   sent to a broadcast address (10.0.0.255 or 255.255.255.255) with ICMP
+   Time Exceeded (code 1). RFC 1122 3.2.2 forbids it.
+2. ip_input: a packet whose source is our subnet's broadcast address
+   (10.0.0.255) is accepted, and answered to that address.
+   RFC 1122 3.2.1.3: such a source is invalid.
+
+Apply from code/rnet:
+  patch -p1 < ../ch17-defence/lead/time-exceeded-broadcast.patch
+Checked by code/ch17-defence/verify-patch.sh (results/raw/ch17-verify-patch.txt).
+
+APPLIED 2026-11-30 (local rnet, check.sh green on tcp1).

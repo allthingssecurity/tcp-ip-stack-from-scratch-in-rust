@@ -1,0 +1,19 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:02 UTC
+== nstat (kernel counters while the client sent)
+IpInReceives                    50                 0.0
+IpInAddrErrors                  6                  0.0
+TcpInSegs                       38                 0.0
+net.ipv4.ip_forward = 0
+== tcpdump -n -e -tt -i ens4 host 10.128.0.43
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on ens4, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+1795953723.275070 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 98: 10.128.0.41 > 10.128.0.43: ICMP echo request, id 5784, seq 1, length 64
+1795953724.325449 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 98: 10.128.0.41 > 10.128.0.43: ICMP echo request, id 5784, seq 2, length 64
+1795953725.349450 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 98: 10.128.0.41 > 10.128.0.43: ICMP echo request, id 5784, seq 3, length 64
+1795953726.352477 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 74: 10.128.0.41.34438 > 10.128.0.43.7000: Flags [S], seq 3806374082, win 65320, options [mss 1420,sackOK,TS val 828096174 ecr 0,nop,wscale 7], length 0
+1795953727.397352 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 74: 10.128.0.41.34438 > 10.128.0.43.7000: Flags [S], seq 3806374082, win 65320, options [mss 1420,sackOK,TS val 828097220 ecr 0,nop,wscale 7], length 0
+1795953728.421380 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 74: 10.128.0.41.34438 > 10.128.0.43.7000: Flags [S], seq 3806374082, win 65320, options [mss 1420,sackOK,TS val 828098244 ecr 0,nop,wscale 7], length 0
+
+6 packets captured
+6 packets received by filter
+0 packets dropped by kernel

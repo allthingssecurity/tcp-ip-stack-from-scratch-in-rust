@@ -1,0 +1,227 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 05:05 UTC
+== settings
+net.ipv4.tcp_rmem = 4096	131072	33554432
+net.ipv4.tcp_wmem = 4096	16384	4194304
+net.ipv4.tcp_congestion_control = cubic
+tcp-segmentation-offload: off
+generic-segmentation-offload: on
+generic-receive-offload: on
+== 1: rnet sends 1 MB, the kernel's reader sleeps 15 s
+-- 2 s: ss -tinom on the kernel's side
+ESTAB 96592  0           10.0.0.1:5006     10.0.0.2:64382
+	 skmem:(r129280,rb131072,t0,tb87040,f1792,w0,o0,bl0,d0) ts sack cubic wscale:7,10 rto:363 rtt:0.119/0.059 ato:80 mss:1448 pmtu:1500 rcvmss:1448 advmss:1448 cwnd:10 bytes_received:96592 segs_out:25 segs_in:69 data_segs_in:67 send 973445378bps lastsnd:2002 lastrcv:917 lastack:1959 pacing_rate 1946890752bps delivered:1 app_limited rcv_rtt:0.46 rcv_space:14480 rcv_ssthresh:79220 minrtt:0.119 snd_wnd:262144
+-- 6 s: ss -tinom on the kernel's side
+ESTAB 96592  0           10.0.0.1:5006     10.0.0.2:64382
+	 skmem:(r129280,rb131072,t0,tb87040,f1792,w0,o0,bl0,d2) ts sack cubic wscale:7,10 rto:363 rtt:0.119/0.059 ato:80 mss:1448 pmtu:1500 rcvmss:1448 advmss:1448 cwnd:10 bytes_received:96592 segs_out:27 segs_in:71 data_segs_in:69 send 973445378bps lastsnd:6010 lastrcv:4925 lastack:5967 pacing_rate 1946890752bps delivered:1 app_limited rcv_rtt:0.46 rcv_space:14480 rcv_ssthresh:79220 minrtt:0.119 snd_wnd:262144
+-- 12 s: ss -tinom on the kernel's side
+ESTAB 96592  0           10.0.0.1:5006     10.0.0.2:64382
+	 skmem:(r129280,rb131072,t0,tb87040,f1792,w0,o0,bl0,d3) ts sack cubic wscale:7,10 rto:363 rtt:0.119/0.059 ato:80 mss:1448 pmtu:1500 rcvmss:1448 advmss:1448 cwnd:10 bytes_received:96592 segs_out:28 segs_in:72 data_segs_in:70 send 973445378bps lastsnd:12019 lastrcv:10934 lastack:11976 pacing_rate 1946890752bps delivered:1 app_limited rcv_rtt:0.46 rcv_space:14480 rcv_ssthresh:79220 minrtt:0.119 snd_wnd:262144
+[   0.000] server: listening on 5006, mode stall 15
+[   1.268] server: accepted 10.0.0.2:64382
+[   1.268] server: not reading for 15 s
+[  16.268] server: reading now
+[  16.275] server: EOF after 1000000 bytes
+[  16.275] server: closed
+[   0.000] client: connected in 0.196 ms
+[  15.007] client: send(1000000) queued after 15.007 s
+[  15.008] client: EOF from server after 15.008 s
+rnet: TIME-WAIT 10.0.0.2:64382 10.0.0.1:5006 wscale:10,7 rto:1000 backoff:0 rtt:0.997/0.068 mss:1448 snd_wnd:295936 rcv_wnd:262016 unacked:0 segs_out:699 segs_in:201 retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack cubic cwnd:321
+[  15.008] client: closed
+  tcp_window_probes              4
+-- the SYNs (tcpdump -v)
+    10.0.0.2.64382 > 10.0.0.1.5006: Flags [S], cksum 0x7ed3 (correct), seq 3372491242, win 65535, options [mss 1460,sackOK,TS val 1969571273 ecr 0,nop,wscale 7], length 0
+1796015125.484119 IP (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.0.0.1.5006 > 10.0.0.2.64382: Flags [S.], cksum 0x525a (correct), seq 1206113040, ack 3372491243, win 65160, options [mss 1460,sackOK,TS val 1689235000 ecr 1969571273,nop,wscale 10], length 0
+1796015125.484213 IP (tos 0x0, ttl 64, id 21966, offset 0, flags [DF], proto TCP (6), length 52)
+-- the handshake and the first data
+1796015125.484081 IP 10.0.0.2.64382 > 10.0.0.1.5006: Flags [S], seq 3372491242, win 65535, options [mss 1460,sackOK,TS val 1969571273 ecr 0,nop,wscale 7], length 0
+1796015125.484119 IP 10.0.0.1.5006 > 10.0.0.2.64382: Flags [S.], seq 1206113040, ack 3372491243, win 65160, options [mss 1460,sackOK,TS val 1689235000 ecr 1969571273,nop,wscale 10], length 0
+1796015125.484213 IP 10.0.0.2.64382 > 10.0.0.1.5006: Flags [.], ack 1206113041, win 2048, options [nop,nop,TS val 1969571273 ecr 1689235000], length 0
+1796015125.486253 IP 10.0.0.2.64382 > 10.0.0.1.5006: Flags [.], seq 3372491243:3372492691, ack 1206113041, win 2048, options [nop,nop,TS val 1969571273 ecr 1689235000], length 1448
+1796015125.486284 IP 10.0.0.1.5006 > 10.0.0.2.64382: Flags [.], ack 3372492691, win 66, options [nop,nop,TS val 1689235003 ecr 1969571273], length 0
+1796015125.486293 IP 10.0.0.2.64382 > 10.0.0.1.5006: Flags [.], seq 3372492691:3372494139, ack 1206113041, win 2048, options [nop,nop,TS val 1969571273 ecr 1689235000], length 1448
+-- the zero-window phase
+1796015126.569595 IP 10.0.0.1.5006 > 10.0.0.2.64382: Flags [.], ack 3372587835, win 0, options [nop,nop,TS val 1689236086 ecr 1969572358], length 0
+1796015127.570802 IP 10.0.0.2.64382 > 10.0.0.1.5006: Flags [.], seq 3372587835:3372587836, ack 1206113041, win 2048, options [nop,nop,TS val 1969573359 ecr 1689236086], length 1
+1796015127.570835 IP 10.0.0.1.5006 > 10.0.0.2.64382: Flags [.], ack 3372587835, win 0, options [nop,nop,TS val 1689237087 ecr 1969572358], length 0
+1796015129.573083 IP 10.0.0.2.64382 > 10.0.0.1.5006: Flags [.], seq 3372587835:3372587836, ack 1206113041, win 2048, options [nop,nop,TS val 1969575362 ecr 1689237087], length 1
+1796015129.573159 IP 10.0.0.1.5006 > 10.0.0.2.64382: Flags [.], ack 3372587835, win 0, options [nop,nop,TS val 1689239089 ecr 1969572358], length 0
+1796015133.575514 IP 10.0.0.2.64382 > 10.0.0.1.5006: Flags [.], seq 3372587835:3372587836, ack 1206113041, win 2048, options [nop,nop,TS val 1969579364 ecr 1689239089], length 1
+1796015133.575559 IP 10.0.0.1.5006 > 10.0.0.2.64382: Flags [.], ack 3372587835, win 0, options [nop,nop,TS val 1689243092 ecr 1969572358], length 0
+1796015140.485554 IP 10.0.0.1.5006 > 10.0.0.2.64382: Flags [.], ack 3372587835, win 47, options [nop,nop,TS val 1689250002 ecr 1969572358], length 0
+1796015140.485859 IP 10.0.0.2.64382 > 10.0.0.1.5006: Flags [.], seq 3372587835:3372589283, ack 1206113041, win 2048, options [nop,nop,TS val 1969586274 ecr 1689250002], length 1448
+1796015140.485896 IP 10.0.0.1.5006 > 10.0.0.2.64382: Flags [.], ack 3372589283, win 81, options [nop,nop,TS val 1689250002 ecr 1969586274], length 0
+1796015140.485942 IP 10.0.0.2.64382 > 10.0.0.1.5006: Flags [.], seq 3372589283:3372590731, ack 1206113041, win 2048, options [nop,nop,TS val 1969586274 ecr 1689250002], length 1448
+== 2: the kernel sends 1 MB, rnet's reader sleeps 15 s
+-- 2 s: ss -tinom on the kernel's side
+FIN-WAIT-1 0      737969      10.0.0.1:46354     10.0.0.2:5007 timer:(persist,1.077ms,0)
+	 skmem:(r0,rb131072,t0,tb992256,f3216,w750448,o0,bl0,d0) ts sack cubic wscale:7,10 rto:201 backoff:3 rtt:0.538/0.042 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:191 bytes_sent:262032 bytes_acked:262033 segs_out:186 segs_in:94 data_segs_out:181 send 4112535316bps lastsnd:1956 lastrcv:1959 lastack:531 pacing_rate 8221250344bps delivery_rate 1329311472bps delivered:182 busy:1958ms rwnd_limited:1956ms(99.9%) rcv_space:14480 rcv_ssthresh:64088 notsent:737969 minrtt:0.183
+-- 6 s: ss -tinom on the kernel's side
+FIN-WAIT-1 0      737969      10.0.0.1:46354     10.0.0.2:5007 timer:(persist,341ms,0)
+	 skmem:(r0,rb131072,t0,tb992256,f3216,w750448,o0,bl0,d0) ts sack cubic wscale:7,10 rto:201 backoff:4 rtt:0.538/0.042 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:191 bytes_sent:262032 bytes_acked:262033 segs_out:187 segs_in:95 data_segs_out:181 send 4112535316bps lastsnd:5964 lastrcv:5967 lastack:2875 pacing_rate 8221250344bps delivery_rate 1329311472bps delivered:182 busy:5966ms rwnd_limited:5964ms(100.0%) rcv_space:14480 rcv_ssthresh:64088 notsent:737969 minrtt:0.183
+-- 12 s: ss -tinom on the kernel's side
+FIN-WAIT-1 0      737969      10.0.0.1:46354     10.0.0.2:5007 timer:(persist,813ms,0)
+	 skmem:(r0,rb131072,t0,tb992256,f3216,w750448,o0,bl0,d0) ts sack cubic wscale:7,10 rto:201 backoff:5 rtt:0.538/0.042 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:191 bytes_sent:262032 bytes_acked:262033 segs_out:188 segs_in:96 data_segs_out:181 send 4112535316bps lastsnd:11972 lastrcv:11975 lastack:5619 pacing_rate 8221250344bps delivery_rate 1329311472bps delivered:182 busy:11974ms rwnd_limited:11972ms(100.0%) rcv_space:14480 rcv_ssthresh:64088 notsent:737969 minrtt:0.183
+[   0.001] client: connected in 0.355 ms
+[   0.004] client: sendall(1000000) returned after 0.003 s
+[  15.009] client: EOF from server, 15.008 s after the first byte
+[  15.009] client: closed
+[   0.000] server: listening on 5007, mode stall 15
+[   1.349] server: accepted 10.0.0.1:46354
+[   1.349] server: not reading for 15 s
+[  16.351] server: reading now
+[  16.356] server: EOF after 1000000 bytes
+rnet: CLOSE-WAIT 10.0.0.2:5007 10.0.0.1:46354 wscale:10,7 rto:1000 backoff:0 rtt:0.073/0.036 mss:1448 snd_wnd:64512 rcv_wnd:262144 unacked:0 segs_out:354 segs_in:699 retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack cubic cwnd:10
+[  16.356] server: closed
+  tcp_out_of_window              6
+  tcp_oow_acks_suppressed        1
+-- the handshake
+1796015142.928178 IP 10.0.0.1.46354 > 10.0.0.2.5007: Flags [S], seq 263687968, win 64240, options [mss 1460,sackOK,TS val 1016232820 ecr 0,nop,wscale 10], length 0
+1796015142.928228 IP 10.0.0.2.5007 > 10.0.0.1.46354: Flags [S.], seq 818856367, ack 263687969, win 65535, options [mss 1460,sackOK,TS val 2297825215 ecr 1016232820,nop,wscale 7], length 0
+1796015142.928264 IP 10.0.0.1.46354 > 10.0.0.2.5007: Flags [.], ack 818856368, win 63, options [nop,nop,TS val 1016232821 ecr 2297825215], length 0
+-- the zero-window phase
+1796015142.931868 IP 10.0.0.2.5007 > 10.0.0.1.46354: Flags [.], ack 263950001, win 0, options [nop,nop,TS val 2297825218 ecr 1016232824], length 0
+1796015143.140254 IP 10.0.0.1.46354 > 10.0.0.2.5007: Flags [.], ack 818856368, win 63, options [nop,nop,TS val 1016233033 ecr 2297825218], length 0
+1796015143.140402 IP 10.0.0.2.5007 > 10.0.0.1.46354: Flags [.], ack 263950001, win 0, options [nop,nop,TS val 2297825427 ecr 1016232824], length 0
+1796015143.548243 IP 10.0.0.1.46354 > 10.0.0.2.5007: Flags [.], ack 818856368, win 63, options [nop,nop,TS val 1016233441 ecr 2297825427], length 0
+1796015144.356252 IP 10.0.0.1.46354 > 10.0.0.2.5007: Flags [.], ack 818856368, win 63, options [nop,nop,TS val 1016234249 ecr 2297825427], length 0
+1796015144.356393 IP 10.0.0.2.5007 > 10.0.0.1.46354: Flags [.], ack 263950001, win 0, options [nop,nop,TS val 2297826643 ecr 1016232824], length 0
+1796015146.020241 IP 10.0.0.1.46354 > 10.0.0.2.5007: Flags [.], ack 818856368, win 63, options [nop,nop,TS val 1016235913 ecr 2297826643], length 0
+1796015146.020366 IP 10.0.0.2.5007 > 10.0.0.1.46354: Flags [.], ack 263950001, win 0, options [nop,nop,TS val 2297828307 ecr 1016232824], length 0
+1796015149.284275 IP 10.0.0.1.46354 > 10.0.0.2.5007: Flags [.], ack 818856368, win 63, options [nop,nop,TS val 1016239177 ecr 2297828307], length 0
+1796015149.284466 IP 10.0.0.2.5007 > 10.0.0.1.46354: Flags [.], ack 263950001, win 0, options [nop,nop,TS val 2297831571 ecr 1016232824], length 0
+1796015155.940254 IP 10.0.0.1.46354 > 10.0.0.2.5007: Flags [.], ack 818856368, win 63, options [nop,nop,TS val 1016245833 ecr 2297831571], length 0
+1796015155.940448 IP 10.0.0.2.5007 > 10.0.0.1.46354: Flags [.], ack 263950001, win 0, options [nop,nop,TS val 2297838227 ecr 1016232824], length 0
+1796015157.931062 IP 10.0.0.2.5007 > 10.0.0.1.46354: Flags [.], ack 263950001, win 2048, options [nop,nop,TS val 2297840217 ecr 1016232824], length 0
+1796015157.931120 IP 10.0.0.1.46354 > 10.0.0.2.5007: Flags [.], seq 263950001:263951449, ack 818856368, win 63, options [nop,nop,TS val 1016247823 ecr 2297840217], length 1448
+1796015157.931123 IP 10.0.0.1.46354 > 10.0.0.2.5007: Flags [.], seq 263951449:263952897, ack 818856368, win 63, options [nop,nop,TS val 1016247823 ecr 2297840217], length 1448
+1796015157.931124 IP 10.0.0.1.46354 > 10.0.0.2.5007: Flags [.], seq 263952897:263954345, ack 818856368, win 63, options [nop,nop,TS val 1016247823 ecr 2297840217], length 1448
+== 3: as 1, rnet with --tcp window_scale=off
+-- 2 s: ss -tinom on the kernel's side
+ESTAB 95568  0           10.0.0.1:5008     10.0.0.2:49979
+	 skmem:(r127744,rb131072,t0,tb87040,f3328,w0,o0,bl0,d1) ts sack cubic rto:293 rtt:0.158/0.079 ato:80 mss:1448 pmtu:1500 rcvmss:1448 advmss:1448 cwnd:10 bytes_received:95568 segs_out:25 segs_in:69 data_segs_in:67 send 733164557bps lastsnd:2004 lastrcv:1962 lastack:1962 pacing_rate 1466329112bps delivered:1 app_limited rcv_rtt:0.542 rcv_space:14480 rcv_ssthresh:79220 minrtt:0.158 snd_wnd:64240
+[   0.000] client: connected in 0.188 ms
+[   3.006] client: send(1000000) queued after 3.006 s
+[   3.008] client: EOF from server after 3.007 s
+rnet: TIME-WAIT 10.0.0.2:49979 10.0.0.1:5008 rto:1000 backoff:0 rtt:0.244/0.094 mss:1448 snd_wnd:65535 rcv_wnd:64239 unacked:0 segs_out:697 segs_in:236 retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack cubic cwnd:97
+[   3.008] client: closed
+1796015160.314708 IP 10.0.0.2.49979 > 10.0.0.1.5008: Flags [S], seq 4004542277, win 65535, options [mss 1460,sackOK,TS val 2121349178 ecr 0], length 0
+1796015160.314757 IP 10.0.0.1.5008 > 10.0.0.2.49979: Flags [S.], seq 808912518, ack 4004542278, win 65160, options [mss 1460,sackOK,TS val 3661893537 ecr 2121349178], length 0
+1796015160.314883 IP 10.0.0.2.49979 > 10.0.0.1.5008: Flags [.], ack 808912519, win 64240, options [nop,nop,TS val 2121349178 ecr 3661893537], length 0
+1796015160.315610 IP 10.0.0.2.49979 > 10.0.0.1.5008: Flags [.], seq 4004542278:4004543726, ack 808912519, win 64240, options [nop,nop,TS val 2121349178 ecr 3661893537], length 1448
+-- the largest window the kernel offered
+win 65535
+== 4: write-write-read, 20 requests of 2 x 50 bytes, 3 runs each
+-- rnet-nagle, run 1: min 1.101 ms, median 40.941 ms, max 41.076 ms
+-- rnet-nagle, run 2: min 0.714 ms, median 40.938 ms, max 41.368 ms
+-- rnet-nagle, run 3: min 1.342 ms, median 40.948 ms, max 41.206 ms
+-- rnet-nodelay, run 1: min 0.086 ms, median 0.124 ms, max 0.787 ms
+-- rnet-nodelay, run 2: min 0.029 ms, median 0.040 ms, max 0.434 ms
+-- rnet-nodelay, run 3: min 0.033 ms, median 0.072 ms, max 1.032 ms
+-- kernel-delack, run 1: min 0.350 ms, median 40.397 ms, max 40.563 ms
+-- kernel-delack, run 2: min 0.164 ms, median 40.440 ms, max 40.579 ms
+-- kernel-delack, run 3: min 0.147 ms, median 40.496 ms, max 40.589 ms
+-- kernel-pushack, run 1: min 0.091 ms, median 0.116 ms, max 0.227 ms
+-- kernel-pushack, run 2: min 0.059 ms, median 0.065 ms, max 0.152 ms
+-- kernel-pushack, run 3: min 0.058 ms, median 0.061 ms, max 0.142 ms
+-- kernel-nodelay, run 1: min 0.069 ms, median 0.090 ms, max 0.167 ms
+-- kernel-nodelay, run 2: min 0.046 ms, median 0.048 ms, max 0.136 ms
+-- kernel-nodelay, run 3: min 0.045 ms, median 0.049 ms, max 0.120 ms
+-- rnet-nagle, run 1: requests 1 to 3
+[   0.001] client: request  1:   1.101 ms
+[   0.042] client: request  2:  40.980 ms
+[   0.083] client: request  3:  40.941 ms
+-- tcpdump: requests 1 to 3
+1796015165.699362 IP 10.0.0.2.63844 > 10.0.0.1.5005: Flags [P.], seq 1846173132:1846173182, ack 1895905623, win 2048, options [nop,nop,TS val 139102614 ecr 2020261278], length 50
+1796015165.699374 IP 10.0.0.1.5005 > 10.0.0.2.63844: Flags [.], ack 1846173182, win 64, options [nop,nop,TS val 2020261278 ecr 139102614], length 0
+1796015165.699389 IP 10.0.0.2.63844 > 10.0.0.1.5005: Flags [P.], seq 1846173182:1846173232, ack 1895905623, win 2048, options [nop,nop,TS val 139102614 ecr 2020261278], length 50
+1796015165.699394 IP 10.0.0.1.5005 > 10.0.0.2.63844: Flags [.], ack 1846173232, win 64, options [nop,nop,TS val 2020261278 ecr 139102614], length 0
+1796015165.700105 IP 10.0.0.1.5005 > 10.0.0.2.63844: Flags [P.], seq 1895905623:1895905723, ack 1846173232, win 64, options [nop,nop,TS val 2020261278 ecr 139102614], length 100
+1796015165.700497 IP 10.0.0.2.63844 > 10.0.0.1.5005: Flags [.], ack 1895905723, win 2047, options [nop,nop,TS val 139102615 ecr 2020261278], length 0
+1796015165.700528 IP 10.0.0.2.63844 > 10.0.0.1.5005: Flags [P.], seq 1846173232:1846173282, ack 1895905723, win 2047, options [nop,nop,TS val 139102615 ecr 2020261278], length 50
+1796015165.741227 IP 10.0.0.1.5005 > 10.0.0.2.63844: Flags [.], ack 1846173282, win 64, options [nop,nop,TS val 2020261320 ecr 139102615], length 0
+1796015165.741352 IP 10.0.0.2.63844 > 10.0.0.1.5005: Flags [P.], seq 1846173282:1846173332, ack 1895905723, win 2047, options [nop,nop,TS val 139102656 ecr 2020261320], length 50
+1796015165.741382 IP 10.0.0.1.5005 > 10.0.0.2.63844: Flags [.], ack 1846173332, win 64, options [nop,nop,TS val 2020261320 ecr 139102656], length 0
+1796015165.741453 IP 10.0.0.1.5005 > 10.0.0.2.63844: Flags [P.], seq 1895905723:1895905823, ack 1846173332, win 64, options [nop,nop,TS val 2020261320 ecr 139102656], length 100
+1796015165.741537 IP 10.0.0.2.63844 > 10.0.0.1.5005: Flags [.], ack 1895905823, win 2046, options [nop,nop,TS val 139102656 ecr 2020261320], length 0
+1796015165.741565 IP 10.0.0.2.63844 > 10.0.0.1.5005: Flags [P.], seq 1846173332:1846173382, ack 1895905823, win 2046, options [nop,nop,TS val 139102656 ecr 2020261320], length 50
+1796015165.782241 IP 10.0.0.1.5005 > 10.0.0.2.63844: Flags [.], ack 1846173382, win 64, options [nop,nop,TS val 2020261361 ecr 139102656], length 0
+1796015165.782359 IP 10.0.0.2.63844 > 10.0.0.1.5005: Flags [P.], seq 1846173382:1846173432, ack 1895905823, win 2046, options [nop,nop,TS val 139102697 ecr 2020261361], length 50
+-- kernel-delack, run 1: requests 1 to 3
+[   0.001] client: request  1:   0.350 ms
+[   0.042] client: request  2:  40.563 ms
+[   0.082] client: request  3:  40.448 ms
+-- tcpdump: requests 1 to 3
+1796015175.081903 IP 10.0.0.1.43490 > 10.0.0.2.5005: Flags [P.], seq 2849733767:2849733817, ack 1030623080, win 63, options [nop,nop,TS val 3041447091 ecr 1201892431], length 50
+1796015175.082040 IP 10.0.0.2.5005 > 10.0.0.1.43490: Flags [.], ack 2849733817, win 2048, options [nop,nop,TS val 1201892432 ecr 3041447091], length 0
+1796015175.082058 IP 10.0.0.1.43490 > 10.0.0.2.5005: Flags [P.], seq 2849733817:2849733867, ack 1030623080, win 63, options [nop,nop,TS val 3041447091 ecr 1201892432], length 50
+1796015175.082079 IP 10.0.0.2.5005 > 10.0.0.1.43490: Flags [P.], seq 1030623080:1030623180, ack 2849733867, win 2047, options [nop,nop,TS val 1201892432 ecr 3041447091], length 100
+1796015175.082091 IP 10.0.0.1.43490 > 10.0.0.2.5005: Flags [.], ack 1030623180, win 63, options [nop,nop,TS val 3041447091 ecr 1201892432], length 0
+1796015175.082235 IP 10.0.0.1.43490 > 10.0.0.2.5005: Flags [P.], seq 2849733867:2849733917, ack 1030623180, win 63, options [nop,nop,TS val 3041447092 ecr 1201892432], length 50
+1796015175.122502 IP 10.0.0.2.5005 > 10.0.0.1.43490: Flags [.], ack 2849733917, win 2047, options [nop,nop,TS val 1201892472 ecr 3041447092], length 0
+1796015175.122549 IP 10.0.0.1.43490 > 10.0.0.2.5005: Flags [P.], seq 2849733917:2849733967, ack 1030623180, win 63, options [nop,nop,TS val 3041447132 ecr 1201892472], length 50
+1796015175.122587 IP 10.0.0.2.5005 > 10.0.0.1.43490: Flags [P.], seq 1030623180:1030623280, ack 2849733967, win 2046, options [nop,nop,TS val 1201892472 ecr 3041447132], length 100
+1796015175.122864 IP 10.0.0.1.43490 > 10.0.0.2.5005: Flags [P.], seq 2849733967:2849734017, ack 1030623280, win 63, options [nop,nop,TS val 3041447132 ecr 1201892472], length 50
+1796015175.163130 IP 10.0.0.2.5005 > 10.0.0.1.43490: Flags [.], ack 2849734017, win 2046, options [nop,nop,TS val 1201892513 ecr 3041447132], length 0
+1796015175.163194 IP 10.0.0.1.43490 > 10.0.0.2.5005: Flags [P.], seq 2849734017:2849734067, ack 1030623280, win 63, options [nop,nop,TS val 3041447173 ecr 1201892513], length 50
+1796015175.163239 IP 10.0.0.2.5005 > 10.0.0.1.43490: Flags [P.], seq 1030623280:1030623380, ack 2849734067, win 2046, options [nop,nop,TS val 1201892513 ecr 3041447173], length 100
+1796015175.163370 IP 10.0.0.1.43490 > 10.0.0.2.5005: Flags [P.], seq 2849734067:2849734117, ack 1030623380, win 63, options [nop,nop,TS val 3041447173 ecr 1201892513], length 50
+1796015175.203591 IP 10.0.0.2.5005 > 10.0.0.1.43490: Flags [.], ack 2849734117, win 2045, options [nop,nop,TS val 1201892553 ecr 3041447173], length 0
+-- kernel-pushack, run 1: requests 1 to 3
+[   0.001] client: request  1:   0.227 ms
+[   0.001] client: request  2:   0.137 ms
+[   0.002] client: request  3:   0.123 ms
+-- tcpdump: requests 1 to 3
+1796015180.517403 IP 10.0.0.1.55602 > 10.0.0.2.5005: Flags [P.], seq 2230590787:2230590837, ack 1323299016, win 63, options [nop,nop,TS val 733620563 ecr 891128176], length 50
+1796015180.517468 IP 10.0.0.2.5005 > 10.0.0.1.55602: Flags [.], ack 2230590837, win 2048, options [nop,nop,TS val 891128176 ecr 733620563], length 0
+1796015180.517489 IP 10.0.0.1.55602 > 10.0.0.2.5005: Flags [P.], seq 2230590837:2230590887, ack 1323299016, win 63, options [nop,nop,TS val 733620563 ecr 891128176], length 50
+1796015180.517535 IP 10.0.0.2.5005 > 10.0.0.1.55602: Flags [P.], seq 1323299016:1323299116, ack 2230590887, win 2047, options [nop,nop,TS val 891128176 ecr 733620563], length 100
+1796015180.517560 IP 10.0.0.1.55602 > 10.0.0.2.5005: Flags [.], ack 1323299116, win 63, options [nop,nop,TS val 733620563 ecr 891128176], length 0
+1796015180.517641 IP 10.0.0.1.55602 > 10.0.0.2.5005: Flags [P.], seq 2230590887:2230590937, ack 1323299116, win 63, options [nop,nop,TS val 733620563 ecr 891128176], length 50
+1796015180.517677 IP 10.0.0.2.5005 > 10.0.0.1.55602: Flags [.], ack 2230590937, win 2047, options [nop,nop,TS val 891128177 ecr 733620563], length 0
+1796015180.517708 IP 10.0.0.1.55602 > 10.0.0.2.5005: Flags [P.], seq 2230590937:2230590987, ack 1323299116, win 63, options [nop,nop,TS val 733620563 ecr 891128177], length 50
+1796015180.517738 IP 10.0.0.2.5005 > 10.0.0.1.55602: Flags [P.], seq 1323299116:1323299216, ack 2230590987, win 2046, options [nop,nop,TS val 891128177 ecr 733620563], length 100
+1796015180.517803 IP 10.0.0.1.55602 > 10.0.0.2.5005: Flags [P.], seq 2230590987:2230591037, ack 1323299216, win 63, options [nop,nop,TS val 733620563 ecr 891128177], length 50
+1796015180.517855 IP 10.0.0.2.5005 > 10.0.0.1.55602: Flags [.], ack 2230591037, win 2046, options [nop,nop,TS val 891128177 ecr 733620563], length 0
+1796015180.517868 IP 10.0.0.1.55602 > 10.0.0.2.5005: Flags [P.], seq 2230591037:2230591087, ack 1323299216, win 63, options [nop,nop,TS val 733620563 ecr 891128177], length 50
+1796015180.517887 IP 10.0.0.2.5005 > 10.0.0.1.55602: Flags [P.], seq 1323299216:1323299316, ack 2230591087, win 2046, options [nop,nop,TS val 891128177 ecr 733620563], length 100
+1796015180.517949 IP 10.0.0.1.55602 > 10.0.0.2.5005: Flags [P.], seq 2230591087:2230591137, ack 1323299316, win 63, options [nop,nop,TS val 733620563 ecr 891128177], length 50
+1796015180.517979 IP 10.0.0.2.5005 > 10.0.0.1.55602: Flags [.], ack 2230591137, win 2045, options [nop,nop,TS val 891128177 ecr 733620563], length 0
+== 5: a slow reader on rnet: 100 bytes every 10 ms
+-- rnet --tcp sws=on
+[  11.560] server: EOF after 100000 bytes in 10.209 s
+   the kernel's data segments by size (bytes: count)
+  1448: 68
+  456: 1
+  1080: 1
+   rnet's windows (first 40 segments after the handshake)
+win 13488 win 10592 win 7696 win 4800 win 1904 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 win 1448 win 0 
+-- rnet --tcp sws=off
+[  11.555] server: EOF after 100000 bytes in 10.211 s
+   the kernel's data segments by size (bytes: count)
+  1448: 66
+  52: 54
+  456: 1
+  152: 1
+  1016: 1
+   rnet's windows (first 40 segments after the handshake)
+win 13488 win 10592 win 7696 win 4800 win 1904 win 100 win 1600 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 
+run.sh exit 0
+== netem
+qdisc netem 8005: root refcnt 2 limit 10000 delay 10ms
+qdisc netem 8006: root refcnt 2 limit 10000 delay 10ms
+== 1: the kernel sends 20000000 bytes to rnet (recv_buf 4 MiB)
+window_scale=7 run 1: 1.480 s, 108.1 Mbit/s (wscale:10,7), kernel retransmitted 1698, tap0 dropped 1699, netem dropped 0
+window_scale=7 run 2: 2.037 s, 78.5 Mbit/s (wscale:10,7), kernel retransmitted 1735, tap0 dropped 1736, netem dropped 0
+window_scale=7 run 3: 1.637 s, 97.7 Mbit/s (wscale:10,7), kernel retransmitted 1751, tap0 dropped 1752, netem dropped 0
+window_scale=off run 1: 6.369 s, 25.1 Mbit/s (no wscale), kernel retransmitted 0, tap0 dropped 1, netem dropped 0
+window_scale=off run 2: 6.373 s, 25.1 Mbit/s (no wscale), kernel retransmitted 0, tap0 dropped 1, netem dropped 0
+window_scale=off run 3: 6.374 s, 25.1 Mbit/s (no wscale), kernel retransmitted 0, tap0 dropped 1, netem dropped 0
+== 2: rnet sends 20000000 bytes to the kernel (cc=none)
+window_scale=7 run 1: 0.216 s, 740.7 Mbit/s (wscale:10,7), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=7 run 2: 0.205 s, 780.5 Mbit/s (wscale:10,7), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=7 run 3: 0.210 s, 761.9 Mbit/s (wscale:10,7), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=off run 1: 6.298 s, 25.4 Mbit/s (no wscale), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=off run 2: 6.309 s, 25.4 Mbit/s (no wscale), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+window_scale=off run 3: 6.317 s, 25.3 Mbit/s (no wscale), rnet retrans:0, rnet tx_no_room 0, tap0 dropped 0, netem dropped 0
+tput.sh exit 0

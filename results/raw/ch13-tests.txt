@@ -1,0 +1,21 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 17:33 UTC
+test an_idle_server_sleeps ... ok
+test a_task_per_connection ... ok
+test connect_refused_and_connect_accepted ... ok
+test dropping_a_stream_closes_it ... ok
+test sleeps_wake_in_deadline_order ... ok
+test timeout_gives_up_and_leaves_no_timer ... ok
+test echo_200k_with_flow_control ... ok
+test write_all_waits_for_a_slow_reader ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test tests::executes_commands ... ok
+test tests::hostile_sizes_are_refused_not_believed ... ok
+test tests::parses_resp_and_partial_input ... ok
+test tests::pipelined_commands ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tests::dates ... ok
+test tests::partial_and_refused ... ok
+test tests::close_stops_the_pipeline ... ok
+test tests::requests_and_versions ... ok
+test tests::pipelined_requests_answered_in_order ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,46 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 17:31 UTC
+== 1: system calls and frames per request (wrk -c50, 12 s)
+  1016041 requests in 12.00s, 126.94MB read
+Requests/sec:  84660.33
+rhttpd: 51 connections, 1016074 requests
+executor: turns 94080 waits 94069 polls 1016188 io_wakes 1016135 timer_wakes 1 spawned 51
+  eth_rx                   1016296
+  arp_requests_answered          1
+  ip_tx                    1016172
+read 89129.8/s
+write 82064.8/s
+poll 7064.6/s
+ppoll 0/s
+clock_gettime 0/s
+per request: 1.05 read, 0.97 write, 2.11 in all
+frames per request: 1.00 in, 1.00 out
+== 2: perf record -g of rhttpd (5 s of the same load)
+-- self time by binary
+    50.23%  [kernel.kallsyms]
+                                  0
+    33.42%  rhttpd           
+    15.79%  libc.so.6        
+     0.56%  [vdso]           
+-- self time, top symbols
+     8.93%  [kernel.kallsyms]  [k] do_syscall_64
+     6.18%  libc.so.6          [.] write
+               0
+     5.82%  libc.so.6          [.] read
+     2.39%  [kernel.kallsyms]  [k] _raw_spin_unlock_irqrestore
+     1.55%  rhttpd             [.] rhttpd::parse
+-- time inside (children), the TAP path
+    31.51%     0.31%  [.] ksys_write
+    28.14%     1.07%  [.] tun_get_user
+    20.75%     0.28%  [.] netif_receive_skb
+    18.95%     0.11%  [.] ip_rcv
+    15.30%     0.50%  [.] tcp_v4_rcv
+     7.02%     0.12%  [.] ksys_read
+     4.61%     0.09%  [.] tun_do_read
+     0.34%     0.06%  [.] do_sys_poll
+== 3: segments per pipelined answer, rhttpd (tap0) and nginx (vk0)
+finished in 12.80ms, 124980.47 req/s, 15.61MB/s
+status codes: 1600 2xx, 0 3xx, 0 4xx, 0 5xx
+rhttpd: 199 data segments for 1600 responses, 1053 bytes each
+finished in 27.70ms, 57755.48 req/s, 9.36MB/s
+status codes: 1600 2xx, 0 3xx, 0 4xx, 0 5xx
+nginx: 1599 data segments for 1600 responses, 170 bytes each

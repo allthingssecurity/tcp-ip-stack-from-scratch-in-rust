@@ -1,0 +1,67 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 11:27 UTC
+Ubuntu 24.04.5 LTS
+== rustc/cargo packages in noble (all pockets)
+cargo - Rust package manager
+cargo-1.74 - Rust package manager
+cargo-1.76 - Rust package manager
+cargo-1.77 - Rust package manager
+cargo-1.78 - Rust package manager
+cargo-1.79 - Rust package manager
+cargo-1.80 - Rust package manager
+cargo-1.81 - Rust package manager
+cargo-1.82 - Rust package manager
+cargo-1.83 - Rust package manager
+cargo-1.84 - Rust package manager
+cargo-1.85 - Rust package manager
+cargo-1.89 - Rust package manager
+cargo-1.91 - Rust package manager
+cargo-1.97 - Rust package manager
+rustc - Rust systems programming language
+rustc-1.74 - Rust systems programming language
+rustc-1.76 - Rust systems programming language
+rustc-1.77 - Rust systems programming language
+rustc-1.78 - Rust systems programming language
+rustc-1.79 - Rust systems programming language
+rustc-1.80 - Rust systems programming language
+rustc-1.81 - Rust systems programming language
+rustc-1.82 - Rust systems programming language
+rustc-1.83 - Rust systems programming language
+rustc-1.84 - Rust systems programming language
+rustc-1.85 - Rust systems programming language
+rustc-1.89 - Rust systems programming language
+rustc-1.91 - Rust systems programming language
+rustc-1.97 - Rust systems programming language
+== policy
+rustc:
+  Installed: (none)
+  Candidate: 1.75.0+dfsg0ubuntu1-0ubuntu7.4
+cargo:
+  Installed: (none)
+  Candidate: 1.75.0+dfsg0ubuntu1-0ubuntu7.4
+rustc-1.91:
+  Installed: (none)
+  Candidate: 1.91.1+dfsg~24.04-0ubuntu0.24.04.3
+cargo-1.91:
+  Installed: (none)
+  Candidate: 1.91.1+dfsg~24.04-0ubuntu0.24.04.3
+== optional tools
+wrk               Installed: (none)  Candidate: 4.1.0-4build2 
+wrk2             
+nghttp2-client    Installed: (none)  Candidate: 1.59.0-1ubuntu0.4 
+xdp-tools         Installed: (none)  Candidate: 1.4.2-1ubuntu4 
+packetdrill      
+libxdp-dev        Installed: (none)  Candidate: 1.4.2-1ubuntu4 
+libbpf-dev        Installed: (none)  Candidate: 1:1.3.0-2build2 
+hping3            Installed: (none)  Candidate: 3.a2.ds2-10build2 
+tshark            Installed: (none)  Candidate: 4.2.2-1.1build3 
+bpftrace          Installed: 0.20.2-1ubuntu4.3  Candidate: 0.20.2-1ubuntu4.3 
+rt-tests          Installed: (none)  Candidate: 2.5-1 
+iperf3            Installed: (none)  Candidate: 3.16-1build2 
+cargo-fuzz       
+rust-1.91-src     Installed: (none)  Candidate: 1.91.1+dfsg~24.04-0ubuntu0.24.04.3 
+clang             Installed: (none)  Candidate: 1:18.0-59~exp2 
+llvm              Installed: (none)  Candidate: 1:18.0-59~exp2 
+== linux-tools for running kernel
+linux-tools-7.0.0-1018-gcp:
+  Installed: 7.0.0-1018.20~24.04.1
+  Candidate: 7.0.0-1018.20~24.04.1

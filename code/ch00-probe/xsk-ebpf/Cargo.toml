@@ -1,0 +1,22 @@
+[package]
+name = "xsk-ebpf"
+version = "0.1.0"
+edition = "2021"
+# Ubuntu's newest rustc is 1.97; with resolver 3 cargo picks dependency
+# versions that support it (aya-ebpf 0.3 and aya 0.15+ need 1.98).
+rust-version = "1.97"
+resolver = "3"
+
+[dependencies]
+aya-ebpf = "=0.2.1"
+
+[[bin]]
+name = "xsk-steer"
+path = "src/main.rs"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+debug = 2

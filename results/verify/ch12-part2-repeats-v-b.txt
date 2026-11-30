@@ -1,0 +1,77 @@
+# VM v-b, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-30 08:24 UTC
+## /home/user/vlog/ch12-2.log
+# run: ch12:2 (./run.sh 2) start 08:22:17 UTC
+== 2: four losses in one window, rnet sends 300 kB, 10 ms
+-- sack=on, run 1
+sink: 10.0.0.2:51988 300000 bytes in 0.073 s = 32.8 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796026939.634449000	10.0.0.2	623266871	1448
+1796026939.634453000	10.0.0.2	623269767	1448
+1796026939.634542000	10.0.0.2	623272663	1448
+1796026939.634552000	10.0.0.2	623275559	1448
+-- sack=on, run 2
+sink: 10.0.0.2:53292 300000 bytes in 0.082 s = 29.1 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 -- sack=on, run 3
+sink: 10.0.0.2:51722 300000 bytes in 0.072 s = 33.2 Mbit/s
+retrans:6 timeouts:0 fast_retrans:1  tcp_rescue_retransmits 1
+-- sack=off, run 1
+sink: 10.0.0.2:62318 300000 bytes in 0.094 s = 25.6 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796026943.465835000	10.0.0.2	404935059	1448
+1796026943.476178000	10.0.0.2	404937955	1448
+1796026943.486412000	10.0.0.2	404940851	1448
+1796026943.496689000	10.0.0.2	404943747	1448
+-- sack=off, run 2
+sink: 10.0.0.2:57299 300000 bytes in 0.093 s = 25.9 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 -- sack=off, run 3
+sink: 10.0.0.2:53716 300000 bytes in 0.094 s = 25.5 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 # exit status 0 end 08:22:26 UTC
+## /home/user/vlog/ch12-2-2.log
+# run: ch12:2 (./run.sh 2) start 08:22:26 UTC
+== 2: four losses in one window, rnet sends 300 kB, 10 ms
+-- sack=on, run 1
+sink: 10.0.0.2:56102 300000 bytes in 0.063 s = 38.2 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796026947.895825000	10.0.0.2	1166385045	1448
+1796026947.895828000	10.0.0.2	1166387941	1448
+1796026947.895859000	10.0.0.2	1166390837	1448
+1796026947.895870000	10.0.0.2	1166393733	1448
+-- sack=on, run 2
+sink: 10.0.0.2:64690 300000 bytes in 0.072 s = 33.4 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 -- sack=on, run 3
+sink: 10.0.0.2:50238 300000 bytes in 0.083 s = 29.0 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 -- sack=off, run 1
+sink: 10.0.0.2:49181 300000 bytes in 0.094 s = 25.5 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796026951.683634000	10.0.0.2	4236677281	1448
+1796026951.694006000	10.0.0.2	4236680177	1448
+1796026951.704329000	10.0.0.2	4236683073	1448
+1796026951.714655000	10.0.0.2	4236685969	1448
+-- sack=off, run 2
+sink: 10.0.0.2:51948 300000 bytes in 0.094 s = 25.5 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 -- sack=off, run 3
+sink: 10.0.0.2:51589 300000 bytes in 0.093 s = 25.8 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 # exit status 0 end 08:22:34 UTC
+## /home/user/vlog/ch12-2-3.log
+# run: ch12:2 (./run.sh 2) start 08:22:34 UTC
+== 2: four losses in one window, rnet sends 300 kB, 10 ms
+-- sack=on, run 1
+sink: 10.0.0.2:56219 300000 bytes in 0.073 s = 32.7 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1  tcp_rescue_retransmits 1
+1796026956.045046000	10.0.0.2	1901273352	1448
+1796026956.045407000	10.0.0.2	1901276248	1448
+1796026956.045418000	10.0.0.2	1901279144	1448
+1796026956.045422000	10.0.0.2	1901282040	1448
+1796026956.055282000	10.0.0.2	1901352624	1448
+-- sack=on, run 2
+sink: 10.0.0.2:53070 300000 bytes in 0.082 s = 29.2 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 -- sack=on, run 3
+sink: 10.0.0.2:52639 300000 bytes in 0.072 s = 33.2 Mbit/s
+retrans:6 timeouts:0 fast_retrans:1  tcp_rescue_retransmits 1
+-- sack=off, run 1
+sink: 10.0.0.2:54024 300000 bytes in 0.094 s = 25.6 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796026959.836549000	10.0.0.2	2085916396	1448
+1796026959.846881000	10.0.0.2	2085919292	1448
+1796026959.857160000	10.0.0.2	2085922188	1448
+1796026959.867405000	10.0.0.2	2085925084	1448
+-- sack=off, run 2
+sink: 10.0.0.2:61303 300000 bytes in 0.093 s = 25.9 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 -- sack=off, run 3
+sink: 10.0.0.2:54492 300000 bytes in 0.093 s = 25.8 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 # exit status 0 end 08:22:42 UTC

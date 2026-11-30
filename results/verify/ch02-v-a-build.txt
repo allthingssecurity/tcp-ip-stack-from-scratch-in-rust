@@ -1,0 +1,40 @@
+# VM v-a, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-30 08:10 UTC
+$ cd ~/code/ch02-lab && time ./build.sh   (GNU time, fresh VM, no target/ yet)
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded libc v0.2.191
+   Compiling libc v0.2.191
+   Compiling rnet v0.1.0 (/home/user/code/rnet)
+   Compiling rhttpd v0.1.0 (/home/user/code/rnet/apps/rhttpd)
+   Compiling kvring v0.1.0 (/home/user/code/rnet/apps/kvring)
+   Compiling rginx v0.1.0 (/home/user/code/rnet/apps/rginx)
+   Compiling rdrill v0.1.0 (/home/user/code/rnet/apps/rdrill)
+   Compiling rflow v0.1.0 (/home/user/code/rnet/apps/rflow)
+   Compiling rconn v0.1.0 (/home/user/code/rnet/apps/rconn)
+   Compiling recho v0.1.0 (/home/user/code/rnet/apps/recho)
+   Compiling rping v0.1.0 (/home/user/code/rnet/apps/rping)
+   Compiling rblind v0.1.0 (/home/user/code/rnet/apps/rblind)
+   Compiling rdns v0.1.0 (/home/user/code/rnet/apps/rdns)
+   Compiling rdump v0.1.0 (/home/user/code/rnet/apps/rdump)
+   Compiling rnc v0.1.0 (/home/user/code/rnet/apps/rnc)
+   Compiling rsim v0.1.0 (/home/user/code/rnet/apps/rsim)
+    Finished `release` profile [optimized + debuginfo] target(s) in 11m 49s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.52s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.25s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2163.53user 86.85system 22:35.95elapsed 165%CPU (0avgtext+0avgdata 382140maxresident)k
+1258664inputs+1579080outputs (5261major+1385500minor)pagefaults 0swaps

@@ -1,0 +1,5 @@
+# from the Mac, 2026-11-29 15:44 UTC: ./free-vm.sh tcp-n2 n2-standard-2 --network-interface=nic-type=GVNIC,queue-count=4
+WARNING: You have selected a disk size of under [200GB]. This may result in poor I/O performance. For more information, see: https://developers.google.com/compute/docs/disks#performance.
+ERROR: (gcloud.compute.instances.create) Could not fetch resource:
+ - Invalid value for field 'resource.networkInterfaces[0].queueCount': '4'. Networking queue number is invalid: '4'.
+

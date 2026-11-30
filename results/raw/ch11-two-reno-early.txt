@@ -1,0 +1,22 @@
+# VM tcp3, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 17:11 UTC
+# run.sh part 2, first version (before slow start counted every segment acknowledged), cc=reno, sack=off
+sink: 10.0.0.2:54254 200000 bytes in 1.139 s = 1.4 Mbit/s
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 1.173 s
+rnc: TIME-WAIT 10.0.0.2:54254 10.0.0.1:5001 wscale:10,7 rto:1000 backoff:0 rtt:11.939/0.830 mss:1448 snd_wnd:334848 rcv_wnd:262016 unacked:0 segs_out:144 segs_in:110 retrans:2 timeouts:1 fast_retrans:1 dupacks_in:13 challenge_acks:0 ts reno cwnd:15 ssthresh:11
+arp cache:
+  10.0.0.1        02:00:00:00:00:01  expires in 58s
+counters:
+  eth_rx                       111
+  arp_rx                         1
+  arp_replies_rx                 1
+  arp_requests_tx                1
+  ip_rx                        110
+  ip_tx                        144
+  tcp_rx                       110
+  tcp_tx                       144
+  tcp_active_opens               1
+  tcp_dup_acks_rx               13
+  tcp_retransmits                2
+  tcp_fast_retransmits           1
+  tcp_timeouts                   1

@@ -1,0 +1,16 @@
+# Three duplicate ACKs with SACK blocks: the first segment goes again at
+# once (RFC 5681 3.2, RFC 6675), long before the timer.
+%option timestamps=off
+0      listen 8080
++0     < S 0:0(0) win 65535 <mss 1000,sackOK,nop,wscale 7>
++0     > S. 0:0(0) ack 1 <mss 1460,sackOK,nop,wscale *>
++0.01  < . 1:1(0) ack 1 win 2000
++0     accept
++0     nodelay
++0     write 4000
++0     > data 1:4001
++0.01  < . 1:1(0) ack 1 win 2000 <sack 1001:2001>
++0     < . 1:1(0) ack 1 win 2000 <sack 1001:3001>
++0     < . 1:1(0) ack 1 win 2000 <sack 1001:4001>
++0     > . 1:1001(1000) ack 1
++0.01  < . 1:1(0) ack 4001 win 2000

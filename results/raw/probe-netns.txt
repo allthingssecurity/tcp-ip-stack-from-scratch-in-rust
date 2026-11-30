@@ -1,0 +1,19 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 11:41 UTC
+== A: TAP inside namespace 'peer'
+attached to tap1
+  42 bytes 02:00:00:00:01:01 > ff:ff:ff:ff:ff:ff type 0x0806  ARP op 1: who has 10.0.1.2? tell 10.0.1.1
+     ff ff ff ff ff ff 02 00 00 00 01 01 08 06 00 01 08 00 06 04 00 01 02 00 00 00 01 01 0a 00 01 01 00 00 00 00 00 00 0a 00 01 02
+  42 bytes 02:00:00:00:01:01 > ff:ff:ff:ff:ff:ff type 0x0806  ARP op 1: who has 10.0.1.2? tell 10.0.1.1
+     ff ff ff ff ff ff 02 00 00 00 01 01 08 06 00 01 08 00 06 04 00 01 02 00 00 00 01 01 0a 00 01 01 00 00 00 00 00 00 0a 00 01 02
+-- root namespace does not see tap1:
+Device "tap1" does not exist.
+== B: attach in root namespace, then move tap2 into namespace 'a'
+attached to tap2
+  42 bytes 02:00:00:00:02:01 > ff:ff:ff:ff:ff:ff type 0x0806  ARP op 1: who has 10.0.2.2? tell 10.0.2.1
+     ff ff ff ff ff ff 02 00 00 00 02 01 08 06 00 01 08 00 06 04 00 01 02 00 00 00 02 01 0a 00 02 01 00 00 00 00 00 00 0a 00 02 02
+  42 bytes 02:00:00:00:02:01 > ff:ff:ff:ff:ff:ff type 0x0806  ARP op 1: who has 10.0.2.2? tell 10.0.2.1
+     ff ff ff ff ff ff 02 00 00 00 02 01 08 06 00 01 08 00 06 04 00 01 02 00 00 00 02 01 0a 00 02 01 00 00 00 00 00 00 0a 00 02 02
+== C: veth pair a <-> b
+3 packets transmitted, 3 received, 0% packet loss, time 2031ms
+rtt min/avg/max/mdev = 0.041/0.071/0.128/0.039 ms
+namespaces left: 0

@@ -1,0 +1,20 @@
+# cleanup proof, from the Mac, 2026-11-29 16:00 UTC
+$ gcloud compute instances list
+NAME  ZONE           MACHINE_TYPE   PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP    STATUS
+tcp1  us-central1-a  e2-standard-2               10.128.0.43  34.60.210.202  RUNNING
+tcp2  us-central1-a  e2-standard-2               10.128.0.44  34.59.237.145  RUNNING
+$ gcloud compute disks list
+NAME  LOCATION       LOCATION_SCOPE  SIZE_GB  TYPE         STATUS
+tcp1  us-central1-a  zone            30       pd-standard  READY
+tcp2  us-central1-a  zone            30       pd-standard  READY
+$ gcloud compute firewall-rules list
+NAME                    NETWORK  DIRECTION  SOURCE_RANGES
+default-allow-icmp      default  INGRESS    0.0.0.0/0
+default-allow-internal  default  INGRESS    10.128.0.0/9
+default-allow-rdp       default  INGRESS    0.0.0.0/0
+default-allow-ssh       default  INGRESS    0.0.0.0/0
+$ gcloud compute addresses list
+Listed 0 items.
+$ alias IP ranges on tcp2
+
+(empty: none)

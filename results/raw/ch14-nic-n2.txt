@@ -1,0 +1,24 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:05 UTC
+== ens4: driver gve, MTU 1460, MAC 42:01:0a:80:00:30; gateway 10.128.0.1 at 42:01:0a:80:00:01
+== alias 10.128.0.49; local route: 0 (0: the kernel does not own it)
+== gve queues: max 2, now rx 1 tx 1
+Current hardware settings:
+RX:		1
+TX:		1
+Other:		n/a
+Combined:	n/a
+rx-checksumming: on
+tx-checksumming: on
+tcp-segmentation-offload: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-gro-hw: off [fixed]
+NETDEV_XDP_ACT_BASIC:		yes
+NETDEV_XDP_ACT_REDIRECT:	yes
+NETDEV_XDP_ACT_XSK_ZEROCOPY:	yes
+ 30:    9366020          0 PCI-MSIX-0000:00:04.0   0-edge      gve-ntfy-blk0@pci:0000:00:04.0
+ 31:          0    1521207 PCI-MSIX-0000:00:04.0   1-edge      gve-ntfy-blk1@pci:0000:00:04.0
+ 32:   11505572          0 PCI-MSIX-0000:00:04.0   2-edge      gve-ntfy-blk2@pci:0000:00:04.0
+ 33:          0      31566 PCI-MSIX-0000:00:04.0   3-edge      gve-ntfy-blk3@pci:0000:00:04.0
+ 34:          0          0 PCI-MSIX-0000:00:04.0   4-edge      gve-mgmnt@pci:0000:00:04.0

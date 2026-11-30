@@ -1,0 +1,63 @@
+# Mac (no VM), python3 code/ch19-design/count.py, 2026-11-30, rnet after chapter 16's cheaper scheduling
+== the stack, rnet/src (code, comment lines, unit-test lines)
+dev (TAP, AF_XDP, RSS)               1275    282    143
+eth, arp                              305     66    125
+ipv4, icmp, udp, checksum             564    158    293
+tcp (tcp/ and stack/tcp.rs)          4104   1110    603
+stack, socket                         955    110     19
+exec                                  706    136      0
+run                                   328     57     52
+config, trace, stats, time, ...       852    175    140
+stack without sim                    9089   2094   1375
+sim (simulator, checker, scripts)    1880    203     91
+  of which tcp/tcb.rs                1844    455      0
+rnet/tests (integration tests)       3170    344
+#[test] functions (src, tests, apps): 195
+== the apps, rnet/apps (code, comment, unit-test lines)
+kvring                                376     49     52
+rblind                                244     14      0
+rconn                                 246     18      0
+rdns                                  375     20     60
+rdrill                                346     20      0
+rdump                                  85      4     12
+recho                                 178      8      0
+rflow                                 754     37      0
+rginx                                1112    121     90
+rhttpd                                536     73     88
+rnc                                   431     24      0
+rping                                 260      6      0
+rsim                                  123      9      0
+all apps                             5066    403    302
+rnet/fuzz                            2316    283     14
+rnet/xdp                              185     33      0
+== unsafe blocks in rnet/src (lines with `unsafe {`)
+src/dev/mod.rs                       4 blocks   4 SAFETY
+src/dev/rss.rs                       3 blocks   3 SAFETY
+src/dev/tap.rs                       2 blocks   2 SAFETY
+src/dev/xsk.rs                      16 blocks  16 SAFETY
+total                               25 blocks
+lines with `unsafe` in rnet/apps: 0
+lines with `unsafe` in rnet/tests: 0
+lib.rs has #![deny(unsafe_code)]: True
+lib.rs has #[allow(unsafe_code)]: True
+== dependencies ([dependencies] of each Cargo.toml)
+Cargo.toml                         libc.workspace
+apps/kvring/Cargo.toml             rnet.workspace
+apps/rblind/Cargo.toml             rnet.workspace
+apps/rconn/Cargo.toml              rnet.workspace
+apps/rdns/Cargo.toml               rnet.workspace
+apps/rdrill/Cargo.toml             rnet.workspace
+apps/rdump/Cargo.toml              rnet.workspace
+apps/recho/Cargo.toml              rnet.workspace
+apps/rflow/Cargo.toml              rnet.workspace
+apps/rginx/Cargo.toml              rnet.workspace rhttpd
+apps/rhttpd/Cargo.toml             rnet.workspace
+apps/rnc/Cargo.toml                rnet.workspace
+apps/rping/Cargo.toml              rnet.workspace
+apps/rsim/Cargo.toml               rnet.workspace
+fuzz/Cargo.toml                    -
+fuzz/libfuzzer/Cargo.toml          libfuzzer-sys rnet-fuzz
+fuzz/rfuzz/Cargo.toml              rnet-fuzz rnet
+fuzz/targets/Cargo.toml            rnet
+xdp/ebpf/Cargo.toml                aya-ebpf
+xdp/loader/Cargo.toml              aya

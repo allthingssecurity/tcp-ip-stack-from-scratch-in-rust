@@ -1,0 +1,12 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 11:57 UTC
+== guest agent
+google-compute-engine 20260819.00-0ubuntu1~24.04.0
+google-compute-engine-oslogin 20260814.00-0ubuntu1~24.04.0
+google-guest-agent 20250116.00-0ubuntu1~24.04.4
+active
+/etc/default/instance_configs.cfg.distro
+== ip route show table local
+local 10.128.0.42 dev ens4 proto kernel scope host src 10.128.0.42 
+local 127.0.0.0/8 dev lo proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo proto kernel scope link src 127.0.0.1 

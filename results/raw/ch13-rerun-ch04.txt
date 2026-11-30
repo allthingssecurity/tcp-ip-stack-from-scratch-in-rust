@@ -1,0 +1,153 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 00:35 UTC
+== the kernel's settings that matter here
+net.ipv4.ip_default_ttl = 64
+net.ipv4.ipfrag_time = 30
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+net.ipv4.ip_forward = 0
+tap0 mtu 1500
+== 1: the kernel pings rnet
+PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
+64 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=0.216 ms
+64 bytes from 10.0.0.2: icmp_seq=2 ttl=64 time=0.117 ms
+64 bytes from 10.0.0.2: icmp_seq=3 ttl=64 time=0.117 ms
+
+--- 10.0.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1009ms
+rtt min/avg/max/mdev = 0.117/0.150/0.216/0.046 ms
+PING 10.0.0.2 (10.0.0.2) 3000(3028) bytes of data.
+3008 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=0.336 ms
+3008 bytes from 10.0.0.2: icmp_seq=2 ttl=64 time=0.154 ms
+
+--- 10.0.0.2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 502ms
+rtt min/avg/max/mdev = 0.154/0.245/0.336/0.091 ms
+rping: answering on tap0 as 10.0.0.2 (02:00:00:00:00:02)
+arp cache:
+  10.0.0.1        02:00:00:00:00:01  expires in 53s
+counters:
+  eth_rx                        10
+  arp_rx                         1
+  arp_requests_answered          1
+  ip_rx                          9
+  ip_tx                          9
+  frag_rx                        6
+  frag_reassembled               2
+  frag_tx                        6
+  icmp_rx                        5
+  icmp_echo_requests_rx          5
+  icmp_echo_replies_tx           5
+== 2: rnet pings the kernel
+PING 10.0.0.1 (10.0.0.1) 56(84) bytes of data.
+1795998806.623444 Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795998806.623628 In  ARP, Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795998806.623628 Out IP (tos 0x0, ttl 64, id 38745, offset 0, flags [DF], proto ICMP (1), length 84) 10.0.0.2 > 10.0.0.1: ICMP echo request, id 49096, seq 1, length 64
+1795998806.623701 In  IP (tos 0x0, ttl 64, id 62160, offset 0, flags [none], proto ICMP (1), length 84) 10.0.0.1 > 10.0.0.2: ICMP echo reply, id 49096, seq 1, length 64
+64 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=0.257 ms
+1795998807.124369 Out IP (tos 0x0, ttl 64, id 38746, offset 0, flags [DF], proto ICMP (1), length 84) 10.0.0.2 > 10.0.0.1: ICMP echo request, id 49096, seq 2, length 64
+1795998807.124516 In  IP (tos 0x0, ttl 64, id 62276, offset 0, flags [none], proto ICMP (1), length 84) 10.0.0.1 > 10.0.0.2: ICMP echo reply, id 49096, seq 2, length 64
+64 bytes from 10.0.0.1: icmp_seq=2 ttl=64 time=0.147 ms
+--- 10.0.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 501ms
+rtt min/avg/max/mdev = 0.147/0.202/0.257/0.055 ms
+PING 10.0.0.1 (10.0.0.1) 3000(3028) bytes of data.
+3008 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=0.141 ms
+3008 bytes from 10.0.0.1: icmp_seq=2 ttl=64 time=0.132 ms
+--- 10.0.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 500ms
+rtt min/avg/max/mdev = 0.132/0.137/0.141/0.004 ms
+== 3: netem corrupt 10% on the kernel's side, 100 pings
+100 packets transmitted, 91 received, 9% packet loss, time 10294ms
+rtt min/avg/max/mdev = 0.135/0.174/0.284/0.037 ms
+qdisc netem 8025: root refcnt 2 limit 1000 corrupt 10%
+ Sent 9842 bytes 101 pkt (dropped 0, overlimits 0 requeues 0) 
+counters:
+  eth_rx                       101
+  eth_bad                        1
+  arp_rx                         1
+  arp_requests_answered          1
+  ip_rx                         98
+  ip_bad_header                  1
+  ip_tx                         91
+  icmp_rx                       98
+  icmp_bad                       7
+  icmp_echo_requests_rx         91
+  icmp_echo_replies_tx          91
+== 4: past the link
+net.ipv4.ip_forward = 1
+table ip rnet {
+	chain post {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 10.0.0.0/24 oifname "ens4" masquerade
+	}
+}
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=114 time=0.753 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=114 time=0.377 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=114 time=0.399 ms
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.377/0.510/0.753/0.172 ms
+-- the first request and its reply on ens4
+1795998822.808321 IP (tos 0x0, ttl 63, id 25348, offset 0, flags [DF], proto ICMP (1), length 84)
+    10.128.0.46 > 8.8.8.8: ICMP echo request, id 49303, seq 1, length 64
+1795998822.808791 IP (tos 0x0, ttl 115, id 0, offset 0, flags [none], proto ICMP (1), length 84)
+    8.8.8.8 > 10.128.0.46: ICMP echo reply, id 49303, seq 1, length 64
+-- rnet: rping -c 1 -t N 8.8.8.8
+From 10.0.0.1 icmp_seq=1 Time to live exceeded
+ 2:-- 3:-- 4:-- 5:-- 6:-- 7:-- 8:-- 9:-- 10:-- 11:-- 12:-- 13:reply 
+14:reply 15:reply 16:reply 17:reply 18:reply 19:reply 20:reply
+-- the kernel's own ping -c 1 -t N 8.8.8.8, for comparison
+ 1:-- 2:-- 3:-- 4:-- 5:-- 6:-- 7:-- 8:-- 9:-- 10:-- 11:-- 12:reply 
+13:reply 14:reply 15:reply 16:reply 17:reply 18:reply 19:reply 20:reply
+net.ipv4.ip_forward = 0
+== tcpdump -n -v -tt -r ch04-ip.pcap (fragments and time exceeded)
+1795998801.623695 IP (tos 0x0, ttl 64, id 59575, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 23747, seq 1, length 1480
+1795998801.623711 IP (tos 0x0, ttl 64, id 59575, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795998801.623712 IP (tos 0x0, ttl 64, id 59575, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795998801.623828 IP (tos 0x0, ttl 64, id 37134, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 23747, seq 1, length 1480
+1795998801.624008 IP (tos 0x0, ttl 64, id 37134, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795998801.624015 IP (tos 0x0, ttl 64, id 37134, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795998802.125424 IP (tos 0x0, ttl 64, id 59789, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ICMP echo request, id 23747, seq 2, length 1480
+1795998802.125439 IP (tos 0x0, ttl 64, id 59789, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795998802.125441 IP (tos 0x0, ttl 64, id 59789, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795998802.125526 IP (tos 0x0, ttl 64, id 37135, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ICMP echo reply, id 23747, seq 2, length 1480
+1795998802.125539 IP (tos 0x0, ttl 64, id 37135, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795998802.125542 IP (tos 0x0, ttl 64, id 37135, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795998807.127625 IP (tos 0x0, ttl 64, id 7436, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ICMP echo request, id 45894, seq 1, length 1480
+1795998807.127635 IP (tos 0x0, ttl 64, id 7436, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795998807.127638 IP (tos 0x0, ttl 64, id 7436, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+1795998807.127666 IP (tos 0x0, ttl 64, id 62278, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ICMP echo reply, id 45894, seq 1, length 1480
+1795998807.127668 IP (tos 0x0, ttl 64, id 62278, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795998807.127670 IP (tos 0x0, ttl 64, id 62278, offset 2960, flags [none], proto ICMP (1), length 68)
+    10.0.0.1 > 10.0.0.2: ip-proto-1
+1795998807.628338 IP (tos 0x0, ttl 64, id 7437, offset 0, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ICMP echo request, id 45894, seq 2, length 1480
+1795998807.628368 IP (tos 0x0, ttl 64, id 7437, offset 1480, flags [+], proto ICMP (1), length 1500)
+    10.0.0.2 > 10.0.0.1: ip-proto-1
+== frames tcpdump -vv flags as corrupt (header and body joined)
+IP (tos 0x0, ttl 64, id 63701, offset 0, flags [DF], proto ICMP (1), length 84) |    10.0.0.1 > 10.0.0.2: ICMP echo request, id 23758, seq 5, length 64 (wrong icmp cksum 89fc (->99fc)!)
+IP (tos 0x0, ttl 64, id 64025, offset 0, flags [DF], proto ICMP (1), length 84) |    10.0.0.1 > 10.0.0.2: ICMP echo request, id 23758, seq 9, length 64 (wrong icmp cksum 599f (->399f)!)
+IP (tos 0x0, ttl 64, id 64113, offset 0, flags [DF], proto ICMP (1), length 84) |    10.0.0.1 > 10.0.0.2: ICMP echo request, id 23758, seq 11, length 64 (wrong icmp cksum fc70 (->fc50)!)
+IP (tos 0x0, ttl 64, id 64440, offset 0, flags [DF], proto ICMP (1), length 84) |    10.0.0.1 > 10.0.0.2: ICMP echo request, id 23758, seq 18, length 64 (wrong icmp cksum 7c90 (->7c80)!)
+IP truncated-ip - 2048 bytes missing! (tos 0x0, ttl 64, id 65049, offset 0, flags [DF], proto ICMP (1), length 2132, bad cksum 288d (->208d)!) |    10.0.0.1 > 10.0.0.2: ICMP echo request, id 23758, seq 34, length 2112
+IP (tos 0x0, ttl 64, id 82, offset 0, flags [DF], proto ICMP (1), length 84) |    10.0.0.1 > 10.0.0.2: ICMP echo request, id 23758, seq 45, length 64 (wrong icmp cksum 7463 (->7c63)!)
+IP (tos 0x0, ttl 64, id 663, offset 0, flags [DF], proto ICMP (1), length 84) |    10.0.0.1 > 10.0.0.2: ICMP echo request, id 23758, seq 56, length 64 (wrong icmp cksum f425 (->1426)!)
+IP (tos 0x0, ttl 64, id 2373, offset 0, flags [DF], proto ICMP (1), length 84) |    10.0.0.1 > 10.0.0.2: ICMP echo request, id 23758, seq 87, length 64 (wrong icmp cksum e59b (->a59b)!)
+== ch04-ipv4: exit 0 after 51 s

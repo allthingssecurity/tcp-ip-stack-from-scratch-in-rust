@@ -1,0 +1,14 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 13:29 UTC
+   Compiling libc v0.2.191
+   Compiling rnet v0.1.0 (/home/user/code/rnet)
+   Compiling rdns v0.1.0 (/home/user/code/rnet/apps/rdns)
+   Compiling recho v0.1.0 (/home/user/code/rnet/apps/recho)
+   Compiling rdump v0.1.0 (/home/user/code/rnet/apps/rdump)
+   Compiling rping v0.1.0 (/home/user/code/rnet/apps/rping)
+    Finished `release` profile [optimized + debuginfo] target(s) in 14.94s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+39.55user 1.98system 0:23.60elapsed 176%CPU (0avgtext+0avgdata 272464maxresident)k
+0inputs+344256outputs (78major+324639minor)pagefaults 0swaps

@@ -1,0 +1,51 @@
+# VM v-c2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 08:39 UTC
+# sh inside-xdp-setup.sh, then sh probe-routes.sh, by job-c2b.sh under the VM lock
+== xdp-setup from 08:31:20
+== xdp-setup exit 0 after 34 s
+== ch17-probe from 08:31:54
+== ch17-probe exit 0 after 446 s
+rustc 1.97.1 (8bab26f4f 2026-07-14) (built from a source tarball)
+bpf-linker 0.13.0
+Ubuntu clang version 18.1.3 (1ubuntu1)
+== 1: toolchain
+rustc 1.97.1 (8bab26f4f 2026-07-14) (built from a source tarball)
+LLVM version: 22.1.6
+cargo 1.97.1 (c980f4866 2026-06-30) (built from a source tarball)
+sanitizer runtimes in the sysroot: 0
+libclang_rt.asan-x86_64.a
+libclang_rt.fuzzer-x86_64.a
+libclang_rt.gwp_asan-x86_64.a
+libclang_rt.hwasan-x86_64.a
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Ubuntu clang version 18.1.3 (1ubuntu1)
+== 2: -Z sanitizer=address
+-- rustc's own runtime
+error: linking with `cc` failed: exit status: 1
+  |
+  = note:  "cc" "-m64" "/tmp/tmp.D4tcdyw0jR/rustcPBC55V/symbols.o" "-Wl,-Bstatic" "-Wl,--whole-archive" "-Wl,<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc-stable_rt.asan.a" "-Wl,--no-whole-archive" "<2 object files omitted>" "-Wl,--as-needed" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib" "-Wl,-Bdynamic" "-lgcc_s" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-L" "/tmp/tmp.D4tcdyw0jR/rustcPBC55V/raw-dylibs" "-B<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld" "-fuse-ld=lld" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/tmp/tmp.D4tcdyw0jR/oob1" "-Wl,--gc-sections" "-pie" "-Wl,-z,relro,-z,now" "-nodefaultlibs"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+-- clang 18's runtime
+==14744==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000018 at pc 0x561d8783d1fd bp 0x7ffc4535ed90 sp 0x7ffc4535ed88
+READ of size 1 at 0x502000000018 thread T0
+-- without a sanitizer
+read 0
+== 3: libfuzzer-sys (stable -C flags only)
+-- CXX=g++
+25580888 target/release/rnet-libfuzzer
+95.51 s, 368104 KB peak
+-- CXX=clang++
+19353880 target/release/rnet-libfuzzer
+81.45 s, 368156 KB peak
+== 4: cargo-fuzz 0.13 (scratch install, not on PATH)
+cargo-fuzz 0.13.2
+-- default (address sanitizer), RUSTC_BOOTSTRAP unset
+error: failed to run `rustc` to learn about target-specific information
+  error: the option `Z` is only accepted on the nightly compiler
+  help: consider switching to a nightly toolchain: `rustup default nightly`
+-- default (address sanitizer), RUSTC_BOOTSTRAP=1
+error: linking with `cc` failed: exit status: 1
+error: could not compile `demo-fuzz` (bin "fuzz_target_1") due to 1 previous error
+Error: failed to build fuzz script: ASAN_OPTIONS="detect_odr_violation=0" RUSTFLAGS=" -Cpasses=sancov-module -Cllvm-args=-sanitizer-coverage-level=4 -Cllvm-args=-sanitizer-coverage-inline-8bit-counters -Cllvm-args=-sanitizer-coverage-pc-table -Cllvm-args=-sanitizer-coverage-trace-compares --cfg fuzzing -Cllvm-args=-simplifycfg-branch-fold-threshold=0 -Zsanitizer=address -Cllvm-args=-sanitizer-coverage-stack-depth -Cdebug-assertions -Ccodegen-units=1" "cargo" "build" "--manifest-path" "/tmp/tmp.D4tcdyw0jR/proj/demo/fuzz/Cargo.toml" "--target" "x86_64-unknown-linux-gnu" "--release" "--config" "profile.release.debug=\"line-tables-only\"" "--bins"
+-- --sanitizer none, RUSTC_BOOTSTRAP unset
+    Finished `release` profile [optimized + debuginfo] target(s) in 43.68s
+fuzz/target/x86_64-unknown-linux-gnu/release/fuzz_target_1

@@ -1,0 +1,170 @@
+# VM v-c, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-30 08:19 UTC
+# cargo test, build.sh, run.sh by job-c.sh under the VM lock
+== cargo-test from 07:48:06
+== cargo-test exit 0 after 329 s
+== ch13-build from 07:53:35
+== ch13-build exit 0 after 1324 s
+== ch13-run from 08:15:39
+== ch13-run exit 0 after 36 s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 24.57s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.75s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.59s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 58.99s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 34.21s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+    Finished `release` profile [optimized + debuginfo] target(s) in 12m 31s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.10s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+== 1: curl against rhttpd on rnet
+-- curl -si http://10.0.0.2/
+HTTP/1.1 200 OK
+Server: rhttpd
+Date: Mon, 30 Nov 2026 08:15:41 GMT
+Content-Type: text/plain
+Content-Length: 13
+
+hello, world
+-- curl -sI http://10.0.0.2/1k
+HTTP/1.1 200 OK
+Server: rhttpd
+Date: Mon, 30 Nov 2026 08:15:41 GMT
+Content-Type: text/plain
+Content-Length: 1024
+
+-- curl -s -o /dev/null -w '%{http_code} %{size_download}' http://10.0.0.2/nope
+404 9
+-- curl -sv http://10.0.0.2/ http://10.0.0.2/1k (two requests, one connection)
+* Connected to 10.0.0.2 (10.0.0.2) port 80
+< HTTP/1.1 200 OK
+< Content-Length: 13
+* Connection #0 to host 10.0.0.2 left intact
+* Re-using existing connection with host 10.0.0.2
+< HTTP/1.1 200 OK
+< Content-Length: 1024
+* Connection #0 to host 10.0.0.2 left intact
+-- 1 MiB: sha256 of what came, and of what should have come
+f52a0b325139ea9e4538ab4f8ad93956d6dde7cfddc18b91b2b039b3e818eb6e  -
+f52a0b325139ea9e4538ab4f8ad93956d6dde7cfddc18b91b2b039b3e818eb6e  -
+== 2: three requests in one segment
+HTTP/1.1 200 OK
+Content-Length: 13
+HTTP/1.1 200 OK
+Content-Length: 1024
+HTTP/1.1 404 Not Found
+Content-Length: 9
+Connection: close
+1796026542.965452 IP 10.0.0.1.59192 > 10.0.0.2.80: Flags [S], seq 688622853, win 64240, options [mss 1460,sackOK,TS val 2324048467 ecr 0,nop,wscale 7], length 0
+1796026542.965571 IP 10.0.0.2.80 > 10.0.0.1.59192: Flags [S.], seq 901232614, ack 688622854, win 65535, options [mss 1460,sackOK,TS val 3609883251 ecr 2324048467,nop,wscale 7], length 0
+1796026542.965603 IP 10.0.0.1.59192 > 10.0.0.2.80: Flags [.], ack 901232615, win 502, options [nop,nop,TS val 2324048467 ecr 3609883251], length 0
+1796026542.965684 IP 10.0.0.1.59192 > 10.0.0.2.80: Flags [P.], seq 688622854:688622960, ack 901232615, win 502, options [nop,nop,TS val 2324048467 ecr 3609883251], length 106: HTTP: GET / HTTP/1.1
+1796026542.965699 IP 10.0.0.1.59192 > 10.0.0.2.80: Flags [F.], seq 688622960, ack 901232615, win 502, options [nop,nop,TS val 2324048467 ecr 3609883251], length 0
+1796026542.965739 IP 10.0.0.2.80 > 10.0.0.1.59192: Flags [FP.], seq 901232615:901234042, ack 688622960, win 2048, options [nop,nop,TS val 3609883251 ecr 2324048467], length 1427: HTTP: HTTP/1.1 200 OK
+1796026542.965760 IP 10.0.0.1.59192 > 10.0.0.2.80: Flags [.], ack 901234043, win 524, options [nop,nop,TS val 2324048467 ecr 3609883251], length 0
+1796026542.965791 IP 10.0.0.2.80 > 10.0.0.1.59192: Flags [.], ack 688622961, win 2047, options [nop,nop,TS val 3609883251 ecr 2324048467], length 0
+== 3: requests rhttpd refuses
+HTTP/1.1 400 Bad Request
+HTTP/1.1 501 Not Implemented
+== 4: h2load (HTTP/1.1, 16 pipelined per connection) and wrk
+finished in 53.85ms, 371436.53 req/s, 46.40MB/s
+requests: 20000 total, 20000 started, 20000 done, 20000 succeeded, 0 failed, 0 errored, 0 timeout
+status codes: 20000 2xx, 0 3xx, 0 4xx, 0 5xx
+  88433 requests in 2.25s, 11.05MB read
+Requests/sec:  39350.64
+rhttpd: listening on 10.0.0.2:80
+rhttpd: 29 connections, 108454 requests
+executor: turns 18687 waits 18664 polls 90691 io_wakes 90660 timer_wakes 1 spawned 29
+arp cache:
+  10.0.0.1        02:00:00:00:00:01  expires in 31s
+counters:
+  eth_rx                     91252
+  arp_rx                         1
+  arp_requests_answered          1
+  ip_rx                      91251
+  ip_tx                      91761
+  tcp_rx                     91251
+  tcp_tx                     91761
+  tcp_rst_rx                    10
+  tcp_passive_opens             29
+  tcp_out_of_window             20
+== 5: redis-cli and redis-benchmark against kvring on rnet
+$ redis-cli -h 10.0.0.2 PING
+PONG
+$ redis-cli -h 10.0.0.2 SET greeting hello
+OK
+$ redis-cli -h 10.0.0.2 GET greeting
+hello
+$ redis-cli -h 10.0.0.2 INCR visits
+1
+$ redis-cli -h 10.0.0.2 INCR visits
+2
+$ redis-cli -h 10.0.0.2 DEL greeting
+1
+$ redis-cli -h 10.0.0.2 GET greeting
+
+$ redis-cli -h 10.0.0.2 GET visits
+2
+PING_INLINE: 53050.40 requests per second, p50=0.103 msec
+PING_MBULK: 53333.33 requests per second, p50=0.103 msec
+SET: 54054.05 requests per second, p50=0.103 msec
+GET: 53908.36 requests per second, p50=0.103 msec
+INCR: 54200.54 requests per second, p50=0.103 msec
+== 6: *99999999999999 (a count kvcore believed)
+-ERR too many arguments
+PONG
+kvring: listening on 10.0.0.2:6379
+kvring: 62 clients, 100012 commands, 3 keys
+executor: turns 81404 waits 81354 polls 100226 io_wakes 100162 timer_wakes 0 spawned 62
+arp cache:
+  10.0.0.1        02:00:00:00:00:01  expires in 56s
+counters:
+  eth_rx                    100319
+  arp_rx                         1
+  arp_requests_answered          1
+  ip_rx                     100318
+  ip_tx                     100203
+  tcp_rx                    100318
+  tcp_tx                    100203
+  tcp_passive_opens             62

@@ -1,0 +1,21 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:03 UTC
+== sudo ./xsk ens4 0 10.128.0.43 zc native 35 4096 (Ubuntu rustc 1.97.1, aya 0.14.0)
+steer attached to ens4 in native mode, target 10.128.0.43
+bind ens4 queue 0 zc frame 4096: ok, zero-copy yes
+  14.783 rx   98 bytes  10.128.0.41 > 10.128.0.43 ICMP type 8
+  15.822 rx   98 bytes  10.128.0.41 > 10.128.0.43 ICMP type 8
+  16.846 rx   98 bytes  10.128.0.41 > 10.128.0.43 ICMP type 8
+  17.849 rx   74 bytes  10.128.0.41:52466 > 10.128.0.43:7000 TCP flags 0x02
+  18.894 rx   74 bytes  10.128.0.41:52466 > 10.128.0.43:7000 TCP flags 0x02
+  19.918 rx   74 bytes  10.128.0.41:52466 > 10.128.0.43:7000 TCP flags 0x02
+  20.855 rx   53 bytes  10.128.0.41:38821 > 10.128.0.43:7001 UDP
+received 7 frames in 35 s; Stats { rx_dropped: 0, rx_invalid_descs: 0, tx_invalid_descs: 0, rx_ring_full: 0, rx_fill_ring_empty_descs: 0, tx_ring_empty_descs: 414 }
+== tcpdump -n -tt -i ens4 host 10.128.0.43, same period (AF_PACKET does not see redirected frames)
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on ens4, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+
+0 packets captured
+0 packets received by filter
+0 packets dropped by kernel
+== xdp left
+0

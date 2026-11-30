@@ -1,0 +1,23 @@
+# VM v-c2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 08:18 UTC
+# sh verify-tcp.sh none 300 (no campaign output on this VM), run by job-c2.sh under the VM lock
+== ch17 verify exit 0 at 08:11:41
+-- replay: the shrunk inputs
+icmp-b5d5d91d9687a6af.min: no panic
+stack-0514c057ca087bad.min: no panic
+stack-8575a4cab375fa5b.min: no panic
+stack-cbf9eee67c5a62a1.min: no panic
+stack-d307698cc82bc4b3.min: no panic
+stack-d30e708cc831ef46.min: no panic
+stack-d315008cc8374fa4.min: no panic
+tcp-b5edd21d969c2cab.min: no panic
+-- replay: every input the campaign saved, by its first signature
+-- generator (CPU 0) and rfuzz (CPU 1), stack, 300 s
+gen.txt:RESULT engine=gen target=stack secs=300 execs=569964 eps=1900 edges=2297 total=11076 corpus=0 bugs=0 cov=inline-8bit-counters
+fuzz.txt:RESULT engine=rfuzz target=stack secs=300 execs=683776 eps=2279 edges=2181 total=11076 corpus=959 bugs=0 cov=inline-8bit-counters
+-- libFuzzer, stack, 300 s
+#1500732	DONE   cov: 2159 ft: 8835 corp: 1000/2905Kb lim: 8192 exec/s: 4985 rss: 36Mb
+-- rfuzz, tcp parser, 60 s
+RESULT engine=rfuzz target=tcp secs=60 execs=11206144 eps=186769 edges=97 total=11076 corpus=89 bugs=0 cov=inline-8bit-counters
+-- soak, 2 million frames, normal and hostile
+RESULT engine=soak frames=2000000 secs=12 peak=1447763 bugs=0
+RESULT engine=soak frames=2000000 secs=12 peak=978132 bugs=0

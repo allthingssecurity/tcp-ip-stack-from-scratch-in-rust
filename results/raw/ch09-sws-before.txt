@@ -1,0 +1,21 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 17:10 UTC. Section 5 of an earlier run of code/ch09-window/run.sh, before rnet's receiver rounded its window down to the peer's segment size (rcv_mss). The 0.000 s in the server lines was a bug in rflow's slowread timing, since fixed.
+== 5: a slow reader on rnet: 100 bytes every 10 ms
+-- rnet --tcp sws=on
+[  11.521] server: EOF after 100000 bytes in 0.000 s
+   the kernel's data segments by size (bytes: count)
+  1448: 66
+  52: 55
+  456: 1
+  1116: 1
+   rnet's windows (first 40 segments after the handshake)
+win 13488 win 10592 win 7696 win 4800 win 1904 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 wi
+-- rnet --tcp sws=off
+[  11.522] server: EOF after 100000 bytes in 0.000 s
+   the kernel's data segments by size (bytes: count)
+  1448: 66
+  52: 54
+  456: 1
+  152: 1
+  1016: 1
+   rnet's windows (first 40 segments after the handshake)
+win 13488 win 10592 win 7696 win 4800 win 1904 win 100 win 1600 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 win 1500 win 0 

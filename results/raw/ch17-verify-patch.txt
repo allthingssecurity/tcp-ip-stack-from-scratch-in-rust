@@ -1,0 +1,15 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 21:39 UTC
+patching file src/stack.rs
+-- replay: every saved input whose signature was the Time Exceeded check
+      9 no panic
+-- generator, stack, 300 s
+RESULT engine=gen target=stack secs=300 execs=1020383 eps=3401 edges=2091 total=8854 corpus=0 bugs=3 cov=inline-8bit-counters
+  rnet/src/tcp/sack.rs:88 (2x): attempt to add with overflow
+  rnet/src/tcp/send.rs:79 (22x): range end index 1 out of range for slice of length 0
+  rnet/src/tcp/tcb.rs:1544 (228x): attempt to subtract with overflow
+-- check.sh on the patched copy (fmt, clippy, tests, build)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+rblind rdns rdump recho rflow rhttpd rnc rping 
+check.sh exit 0

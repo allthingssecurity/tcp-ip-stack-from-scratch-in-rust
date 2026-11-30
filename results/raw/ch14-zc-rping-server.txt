@@ -1,0 +1,45 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 14:54 UTC
+steer attached to ens4 (Driver), frames for 10.128.0.46 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens4
+xsk: ens4 queue 0, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, rings of 2048, need_wakeup
+rping: answering on xsk:ens4:0:zc as 10.128.0.46 (42:01:0a:80:00:2d)
+1795964051.147697 In  IP 10.128.0.44 > 10.128.0.46: ICMP echo request, id 11015, seq 1, length 64
+1795964051.147697 Out IP 10.128.0.46 > 10.128.0.44: ICMP echo reply, id 11015, seq 1, length 64
+1795964061.632583 In  IP 10.128.0.44 > 10.128.0.46: ICMP echo request, id 11074, seq 1, length 64
+1795964061.632583 Out IP 10.128.0.46 > 10.128.0.44: ICMP echo reply, id 11074, seq 1, length 64
+1795964062.133336 In  IP 10.128.0.44 > 10.128.0.46: ICMP echo request, id 11074, seq 2, length 64
+1795964062.133336 Out IP 10.128.0.46 > 10.128.0.44: ICMP echo reply, id 11074, seq 2, length 64
+1795964062.637304 In  IP 10.128.0.44 > 10.128.0.46: ICMP echo request, id 11074, seq 3, length 64
+1795964062.637304 Out IP 10.128.0.46 > 10.128.0.44: ICMP echo reply, id 11074, seq 3, length 64
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                         4
+  ip_rx                          4
+  ip_tx                          4
+  icmp_rx                        4
+  icmp_echo_requests_rx          4
+  icmp_echo_replies_tx           4
+xsk counters:
+  rx_frames                            4
+  rx_batches                           4
+  tx_frames                            4
+  tx_kicks                             4
+  completions                          4
+  fill_ring_now                     2048
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs               37
+ens4: steer attached, target 10.128.0.46
+  redirected to AF_XDP                4
+  passed, not ours                   21
+  passed, no socket                   0
+steer detached from ens4
+== dmesg (gve link)
+[    3.467364] gve 0000:00:04.0 ens4: renamed from eth0
+[    9.071575] gve 0000:00:04.0 ens4: Device link is up.
+[   10.908607] gve 0000:00:04.0 ens4: Device link is up.
+[  454.147906] gve 0000:00:04.0 ens4: Device link is up.
+[  513.703766] gve 0000:00:04.0 ens4: Device link is up.
+[  523.759557] gve 0000:00:04.0 ens4: Device link is up.
+[  572.824950] gve 0000:00:04.0 ens4: Device link is up.
+[  597.873649] gve 0000:00:04.0 ens4: Device link is up.

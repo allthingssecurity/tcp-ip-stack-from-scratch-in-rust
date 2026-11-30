@@ -1,0 +1,36 @@
+# VM v-d-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 07:51 UTC
+steer attached to ens4 (Driver), frames for 10.128.0.62 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens4
+xsk: ens4 queue 0, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+rping: answering on xsk:ens4:0:zc as 10.128.0.62 (42:01:0a:80:00:3c)
+1796025067.455099 In  IP 10.128.0.61 > 10.128.0.62: ICMP echo request, id 3979, seq 1, length 64
+1796025067.455099 Out IP 10.128.0.62 > 10.128.0.61: ICMP echo reply, id 3979, seq 1, length 64
+1796025068.471915 In  IP 10.128.0.61 > 10.128.0.62: ICMP echo request, id 3997, seq 1, length 64
+1796025068.471915 Out IP 10.128.0.62 > 10.128.0.61: ICMP echo reply, id 3997, seq 1, length 64
+1796025068.972801 In  IP 10.128.0.61 > 10.128.0.62: ICMP echo request, id 3997, seq 2, length 64
+1796025068.972801 Out IP 10.128.0.62 > 10.128.0.61: ICMP echo reply, id 3997, seq 2, length 64
+1796025069.476769 In  IP 10.128.0.61 > 10.128.0.62: ICMP echo request, id 3997, seq 3, length 64
+1796025069.476769 Out IP 10.128.0.62 > 10.128.0.61: ICMP echo reply, id 3997, seq 3, length 64
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                         4
+  ip_rx                          4
+  ip_tx                          4
+  icmp_rx                        4
+  icmp_echo_requests_rx          4
+  icmp_echo_replies_tx           4
+xsk counters (ens4 queue 0):
+  rx_frames                            4
+  rx_batches                           4
+  tx_frames                            4
+  tx_kicks                             4
+  completions                          4
+  fill_ring_now                     2048
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs               30
+ens4: steer attached, target 10.128.0.62
+  redirected to AF_XDP                4
+  passed, not ours                   13
+  passed, no socket                   0
+steer detached from ens4

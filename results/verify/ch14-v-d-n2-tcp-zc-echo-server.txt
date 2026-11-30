@@ -1,0 +1,43 @@
+# VM v-d-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 07:52 UTC
+steer attached to ens4 (Driver), frames for 10.128.0.62 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens4
+xsk: ens4 queue 0, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+recho: echoing UDP on 10.128.0.62:7
+recho: echoing TCP on 10.128.0.62:7
+recho: TCP connection from 10.128.0.61:50848
+recho: 2 bytes on TCP
+recho: TCP connection from 10.128.0.61:38552
+recho: 6 bytes on TCP
+recho: TCP connection from 10.128.0.61:38568
+recho: 7040 bytes on TCP
+recho: 7040 bytes on TCP
+recho: 5632 bytes on TCP
+recho: 28160 bytes on TCP
+recho: 32384 bytes on TCP
+recho: 2816 bytes on TCP
+recho: 12672 bytes on TCP
+recho: 4256 bytes on TCP
+recho: echoed 0 datagrams
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                        90
+  ip_rx                         90
+  ip_tx                        112
+  tcp_rx                        90
+  tcp_tx                       112
+  tcp_passive_opens              3
+xsk counters (ens4 queue 0):
+  rx_frames                           90
+  rx_batches                          22
+  tx_frames                          112
+  tx_kicks                            14
+  completions                        112
+  fill_ring_now                     2048
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs               97
+ens4: steer attached, target 10.128.0.62
+  redirected to AF_XDP               90
+  passed, not ours                   17
+  passed, no socket                   0
+steer detached from ens4

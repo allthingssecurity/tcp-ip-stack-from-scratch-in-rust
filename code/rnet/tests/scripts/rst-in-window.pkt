@@ -1,0 +1,16 @@
+# RFC 5961 3.2: a RST inside the window but not at RCV.NXT gets a
+# challenge ACK and changes nothing; a RST exactly at RCV.NXT resets.
+%option sack=off,timestamps=off
+0      listen 8080
++0     < S 0:0(0) win 65535 <mss 1460>
++0     > S. 0:0(0) ack 1 <mss 1460>
++0.01  < . 1:1(0) ack 1 win 65535
++0     accept
++0.01  < R 1001:1001(0) win 0
++0     > . 1:1(0) ack 1
++0.01  < P. 1:101(100) ack 1 win 65535
++0     > . 1:1(0) ack 101
++0     read 100
+# The RST at RCV.NXT: the connection is gone (read sees the reset).
++0.01  < R 101:101(0) win 0
++0     read 1 = error

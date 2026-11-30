@@ -1,0 +1,277 @@
+# VM v-c, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-30 09:39 UTC
+# sh drill.sh by job-c.sh under the VM lock
+== ch18-drill from 09:38:51
+== ch18-drill exit 0 after 16 s
+######## data-after-reset.pkt
+== data-after-reset.pkt against rnet (virtual time)
+   7 0.000000  listen 8080 = ok
+   8 0.000000  < S 0:0(0) win 65535 <mss 1460>
+   9 0.000000  > S. 0:0(0) ack 1 win 65535 <mss 1460>
+  10 0.010000  < . 1:1(0) ack 1 win 65535
+  11 0.010000  accept = ok
+  12 0.020000  < R 1:1(0) win 0
+  13 0.030000  < P. 1:101(100) ack 1 win 65535
+  14 0.030000  > R 1:1(0) win 0
+PASS (rnet)
+== data-after-reset.pkt against linux 7.0.0-1018-gcp
+   7 0.000017  listen 8080 = ok
+   8 0.000099  < S 0:0(0) win 65535 <mss 1460>
+   9 0.000354  > S. 0:0(0) ack 1 win 64240 <mss 1460>
+  10 0.226871  < . 1:1(0) ack 1 win 65535
+  11 0.226938  accept = ok
+  12 0.237072  < R 1:1(0) win 0
+  13 0.248070  < P. 1:101(100) ack 1 win 65535
+  14 0.248137  > R 1:1(0) win 0
+PASS (linux 7.0.0-1018-gcp)
+######## delayed-ack.pkt
+== delayed-ack.pkt against rnet (virtual time)
+   6 0.000000  listen 8080 = ok
+   7 0.000000  < S 0:0(0) win 65535 <mss 1460,nop,wscale 7>
+   8 0.000000  > S. 0:0(0) ack 1 win 65535 <mss 1460,wscale 7>
+   9 0.010000  < . 1:1(0) ack 1 win 502
+  10 0.010000  accept = ok
+  11 0.010000  < . 1:101(100) ack 1 win 502
+  12 0.050000  > . 1:1(0) ack 101 win 2047
+PASS (rnet)
+== delayed-ack.pkt against linux 7.0.0-1018-gcp
+   6 0.000006  listen 8080 = ok
+   7 0.000047  < S 0:0(0) win 65535 <mss 1460,nop,wscale 7>
+   8 0.010047  (nothing)
+      ^ expected > S. 0:0(0) ack 1 <mss 1460,nop,wscale *> by 0.010047, nothing came
+   9 0.233182  < . 1:1(0) ack 1 win 502
+  10 0.233197  accept = error (nothing to accept)
+     1.233194  > S. 0:0(0) ack 1 win 64240 <mss 1460,wscale 7>
+  11 2.234263  < . 1:101(100) ack 1 win 502
+  12 2.234337  > . 1:1(0) ack 101 win 502
+FAIL line 8 (linux 7.0.0-1018-gcp): expected > S. 0:0(0) ack 1 <mss 1460,nop,wscale *> by 0.010047, nothing came
+######## fast-retransmit.pkt
+== fast-retransmit.pkt against rnet (virtual time)
+   4 0.000000  listen 8080 = ok
+   5 0.000000  < S 0:0(0) win 65535 <mss 1000,sackOK,nop,wscale 7>
+   6 0.000000  > S. 0:0(0) ack 1 win 65535 <mss 1460,sackOK,wscale 7>
+   7 0.010000  < . 1:1(0) ack 1 win 2000
+   8 0.010000  accept = ok
+   9 0.010000  nodelay = ok
+  10 0.010000  write 4000 = 4000
+  11 0.010000  > . 1:1001(1000) ack 1 win 2048
+  11 0.010000  > . 1001:2001(1000) ack 1 win 2048
+  11 0.010000  > . 2001:3001(1000) ack 1 win 2048
+  11 0.010000  > P. 3001:4001(1000) ack 1 win 2048
+              (4 segments: data 1:4001)
+  12 0.020000  < . 1:1(0) ack 1 win 2000 <sack 1001:2001>
+  13 0.020000  < . 1:1(0) ack 1 win 2000 <sack 1001:3001>
+  14 0.020000  < . 1:1(0) ack 1 win 2000 <sack 1001:4001>
+  15 0.020000  > . 1:1001(1000) ack 1 win 2048
+  16 0.030000  < . 1:1(0) ack 4001 win 2000
+PASS (rnet)
+== fast-retransmit.pkt against linux 7.0.0-1018-gcp
+   4 0.000006  listen 8080 = ok
+   5 0.000051  < S 0:0(0) win 65535 <mss 1000,sackOK,nop,wscale 7>
+   6 0.000136  > S. 0:0(0) ack 1 win 64240 <mss 1460,sackOK,wscale 7>
+   7 0.223499  < . 1:1(0) ack 1 win 2000
+   8 0.223556  accept = ok
+   9 0.223585  nodelay = ok
+  10 0.223592  write 4000 = 4000
+  11 0.223652  > . 1:1001(1000) ack 1 win 502
+  11 0.223656  > P. 1001:2001(1000) ack 1 win 502
+  11 0.223658  > . 2001:3001(1000) ack 1 win 502
+  11 0.223660  > P. 3001:4001(1000) ack 1 win 502
+              (4 segments: data 1:4001)
+  12 0.233817  < . 1:1(0) ack 1 win 2000 <sack 1001:2001>
+  13 0.233868  < . 1:1(0) ack 1 win 2000 <sack 1001:3001>
+  14 0.233879  < . 1:1(0) ack 1 win 2000 <sack 1001:4001>
+  15 0.233906  > . 1:1001(1000) ack 1 win 502
+  16 0.244034  < . 1:1(0) ack 4001 win 2000
+PASS (linux 7.0.0-1018-gcp)
+######## handshake.pkt
+== handshake.pkt against rnet (virtual time)
+   4 0.000000  listen 8080 = ok
+   5 0.000000  < S 0:0(0) win 65535 <mss 1460,sackOK,TS val 100 ecr 0,nop,wscale 7>
+   6 0.000000  > S. 0:0(0) ack 1 win 65535 <mss 1460,sackOK,TS val 127384970 ecr 100,wscale 7>
+   7 0.010000  < . 1:1(0) ack 1 win 502 <nop,nop,TS val 110 ecr *>
+   8 0.010000  accept = ok
+  10 0.010000  < P. 1:101(100) ack 1 win 502 <nop,nop,TS val 120 ecr *>
+  11 0.010000  > . 1:1(0) ack 101 win 2047 <TS val 127384980 ecr 120>
+  12 0.010000  read 100 = 100
+  13 0.010000  write 1000 = 1000
+  14 0.010000  > P. 1:1001(1000) ack 101 win 2047 <TS val 127384980 ecr 120>
+  15 0.020000  < . 101:101(0) ack 1001 win 502 <nop,nop,TS val 130 ecr *>
+  17 0.020000  < F. 101:101(0) ack 1001 win 502 <nop,nop,TS val 140 ecr *>
+  18 0.020000  > . 1001:1001(0) ack 102 win 2046 <TS val 127384990 ecr 140>
+  19 0.020000  close = ok
+  20 0.020000  > F. 1001:1001(0) ack 102 win 2046 <TS val 127384990 ecr 140>
+  21 0.030000  < . 102:102(0) ack 1002 win 502 <nop,nop,TS val 150 ecr *>
+PASS (rnet)
+== handshake.pkt against linux 7.0.0-1018-gcp
+   4 0.000007  listen 8080 = ok
+   5 0.000048  < S 0:0(0) win 65535 <mss 1460,sackOK,TS val 100 ecr 0,nop,wscale 7>
+   6 0.000108  > S. 0:0(0) ack 1 win 65160 <mss 1460,sackOK,TS val 1479448310 ecr 100,wscale 7>
+   7 0.227430  < . 1:1(0) ack 1 win 502 <nop,nop,TS val 110 ecr *>
+   8 0.228693  accept = ok
+  10 0.228724  < P. 1:101(100) ack 1 win 502 <nop,nop,TS val 120 ecr *>
+  11 0.228766  > . 1:1(0) ack 101 win 509 <TS val 1479448539 ecr 120>
+  12 0.228778  read 100 = 100
+  13 0.228793  write 1000 = 1000
+  14 0.228811  > P. 1:1001(1000) ack 101 win 509 <TS val 1479448539 ecr 120>
+  15 0.238913  < . 101:101(0) ack 1001 win 502 <nop,nop,TS val 130 ecr *>
+  17 0.238961  < F. 101:101(0) ack 1001 win 502 <nop,nop,TS val 140 ecr *>
+  18 0.248961  (nothing)
+      ^ expected > . 1001:1001(0) ack 102 <nop,nop,TS val * ecr 140> by 0.248961, nothing came
+  19 0.249089  close = ok
+  20 0.249143  > F. 1001:1001(0) ack 102 win 509 <TS val 1479448559 ecr 140>
+  21 0.477655  < . 102:102(0) ack 1002 win 502 <nop,nop,TS val 150 ecr *>
+FAIL line 18 (linux 7.0.0-1018-gcp): expected > . 1001:1001(0) ack 102 <nop,nop,TS val * ecr 140> by 0.248961, nothing came
+######## rst-in-window.pkt
+== rst-in-window.pkt against rnet (virtual time)
+   4 0.000000  listen 8080 = ok
+   5 0.000000  < S 0:0(0) win 65535 <mss 1460>
+   6 0.000000  > S. 0:0(0) ack 1 win 65535 <mss 1460>
+   7 0.010000  < . 1:1(0) ack 1 win 65535
+   8 0.010000  accept = ok
+   9 0.020000  < R 1001:1001(0) win 0
+  10 0.020000  > . 1:1(0) ack 1 win 65535
+  11 0.030000  < P. 1:101(100) ack 1 win 65535
+  12 0.030000  > . 1:1(0) ack 101 win 65435
+  13 0.030000  read 100 = 100
+  15 0.040000  < R 101:101(0) win 0
+  16 0.040000  read 1 = error (ConnectionReset)
+PASS (rnet)
+== rst-in-window.pkt against linux 7.0.0-1018-gcp
+   4 0.000006  listen 8080 = ok
+   5 0.000050  < S 0:0(0) win 65535 <mss 1460>
+   6 0.000108  > S. 0:0(0) ack 1 win 64240 <mss 1460>
+   7 0.013359  < . 1:1(0) ack 1 win 65535
+   8 0.013483  accept = ok
+   9 0.241272  < R 1001:1001(0) win 0
+  10 0.241350  > . 1:1(0) ack 1 win 64240
+  11 0.251754  < P. 1:101(100) ack 1 win 65535
+  12 0.251810  > . 1:1(0) ack 101 win 64140
+  13 0.251820  read 100 = 100
+  15 0.262281  < R 101:101(0) win 0
+  16 0.262349  read 1 = error (Connection reset by peer (os error 104))
+PASS (linux 7.0.0-1018-gcp)
+######## simopen-wscale.pkt
+== simopen-wscale.pkt against rnet (virtual time)
+   6 0.000000  connect 9001 = ok
+   7 0.000000  > S 0:0(0) win 65535 <mss 1460,wscale 7>
+   8 0.000000  < S 0:0(0) win 65535 <mss 1460>
+   9 0.000000  > S. 0:0(0) ack 1 win 65535 <mss 1460>
+  10 0.000000  < S. 0:0(0) ack 1 win 65535 <mss 1460>
+  11 0.000000  > . 1:1(0) ack 1 win 65535
+  12 0.000000  < P. 1:1001(1000) ack 1 win 65535
+  13 0.000000  > . 1:1(0) ack 1001 win 65000
+PASS (rnet)
+== simopen-wscale.pkt against linux 7.0.0-1018-gcp
+   6 0.000007  connect 9001 = ok
+   7 0.004357  > S 0:0(0) win 64240 <mss 1460,wscale 7>
+   8 0.004378  < S 0:0(0) win 65535 <mss 1460>
+   9 0.004425  > S. 0:0(0) ack 1 win 64240 <mss 1460,wscale 7>
+  10 0.004432  < S. 0:0(0) ack 1 win 65535 <mss 1460>
+  11 0.004471  > . 1:1(0) ack 1 win 502
+  12 0.004476  < P. 1:1001(1000) ack 1 win 65535
+  13 0.004494  > . 1:1(0) ack 1001 win 524
+      ^ window differs: expected > . 1:1(0) ack 1001 win 1000~65535
+FAIL line 13 (linux 7.0.0-1018-gcp): window differs: expected > . 1:1(0) ack 1001 win 1000~65535
+######## stretch-ack.pkt
+== stretch-ack.pkt against rnet (virtual time)
+   5 0.000000  listen 8080 = ok
+   6 0.000000  < S 0:0(0) win 65535 <mss 1460,nop,wscale 7>
+   7 0.000000  > S. 0:0(0) ack 1 win 65535 <mss 1460,wscale 7>
+   8 0.010000  < . 1:1(0) ack 1 win 2000
+   9 0.010000  accept = ok
+  10 0.010000  write 45000 = 45000
+  12 0.010000  > . 1:1461(1460) ack 1 win 2048
+  12 0.010000  > . 1461:2921(1460) ack 1 win 2048
+  12 0.010000  > . 2921:4381(1460) ack 1 win 2048
+  12 0.010000  > . 4381:5841(1460) ack 1 win 2048
+  12 0.010000  > . 5841:7301(1460) ack 1 win 2048
+  12 0.010000  > . 7301:8761(1460) ack 1 win 2048
+  12 0.010000  > . 8761:10221(1460) ack 1 win 2048
+  12 0.010000  > . 10221:11681(1460) ack 1 win 2048
+  12 0.010000  > . 11681:13141(1460) ack 1 win 2048
+  12 0.010000  > . 13141:14601(1460) ack 1 win 2048
+              (10 segments: data 1:14601)
+  13 0.020000  < . 1:1(0) ack 14601 win 2000
+  15 0.020000  > . 14601:16061(1460) ack 1 win 2048
+  15 0.020000  > . 16061:17521(1460) ack 1 win 2048
+  15 0.020000  > . 17521:18981(1460) ack 1 win 2048
+  15 0.020000  > . 18981:20441(1460) ack 1 win 2048
+  15 0.020000  > . 20441:21901(1460) ack 1 win 2048
+  15 0.020000  > . 21901:23361(1460) ack 1 win 2048
+  15 0.020000  > . 23361:24821(1460) ack 1 win 2048
+  15 0.020000  > . 24821:26281(1460) ack 1 win 2048
+  15 0.020000  > . 26281:27741(1460) ack 1 win 2048
+  15 0.020000  > . 27741:29201(1460) ack 1 win 2048
+  15 0.020000  > . 29201:30661(1460) ack 1 win 2048
+  15 0.020000  > . 30661:32121(1460) ack 1 win 2048
+  15 0.020000  > . 32121:33581(1460) ack 1 win 2048
+  15 0.020000  > . 33581:35041(1460) ack 1 win 2048
+  15 0.020000  > . 35041:36501(1460) ack 1 win 2048
+  15 0.020000  > . 36501:37961(1460) ack 1 win 2048
+  15 0.020000  > . 37961:39421(1460) ack 1 win 2048
+  15 0.020000  > . 39421:40881(1460) ack 1 win 2048
+  15 0.020000  > . 40881:42341(1460) ack 1 win 2048
+  15 0.020000  > . 42341:43801(1460) ack 1 win 2048
+              (20 segments: data 14601:43801)
+PASS (rnet)
+== stretch-ack.pkt against linux 7.0.0-1018-gcp
+   5 0.000005  listen 8080 = ok
+   6 0.000043  < S 0:0(0) win 65535 <mss 1460,nop,wscale 7>
+   7 0.000091  > S. 0:0(0) ack 1 win 64240 <mss 1460,wscale 7>
+   8 0.010221  < . 1:1(0) ack 1 win 2000
+   9 0.010282  accept = ok
+  10 0.010303  write 45000 = 45000
+  12 0.010484  > . 1:1461(1460) ack 1 win 502
+  12 0.010487  > P. 1461:2921(1460) ack 1 win 502
+  12 0.010489  > . 2921:4381(1460) ack 1 win 502
+  12 0.010491  > P. 4381:5841(1460) ack 1 win 502
+  12 0.010494  > . 5841:7301(1460) ack 1 win 502
+  12 0.010496  > P. 7301:8761(1460) ack 1 win 502
+  12 0.010499  > . 8761:10221(1460) ack 1 win 502
+  12 0.010501  > P. 10221:11681(1460) ack 1 win 502
+  12 0.010503  > . 11681:13141(1460) ack 1 win 502
+  12 0.010506  > P. 13141:14601(1460) ack 1 win 502
+              (10 segments: data 1:14601)
+  13 0.229791  < . 1:1(0) ack 14601 win 2000
+  15 0.229983  > . 14601:16061(1460) ack 1 win 502
+  15 0.229989  > P. 16061:17521(1460) ack 1 win 502
+  15 0.229992  > . 17521:18981(1460) ack 1 win 502
+  15 0.229994  > P. 18981:20441(1460) ack 1 win 502
+  15 0.229997  > . 20441:21901(1460) ack 1 win 502
+  15 0.230001  > P. 21901:23361(1460) ack 1 win 502
+  15 0.230004  > . 23361:24821(1460) ack 1 win 502
+  15 0.230006  > P. 24821:26281(1460) ack 1 win 502
+  15 0.230009  > . 26281:27741(1460) ack 1 win 502
+  15 0.230019  > P. 27741:29201(1460) ack 1 win 502
+  15 0.230021  > . 29201:30661(1460) ack 1 win 502
+  15 0.230024  > P. 30661:32121(1460) ack 1 win 502
+  15 0.230026  > . 32121:33581(1460) ack 1 win 502
+  15 0.230029  > P. 33581:35041(1460) ack 1 win 502
+  15 0.230031  > . 35041:36501(1460) ack 1 win 502
+  15 0.230034  > P. 36501:37961(1460) ack 1 win 502
+  15 0.230037  > . 37961:39421(1460) ack 1 win 502
+  15 0.230040  > P. 39421:40881(1460) ack 1 win 502
+  15 0.230042  > . 40881:42341(1460) ack 1 win 502
+  15 0.230045  > P. 42341:43801(1460) ack 1 win 502
+              (20 segments: data 14601:43801)
+PASS (linux 7.0.0-1018-gcp)
+######## syn-ack-wrong-ack.pkt
+== syn-ack-wrong-ack.pkt against rnet (virtual time)
+   7 0.000000  connect 9000 = ok
+   8 0.000000  > S 0:0(0) win 65535 <mss 1460>
+   9 0.000000  < . 5000:5000(0) ack 7777 win 65535
+  10 0.000000  > R 7777:7777(0) win 0
+  11 1.000000  > S 0:0(0) win 65535 <mss 1460>
+  12 1.000000  < S. 0:0(0) ack 1 win 65535 <mss 1460>
+  13 1.000000  > . 1:1(0) ack 1 win 64240
+PASS (rnet)
+== syn-ack-wrong-ack.pkt against linux 7.0.0-1018-gcp
+   7 0.000005  connect 9000 = ok
+   8 0.001029  > S 0:0(0) win 64240 <mss 1460>
+   9 0.001047  < . 5000:5000(0) ack 7777 win 65535
+  10 0.001102  > R 7777:7777(0) win 0
+  11 0.003278  > S 0:0(0) win 64240 <mss 1460>
+      ^ expected > S 0:0(0) <mss 1460> at 1.001102, came early
+  12 0.003313  < S. 0:0(0) ack 1 win 65535 <mss 1460>
+  13 0.003352  > . 1:1(0) ack 1 win 64240
+FAIL line 11 (linux 7.0.0-1018-gcp): expected > S 0:0(0) <mss 1460> at 1.001102, came early

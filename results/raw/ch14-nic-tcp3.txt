@@ -1,0 +1,19 @@
+# VM tcp3, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:04 UTC
+== ens4: driver virtio_net, MTU 1460, MAC 42:01:0a:80:00:2f; gateway 10.128.0.1 at 42:01:0a:80:00:01
+== alias 10.128.0.50; local route: 0 (0: the kernel does not own it)
+== virtio_net queues: combined 1
+Current hardware settings:
+RX:		n/a
+TX:		n/a
+Other:		n/a
+Combined:	1
+rx-checksumming: on [fixed]
+tx-checksumming: on
+tcp-segmentation-offload: on
+generic-segmentation-offload: on
+generic-receive-offload: on
+large-receive-offload: off [fixed]
+rx-gro-hw: on
+NETDEV_XDP_ACT_BASIC:		yes
+NETDEV_XDP_ACT_REDIRECT:	yes
+NETDEV_XDP_ACT_XSK_ZEROCOPY:	yes

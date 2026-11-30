@@ -1,0 +1,7 @@
+# VM v-d-cl, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 08:02 UTC
+-rwxrwxr-x 2 user user 1662216 Nov 30 08:06 loader/target/release/rnet-xdp
+-rw-rw-r-- 2 user user   91864 Nov 30 08:05 target-ebpf/bpfel-unknown-none/release/rnet-steer
+-rwxrwxr-x 2 user user 13538952 Nov 30 08:02 ../rnet/target/release/recho
+-rwxrwxr-x 2 user user 13386296 Nov 30 08:03 ../rnet/target/release/rping
+-rwxrwxr-x 2 user user 10477472 Nov 30 08:06 udpbench/target/release/udpbench
+build.sh: 275.29 s wall, 932292 KB peak

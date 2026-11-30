@@ -1,0 +1,6 @@
+# VM tcp-n2f, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 09:38 UTC
+-rwxrwxr-x 2 user user 1662216 Nov 30 09:41 loader/target/release/rnet-xdp
+-rw-rw-r-- 2 user user   91864 Nov 30 09:40 target-ebpf/bpfel-unknown-none/release/rnet-steer
+-rwxrwxr-x 2 user user 13399992 Nov 30 09:39 ../rnet/target/release/recho
+-rwxrwxr-x 2 user user 13252584 Nov 30 09:39 ../rnet/target/release/rping
+-rwxrwxr-x 2 user user 10477472 Nov 30 09:41 udpbench/target/release/udpbench

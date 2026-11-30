@@ -1,0 +1,50 @@
+# VM v-c2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 07:59 UTC
+# run by job-c2.sh under the VM lock, at the times in /home/user/vout/progress.txt
+== cost from 07:49:28
+== cost exit 0 at 07:50:42
+== 1: system calls and frames per request (wrk -c50, 12 s)
+  1002210 requests in 12.00s, 125.21MB read
+Requests/sec:  83508.24
+rhttpd: 51 connections, 1002245 requests
+executor: turns 56359 waits 56349 polls 1002348 io_wakes 1002295 timer_wakes 1 spawned 51
+  eth_rx                   1002465
+  arp_requests_answered          1
+  ip_tx                    1002341
+read 84995.2/s
+write 81532.4/s
+poll 3459.8/s
+ppoll 0/s
+clock_gettime 0/s
+per request: 1.02 read, 0.98 write, 2.04 in all
+frames per request: 1.00 in, 1.00 out
+== 2: perf record -g of rhttpd (5 s of the same load)
+-- self time by binary
+    46.18%  [kernel.kallsyms]
+    36.85%  rhttpd           
+    16.39%  libc.so.6        
+     0.58%  [vdso]           
+-- self time, top symbols
+     7.42%  [kernel.kallsyms]  [k] do_syscall_64
+                          0
+     6.14%  libc.so.6          [.] write
+                          0
+     5.77%  libc.so.6          [.] read
+     2.60%  [kernel.kallsyms]  [k] _raw_spin_unlock_irqrestore
+     2.16%  rhttpd             [.] <rnet::stack::Stack>::tcp_schedule
+     1.70%  rhttpd             [.] rhttpd::parse
+-- time inside (children), the TAP path
+    29.70%     0.32%  [.] ksys_write
+    26.31%     0.91%  [.] tun_get_user
+    19.30%     0.28%  [.] netif_receive_skb
+    17.94%     0.12%  [.] ip_rcv
+    14.79%     0.49%  [.] tcp_v4_rcv
+     6.32%     0.13%  [.] ksys_read
+     4.04%     0.07%  [.] tun_do_read
+     0.31%     0.04%  [.] do_sys_poll
+== 3: segments per pipelined answer, rhttpd (tap0) and nginx (vk0)
+finished in 12.86ms, 124407.12 req/s, 15.54MB/s
+status codes: 1600 2xx, 0 3xx, 0 4xx, 0 5xx
+rhttpd: 200 data segments for 1600 responses, 1048 bytes each
+finished in 26.89ms, 59503.89 req/s, 9.65MB/s
+status codes: 1600 2xx, 0 3xx, 0 4xx, 0 5xx
+nginx: 1597 data segments for 1600 responses, 170 bytes each

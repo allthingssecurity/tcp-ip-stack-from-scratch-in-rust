@@ -1,0 +1,31 @@
+# chapter 16 benchmark, tag c3-2: median (min-max) over rounds; latencies in us; server CPUs = busy CPUs summed over the VM
+
+== small
+mode        n requests/s                 p50                p99                  p999                   server CPUs        us/request         client CPUs
+nginx       1 261,886                    1,510              1,681                41,539                 2.01               7.67               4.56
+rginx-xsk   1 958,815                    388                647                  787                    2.01               2.09               11.73
+
+== 16k
+mode        n requests/s                 p50                p99                  p999                   server CPUs        us/request         client CPUs
+nginx       1 153,438                    2,836              6,354                12,161                 1.84               11.96              5.73
+rginx-xsk   1 155,264                    2,214              5,712                7,646                  2.02               13.02              3.39
+
+== pipe
+mode        n requests/s                 p50                p99                  p999                   server CPUs        us/request         client CPUs
+nginx       1 479,802                    -                  -                    -                      2.01               4.18               2.09
+rginx-xsk   1 2,691,456                  -                  -                    -                      2.02               0.75               4.51
+
+== churn
+mode        n requests/s                 p50                p99                  p999                   server CPUs        us/request         client CPUs
+nginx       1 94,066                     689                1,290                1,397                  2.18               23.13              5.17
+rginx-xsk   1 213,663                    169                342                  461                    1.89               8.83               10.44
+
+== per round: mode load round: requests/s, server count, server CPUs, us/request
+nginx small 1: 261885.9, 2645240, 2.01, 7.67
+nginx 16k 1: 153437.9, 1550087, 1.84, 11.96
+nginx pipe 1: 479801.6, 4801125, 2.01, 4.18
+nginx churn 1: 94065.7, 950097, 2.18, 23.13
+rginx-xsk small 1: 958815.3, 4822178, 2.01, 2.09
+rginx-xsk 16k 1: 155264.5, 726027, 2.02, 13.02
+rginx-xsk pipe 1: 2691456.0, 13405970, 2.02, 0.75
+rginx-xsk churn 1: 213663.1, 1072485, 1.89, 8.83

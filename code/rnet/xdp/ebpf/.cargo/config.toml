@@ -1,0 +1,12 @@
+# The eBPF target ships without a precompiled `core`: cargo builds it from
+# Ubuntu's rust-1.97-src (-Z build-std), which a stable rustc allows only
+# with RUSTC_BOOTSTRAP=1 (../build.sh sets it for this crate alone).
+[build]
+target = "bpfel-unknown-none"
+target-dir = "../target-ebpf"
+
+[unstable]
+build-std = ["core"]
+
+[target.bpfel-unknown-none]
+rustflags = ["-C", "debuginfo=2", "-C", "link-arg=--btf"]

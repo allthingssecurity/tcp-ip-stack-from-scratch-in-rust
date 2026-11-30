@@ -1,0 +1,244 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:02 UTC
+== settings
+net.ipv4.tcp_congestion_control = cubic
+net.ipv4.tcp_sack = 1
+net.ipv4.tcp_timestamps = 1
+net.ipv4.tcp_window_scaling = 1
+net.ipv4.tcp_rmem = 4096	131072	33554432
+tcp-segmentation-offload: off
+generic-segmentation-offload: off
+generic-receive-offload: off
+== 1: cwnd over time: 20 Mbit/s, 100 ms, netem limit 300, 60 s
+-- rnet, cc=reno
+sink: 10.0.0.2:49745 148111360 bytes in 63.215 s = 18.7 Mbit/s
+retrans:840 timeouts:1 fast_retrans:4 dupacks_in:1204 challenge_acks:0 ts sack lost_retrans:2 reno cwnd:291 ssthresh:151
+983
+qdisc netem 802c: root refcnt 2 limit 300 delay 100ms rate 20Mbit
+ Sent 155217178 bytes 102530 pkt (dropped 606, overlimits 0 requeues 0) 
+-- rnet, cc=cubic
+sink: 10.0.0.2:51282 147456000 bytes in 63.190 s = 18.7 Mbit/s
+retrans:1940 timeouts:1 fast_retrans:13 dupacks_in:5270 challenge_acks:0 ts sack lost_retrans:782 cubic cwnd:291 ssthresh:215
+46027
+qdisc netem 802d: root refcnt 2 limit 300 delay 100ms rate 20Mbit
+ Sent 154631910 bytes 102144 pkt (dropped 1640, overlimits 0 requeues 0) 
+-- the kernel, cc=cubic, between two namespaces, the same netem
+
+$ tc -n b qdisc show dev ifb0
+qdisc netem 802e: root refcnt 2 limit 300 delay 100ms rate 20Mbit
+send: cubic 144441344 bytes in 60.0 s
+State Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess
+ESTAB 0      1710536      10.0.3.1:47216     10.0.3.2:5005
+	 cubic wscale:10,10 rto:359 rtt:158.98/0.338 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:267 ssthresh:214 bytes_sent:143185480 bytes_retrans:69504 bytes_acked:142730809 segs_out:98887 segs_in:51127 data_segs_out:98885 send 19454825bps lastsnd:1 lastrcv:60114 lastack:1 pacing_rate 23345728bps delivery_rate 19130512bps delivered:98572 busy:60114ms unacked:266 retrans:0/48 rcv_space:14480 rcv_ssthresh:64088 notsent:1325368 minrtt:100.219 snd_wnd:2372608
+sink: 10.0.3.1:47216 144441344 bytes in 60.727 s = 19.0 Mbit/s
+51129 tcp_probe lines
+
+$ tc -n b -s qdisc show dev ifb0
+qdisc netem 802e: root refcnt 2 limit 300 delay 100ms rate 20Mbit
+ Sent 151025290 bytes 99757 pkt (dropped 48, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+== 2: two segments of one window lost, no SACK, 10 ms delay
+-- rnet, cc=reno, sack=off, run 1
+sink: 10.0.0.2:62726 200000 bytes in 0.063 s = 25.4 Mbit/s
+retrans:2 timeouts:0 fast_retrans:2
+1795999602.842862000	331179085	1448
+1795999602.853257000	331184877	1448
+-- rnet, cc=reno, sack=off, run 2
+sink: 10.0.0.2:58978 200000 bytes in 0.063 s = 25.5 Mbit/s
+retrans:2 timeouts:0 fast_retrans:2
+1795999605.657138000	3049773892	1448
+1795999605.667569000	3049779684	1448
+-- rnet, cc=reno, sack=off, run 3
+sink: 10.0.0.2:50971 200000 bytes in 0.063 s = 25.6 Mbit/s
+retrans:2 timeouts:0 fast_retrans:2
+1795999608.417511000	1527449655	1448
+1795999608.427921000	1527455447	1448
+-- rnet, cc=reno, sack=off, run 4
+sink: 10.0.0.2:61431 200000 bytes in 0.063 s = 25.5 Mbit/s
+retrans:2 timeouts:0 fast_retrans:2
+1795999611.157972000	2432434702	1448
+1795999611.168391000	2432440494	1448
+-- rnet, cc=reno, sack=off, run 5
+sink: 10.0.0.2:53847 200000 bytes in 0.074 s = 21.8 Mbit/s
+retrans:2 timeouts:0 fast_retrans:2
+1795999613.913871000	2984537101	1448
+1795999613.924333000	2984542893	1448
+-- rnet, cc=newreno, sack=off, run 1
+sink: 10.0.0.2:61780 200000 bytes in 0.074 s = 21.7 Mbit/s
+retrans:2 timeouts:0 fast_retrans:1
+1795999616.687721000	1563590562	1448
+1795999616.698252000	1563596354	1448
+-- rnet, cc=newreno, sack=off, run 2
+sink: 10.0.0.2:57653 200000 bytes in 0.073 s = 21.8 Mbit/s
+retrans:2 timeouts:0 fast_retrans:1
+1795999619.467687000	3417025549	1448
+1795999619.478024000	3417031341	1448
+-- rnet, cc=newreno, sack=off, run 3
+sink: 10.0.0.2:61861 200000 bytes in 0.074 s = 21.7 Mbit/s
+retrans:2 timeouts:0 fast_retrans:1
+1795999622.241313000	3946256103	1448
+1795999622.251838000	3946261895	1448
+-- rnet, cc=newreno, sack=off, run 4
+sink: 10.0.0.2:50104 200000 bytes in 0.074 s = 21.7 Mbit/s
+retrans:2 timeouts:0 fast_retrans:1
+1795999625.016486000	1623639641	1448
+1795999625.027031000	1623645433	1448
+-- rnet, cc=newreno, sack=off, run 5
+sink: 10.0.0.2:61703 200000 bytes in 0.074 s = 21.6 Mbit/s
+retrans:2 timeouts:0 fast_retrans:1
+1795999627.804193000	764622233	1448
+1795999627.814653000	764628025	1448
+== 3: throughput, 20 ms one way, 15 s, 3 runs (Mbit/s at the receiver)
+-- loss 1%, rnet reno, run 1
+sink: 10.0.0.2:65521 21889024 bytes in 24.863 s = 7.0 Mbit/s
+retrans:154 timeouts:0 fast_retrans:129 dupacks_in:564 challenge_acks:0 ts sack reno cwnd:21 ssthresh:5
+-- loss 1%, rnet reno, run 2
+sink: 10.0.0.2:56231 21692416 bytes in 25.318 s = 6.9 Mbit/s
+retrans:161 timeouts:0 fast_retrans:140 dupacks_in:652 challenge_acks:0 ts sack reno cwnd:7 ssthresh:7
+-- loss 1%, rnet reno, run 3
+sink: 10.0.0.2:63649 20119552 bytes in 24.536 s = 6.6 Mbit/s
+retrans:165 timeouts:1 fast_retrans:138 dupacks_in:582 challenge_acks:0 ts sack lost_retrans:2 reno cwnd:4 ssthresh:4
+-- loss 1%, rnet newreno, run 1
+sink: 10.0.0.2:60390 21692416 bytes in 24.989 s = 6.9 Mbit/s
+retrans:155 timeouts:0 fast_retrans:136 dupacks_in:594 challenge_acks:0 ts sack newreno cwnd:13 ssthresh:6
+-- loss 1%, rnet newreno, run 2
+sink: 10.0.0.2:57376 23003136 bytes in 24.639 s = 7.5 Mbit/s
+retrans:151 timeouts:0 fast_retrans:128 dupacks_in:612 challenge_acks:0 ts sack lost_retrans:2 newreno cwnd:11 ssthresh:8
+-- loss 1%, rnet newreno, run 3
+sink: 10.0.0.2:60991 23134208 bytes in 25.253 s = 7.3 Mbit/s
+retrans:145 timeouts:0 fast_retrans:127 dupacks_in:561 challenge_acks:0 ts sack lost_retrans:1 newreno cwnd:6 ssthresh:6
+-- loss 1%, rnet cubic, run 1
+sink: 10.0.0.2:52908 24444928 bytes in 22.064 s = 8.9 Mbit/s
+retrans:153 timeouts:0 fast_retrans:126 dupacks_in:628 challenge_acks:0 ts sack lost_retrans:1 cubic cwnd:17 ssthresh:14
+-- loss 1%, rnet cubic, run 2
+sink: 10.0.0.2:51501 24707072 bytes in 23.258 s = 8.5 Mbit/s
+retrans:166 timeouts:0 fast_retrans:134 dupacks_in:606 challenge_acks:0 ts sack lost_retrans:1 cubic cwnd:21 ssthresh:17
+-- loss 1%, rnet cubic, run 3
+sink: 10.0.0.2:60981 25231360 bytes in 22.703 s = 8.9 Mbit/s
+retrans:165 timeouts:0 fast_retrans:135 dupacks_in:640 challenge_acks:0 ts sack lost_retrans:1 cubic cwnd:11 ssthresh:10
+-- loss 1%, kernel reno, run 1
+send: reno 14942208 bytes in 15.0 s
+reno reno cwnd:13 retrans:118736 retrans:0/82 
+rnc: received 14942208 bytes in 15.397 s = 7.8 Mbit/s
+-- loss 1%, kernel reno, run 2
+send: reno 12910592 bytes in 15.0 s
+reno reno cwnd:9 retrans:131768 retrans:0/91 
+rnc: received 12910592 bytes in 15.293 s = 6.8 Mbit/s
+-- loss 1%, kernel reno, run 3
+send: reno 12189696 bytes in 15.0 s
+reno reno cwnd:10 retrans:130320 retrans:0/90 
+rnc: received 12189696 bytes in 15.216 s = 6.4 Mbit/s
+-- loss 1%, kernel cubic, run 1
+send: cubic 11206656 bytes in 15.0 s
+cubic cubic cwnd:14 retrans:115840 retrans:0/80 
+rnc: received 11206656 bytes in 15.100 s = 5.9 Mbit/s
+-- loss 1%, kernel cubic, run 2
+send: cubic 12845056 bytes in 15.0 s
+cubic cubic cwnd:9 retrans:107152 retrans:0/74 
+rnc: received 12845056 bytes in 15.304 s = 6.7 Mbit/s
+-- loss 1%, kernel cubic, run 3
+send: cubic 11468800 bytes in 15.0 s
+cubic cubic cwnd:7 retrans:123080 retrans:0/85 
+rnc: received 11468800 bytes in 15.328 s = 6.0 Mbit/s
+-- loss 1%, kernel bbr, run 1
+send: bbr 579731456 bytes in 15.0 s
+bbr bbr cwnd:1768 retrans:11199280 bbr retrans:3/7735 lost:3 
+rnc: received 579731456 bytes in 15.068 s = 307.8 Mbit/s
+-- loss 1%, kernel bbr, run 2
+send: bbr 585760768 bytes in 15.0 s
+bbr bbr cwnd:1744 retrans:9392824 bbr retrans:14/6487 lost:14 
+rnc: received 585760768 bytes in 15.061 s = 311.1 Mbit/s
+-- loss 1%, kernel bbr, run 3
+send: bbr 616103936 bytes in 15.0 s
+bbr bbr cwnd:1746 retrans:16237808 bbr retrans:8/11215 lost:8 
+rnc: received 616103936 bytes in 15.055 s = 327.4 Mbit/s
+-- loss 0%, rnet reno, run 1
+sink: 10.0.0.2:56719 2769223680 bytes in 14.963 s = 1480.6 Mbit/s
+retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack reno cwnd:11629
+-- loss 0%, rnet reno, run 2
+sink: 10.0.0.2:64459 2749693952 bytes in 14.964 s = 1470.1 Mbit/s
+retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack reno cwnd:11732
+-- loss 0%, rnet reno, run 3
+sink: 10.0.0.2:56990 2718695424 bytes in 14.964 s = 1453.4 Mbit/s
+retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack reno cwnd:11574
+-- loss 0%, rnet newreno, run 1
+sink: 10.0.0.2:62110 2748448768 bytes in 14.964 s = 1469.4 Mbit/s
+retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack newreno cwnd:11592
+-- loss 0%, rnet newreno, run 2
+sink: 10.0.0.2:58492 2751463424 bytes in 14.963 s = 1471.1 Mbit/s
+retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack newreno cwnd:11921
+-- loss 0%, rnet newreno, run 3
+sink: 10.0.0.2:56866 2720006144 bytes in 14.956 s = 1455.0 Mbit/s
+retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack newreno cwnd:11369
+-- loss 0%, rnet cubic, run 1
+sink: 10.0.0.2:49929 2720333824 bytes in 14.959 s = 1454.8 Mbit/s
+retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack cubic cwnd:11594
+-- loss 0%, rnet cubic, run 2
+sink: 10.0.0.2:49305 2696937472 bytes in 14.964 s = 1441.9 Mbit/s
+retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack cubic cwnd:11599
+-- loss 0%, rnet cubic, run 3
+sink: 10.0.0.2:51703 2755985408 bytes in 14.985 s = 1471.3 Mbit/s
+retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack cubic cwnd:11611
+-- loss 0%, kernel reno, run 1
+send: reno 1157431296 bytes in 15.0 s
+reno reno cwnd:1487 retrans:260640 retrans:0/180 
+rnc: received 1157431296 bytes in 15.040 s = 615.7 Mbit/s
+-- loss 0%, kernel reno, run 2
+send: reno 1163788288 bytes in 15.0 s
+reno reno cwnd:1395 retrans:1025184 retrans:0/708 
+rnc: received 1163788288 bytes in 15.032 s = 619.4 Mbit/s
+-- loss 0%, kernel reno, run 3
+send: reno 1153826816 bytes in 15.0 s
+reno reno cwnd:1415 retrans:1127992 retrans:0/779 
+rnc: received 1153826816 bytes in 15.034 s = 614.0 Mbit/s
+-- loss 0%, kernel cubic, run 1
+send: cubic 1297743872 bytes in 15.0 s
+cubic cubic cwnd:1482 retrans:262088 retrans:0/181 
+rnc: received 1297743872 bytes in 15.031 s = 690.7 Mbit/s
+-- loss 0%, kernel cubic, run 2
+send: cubic 1296433152 bytes in 15.0 s
+cubic cubic cwnd:1430 retrans:211408 retrans:0/146 
+rnc: received 1296433152 bytes in 15.032 s = 690.0 Mbit/s
+-- loss 0%, kernel cubic, run 3
+send: cubic 1245839360 bytes in 15.0 s
+cubic cubic cwnd:735 retrans:612504 retrans:0/423 
+rnc: received 1245839360 bytes in 15.047 s = 662.4 Mbit/s
+-- loss 0%, kernel bbr, run 1
+send: bbr 324861952 bytes in 15.0 s
+bbr bbr cwnd:1854 retrans:10126680 bbr retrans:0/6994 
+rnc: received 324861952 bytes in 15.067 s = 172.5 Mbit/s
+-- loss 0%, kernel bbr, run 2
+send: bbr 427556864 bytes in 15.0 s
+bbr bbr cwnd:2126 retrans:1672440 bbr retrans:0/1155 
+rnc: received 427556864 bytes in 15.047 s = 227.3 Mbit/s
+-- loss 0%, kernel bbr, run 3
+send: bbr 1337196544 bytes in 15.0 s
+bbr bbr cwnd:5136 bbr 
+rnc: received 1337196544 bytes in 15.030 s = 711.7 Mbit/s
+== 4: the kernel on both ends (ref-kernel/f-cc.sh)
+RESULT cc=cubic loss=1% run=1 sender_cc=cubic received_mbit=6.5 sent_mbit=6.7 retransmits=87 seconds=15.02 cpu_sender=0.1%
+RESULT cc=cubic loss=1% run=2 sender_cc=cubic received_mbit=7.8 sent_mbit=8.0 retransmits=85 seconds=15.02 cpu_sender=0.1%
+RESULT cc=cubic loss=1% run=3 sender_cc=cubic received_mbit=8.4 sent_mbit=9.8 retransmits=104 seconds=15.02 cpu_sender=0.1%
+RESULT cc=reno loss=1% run=1 sender_cc=reno received_mbit=6.7 sent_mbit=6.9 retransmits=92 seconds=15.02 cpu_sender=0.1%
+RESULT cc=reno loss=1% run=2 sender_cc=reno received_mbit=6.6 sent_mbit=6.6 retransmits=97 seconds=15.02 cpu_sender=0.1%
+RESULT cc=reno loss=1% run=3 sender_cc=reno received_mbit=7.7 sent_mbit=8.2 retransmits=95 seconds=15.02 cpu_sender=0.1%
+RESULT cc=bbr loss=1% run=1 sender_cc=bbr received_mbit=483.8 sent_mbit=486.0 retransmits=6373 seconds=15.02 cpu_sender=2.7%
+RESULT cc=bbr loss=1% run=2 sender_cc=bbr received_mbit=572.9 sent_mbit=582.5 retransmits=7670 seconds=15.25 cpu_sender=3.2%
+RESULT cc=bbr loss=1% run=3 sender_cc=bbr received_mbit=547.9 sent_mbit=550.3 retransmits=7102 seconds=15.02 cpu_sender=3.3%
+RESULT cc=cubic loss=0% run=1 sender_cc=cubic received_mbit=1308.8 sent_mbit=1310.6 retransmits=2 seconds=15.02 cpu_sender=26.4%
+RESULT cc=cubic loss=0% run=2 sender_cc=cubic received_mbit=1297.7 sent_mbit=1299.5 retransmits=24 seconds=15.02 cpu_sender=25.7%
+RESULT cc=cubic loss=0% run=3 sender_cc=cubic received_mbit=1294.1 sent_mbit=1295.8 retransmits=0 seconds=15.02 cpu_sender=26.1%
+RESULT cc=reno loss=0% run=1 sender_cc=reno received_mbit=1284.3 sent_mbit=1286.0 retransmits=0 seconds=15.02 cpu_sender=25.9%
+RESULT cc=reno loss=0% run=2 sender_cc=reno received_mbit=1295.4 sent_mbit=1297.2 retransmits=0 seconds=15.02 cpu_sender=26.0%
+RESULT cc=reno loss=0% run=3 sender_cc=reno received_mbit=1278.0 sent_mbit=1279.8 retransmits=0 seconds=15.02 cpu_sender=25.3%
+RESULT cc=bbr loss=0% run=1 sender_cc=bbr received_mbit=1135.8 sent_mbit=1137.9 retransmits=0 seconds=15.02 cpu_sender=10.6%
+RESULT cc=bbr loss=0% run=2 sender_cc=bbr received_mbit=1130.3 sent_mbit=1132.4 retransmits=0 seconds=15.02 cpu_sender=10.1%
+RESULT cc=bbr loss=0% run=3 sender_cc=bbr received_mbit=1135.2 sent_mbit=1136.7 retransmits=0 seconds=15.02 cpu_sender=10.9%
+$ summary: Mbit/s received, mean, min and max of 3 runs
+ loss cc         mean      min      max  retransmits per run
+   1% cubic       7.6      6.5      8.4  87 85 104
+   1% reno        7.0      6.6      7.7  92 97 95
+   1% bbr       534.9    483.8    572.9  6373 7670 7102
+   0% cubic    1300.2   1294.1   1308.8  2 24 0
+   0% reno     1285.9   1278.0   1295.4  0 0 0
+   0% bbr      1133.8   1130.3   1135.8  0 0 0
+== ch11-congestion: exit 0 after 1148 s

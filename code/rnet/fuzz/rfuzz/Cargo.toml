@@ -1,0 +1,11 @@
+[package]
+name = "rfuzz"
+description = "A small coverage-guided fuzzer on SanitizerCoverage"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+rnet-fuzz = { path = "../targets" }
+rnet = { path = "../.." }

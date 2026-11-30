@@ -1,0 +1,305 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 00:43 UTC
+== settings
+net.ipv4.tcp_fin_timeout = 60
+net.ipv4.tcp_tw_reuse = 2
+net.ipv4.tcp_rfc1337 = 0
+net.ipv4.tcp_max_tw_buckets = 32768
+== 1: the kernel closes first (its segments 50 ms late)
+[   0.101] client: connected in 100.612 ms
+[   0.151] client: echo b'hello'
+[   0.652] client: closed
+[   0.000] server: listening on 5012, mode echo
+[   1.461] rnet: 10.0.0.2.5012 > 10.0.0.1.58782: LISTEN -> SYN-RECEIVED
+[   1.511] rnet: 10.0.0.2.5012 > 10.0.0.1.58782: SYN-RECEIVED -> ESTABLISHED
+[   1.511] server: accepted 10.0.0.1:58782
+[   2.062] rnet: 10.0.0.2.5012 > 10.0.0.1.58782: ESTABLISHED -> CLOSE-WAIT
+[   2.062] server: EOF
+[   2.062] server: closed
+[   2.062] rnet: 10.0.0.2.5012 > 10.0.0.1.58782: CLOSE-WAIT -> LAST-ACK
+[   2.113] rnet: 10.0.0.2.5012 > 10.0.0.1.58782: LAST-ACK -> CLOSED
+-- the kernel's ss -tino, at each change
+1795999282.819438 SYN-SENT 0      1           10.0.0.1:58782     10.0.0.2:5012 timer:(on,992ms,0)
+1795999282.915637 ESTAB 0      5           10.0.0.1:58782     10.0.0.2:5012 timer:(on,299ms,0)
+1795999283.471496 FIN-WAIT-1 0      1           10.0.0.1:58782     10.0.0.2:5012 timer:(on,287ms,0)
+1795999283.513902 TIME-WAIT 0      0           10.0.0.1:58782     10.0.0.2:5012 timer:(timewait,1min,0)
+1795999282.909843 IP 10.0.0.1.58782 > 10.0.0.2.5012: Flags [S], seq 2668001813, win 64240, options [mss 1460,sackOK,TS val 3951728506 ecr 0,nop,wscale 10], length 0
+1795999282.910010 IP 10.0.0.2.5012 > 10.0.0.1.58782: Flags [S.], seq 1135882146, ack 2668001814, win 65535, options [mss 1460,sackOK,TS val 1423178692 ecr 3951728506,nop,wscale 7], length 0
+1795999282.960122 IP 10.0.0.1.58782 > 10.0.0.2.5012: Flags [.], ack 1135882147, win 63, options [nop,nop,TS val 3951728606 ecr 1423178692], length 0
+1795999282.960326 IP 10.0.0.1.58782 > 10.0.0.2.5012: Flags [P.], seq 2668001814:2668001819, ack 1135882147, win 63, options [nop,nop,TS val 3951728607 ecr 1423178692], length 5
+1795999282.960377 IP 10.0.0.2.5012 > 10.0.0.1.58782: Flags [P.], seq 1135882147:1135882152, ack 2668001819, win 2048, options [nop,nop,TS val 1423178743 ecr 3951728607], length 5
+1795999283.010434 IP 10.0.0.1.58782 > 10.0.0.2.5012: Flags [.], ack 1135882152, win 63, options [nop,nop,TS val 3951728657 ecr 1423178743], length 0
+1795999283.510720 IP 10.0.0.1.58782 > 10.0.0.2.5012: Flags [F.], seq 2668001819, ack 1135882152, win 63, options [nop,nop,TS val 3951729157 ecr 1423178743], length 0
+1795999283.511301 IP 10.0.0.2.5012 > 10.0.0.1.58782: Flags [.], ack 2668001820, win 2047, options [nop,nop,TS val 1423179294 ecr 3951729157], length 0
+1795999283.511426 IP 10.0.0.2.5012 > 10.0.0.1.58782: Flags [F.], seq 1135882152, ack 2668001820, win 2047, options [nop,nop,TS val 1423179294 ecr 3951729157], length 0
+1795999283.561487 IP 10.0.0.1.58782 > 10.0.0.2.5012: Flags [.], ack 1135882153, win 63, options [nop,nop,TS val 3951729208 ecr 1423179294], length 0
+== 2: rnet closes first (its segments 50 ms late)
+[   0.000] server: listening on 5013, mode echo
+[   1.417] server: accepted 10.0.0.2:60439
+[   1.968] server: EOF
+[   1.968] server: closed
+[   0.000] rnet: 10.0.0.2.60439 > 10.0.0.1.5013: CLOSED -> SYN-SENT
+[   0.100] rnet: 10.0.0.2.60439 > 10.0.0.1.5013: SYN-SENT -> ESTABLISHED
+[   0.100] client: connected in 100.377 ms
+[   0.151] client: echo b'hello'
+[   0.651] client: closed
+[   0.651] rnet: 10.0.0.2.60439 > 10.0.0.1.5013: ESTABLISHED -> FIN-WAIT-1
+[   0.703] rnet: 10.0.0.2.60439 > 10.0.0.1.5013: FIN-WAIT-1 -> FIN-WAIT-2
+[   0.703] rnet: 10.0.0.2.60439 > 10.0.0.1.5013: FIN-WAIT-2 -> TIME-WAIT
+-- the kernel's ss -tino, at each change
+1795999288.503780 SYN-RECV 0      0           10.0.0.1:5013     10.0.0.2:60439 timer:(on,995ms,0)
+1795999288.556866 ESTAB  0      5           10.0.0.1:5013     10.0.0.2:60439 timer:(on,280ms,0)
+1795999289.105860 LAST-ACK 0      1           10.0.0.1:5013     10.0.0.2:60439 timer:(on,245ms,0)
+1795999289.158819 LAST-ACK 10.0.0.1:5013 10.0.0.2:60439 gone
+1795999288.444085 IP 10.0.0.2.60439 > 10.0.0.1.5013: Flags [S], seq 2302286737, win 65535, options [mss 1460,sackOK,TS val 3248341085 ecr 0,nop,wscale 7], length 0
+1795999288.494221 IP 10.0.0.1.5013 > 10.0.0.2.60439: Flags [S.], seq 1387411240, ack 2302286738, win 65160, options [mss 1460,sackOK,TS val 1587407356 ecr 3248341085,nop,wscale 10], length 0
+1795999288.494347 IP 10.0.0.2.60439 > 10.0.0.1.5013: Flags [.], ack 1387411241, win 2048, options [nop,nop,TS val 3248341185 ecr 1587407356], length 0
+1795999288.494378 IP 10.0.0.2.60439 > 10.0.0.1.5013: Flags [P.], seq 2302286738:2302286743, ack 1387411241, win 2048, options [nop,nop,TS val 3248341185 ecr 1587407356], length 5
+1795999288.544461 IP 10.0.0.1.5013 > 10.0.0.2.60439: Flags [.], ack 2302286743, win 64, options [nop,nop,TS val 1587407406 ecr 3248341185], length 0
+1795999288.544710 IP 10.0.0.1.5013 > 10.0.0.2.60439: Flags [P.], seq 1387411241:1387411246, ack 2302286743, win 64, options [nop,nop,TS val 1587407406 ecr 3248341185], length 5
+1795999288.544813 IP 10.0.0.2.60439 > 10.0.0.1.5013: Flags [.], ack 1387411246, win 2047, options [nop,nop,TS val 3248341235 ecr 1587407406], length 0
+1795999289.045420 IP 10.0.0.2.60439 > 10.0.0.1.5013: Flags [F.], seq 2302286743, ack 1387411246, win 2047, options [nop,nop,TS val 3248341736 ecr 1587407406], length 0
+1795999289.095595 IP 10.0.0.1.5013 > 10.0.0.2.60439: Flags [F.], seq 1387411246, ack 2302286744, win 64, options [nop,nop,TS val 1587407957 ecr 3248341736], length 0
+1795999289.097262 IP 10.0.0.2.60439 > 10.0.0.1.5013: Flags [.], ack 1387411247, win 2047, options [nop,nop,TS val 3248341788 ecr 1587407957], length 0
+== 3: half-close
+-- the kernel half-closes, rnet sends for one more second
+[   0.001] client: connected in 0.373 ms
+[   0.001] client: sent 1000 bytes, shutdown(SHUT_WR)
+[   1.001] client: read 2000 bytes, then EOF
+[   1.002] client: closed
+[   0.000] server: listening on 5014, mode halfclose 1
+[   1.360] rnet: 10.0.0.2.5014 > 10.0.0.1.59708: LISTEN -> SYN-RECEIVED
+[   1.360] rnet: 10.0.0.2.5014 > 10.0.0.1.59708: SYN-RECEIVED -> ESTABLISHED
+[   1.360] server: accepted 10.0.0.1:59708
+[   1.360] rnet: 10.0.0.2.5014 > 10.0.0.1.59708: ESTABLISHED -> CLOSE-WAIT
+[   1.360] server: EOF after 1000 bytes; still sending for 1 s
+[   2.360] server: sent 2000 bytes, closing
+[   2.360] server: closed
+[   2.360] rnet: 10.0.0.2.5014 > 10.0.0.1.59708: CLOSE-WAIT -> LAST-ACK
+[   2.361] rnet: 10.0.0.2.5014 > 10.0.0.1.59708: LAST-ACK -> CLOSED
+-- the kernel's ss -tino, at each change
+1795999293.973237 FIN-WAIT-2 0      0           10.0.0.1:59708     10.0.0.2:5014
+1795999294.976312 TIME-WAIT 0      0           10.0.0.1:59708     10.0.0.2:5014 timer:(timewait,59sec,0)
+1795999293.963668 IP 10.0.0.1.59708 > 10.0.0.2.5014: Flags [S], seq 3696572174, win 64240, options [mss 1460,sackOK,TS val 1169168321 ecr 0,nop,wscale 10], length 0
+1795999293.963752 IP 10.0.0.2.5014 > 10.0.0.1.59708: Flags [S.], seq 1800887975, ack 3696572175, win 65535, options [mss 1460,sackOK,TS val 3872111839 ecr 1169168321,nop,wscale 7], length 0
+1795999293.963790 IP 10.0.0.1.59708 > 10.0.0.2.5014: Flags [.], ack 1800887976, win 63, options [nop,nop,TS val 1169168321 ecr 3872111839], length 0
+1795999293.963907 IP 10.0.0.1.59708 > 10.0.0.2.5014: Flags [P.], seq 3696572175:3696573175, ack 1800887976, win 63, options [nop,nop,TS val 1169168321 ecr 3872111839], length 1000
+1795999293.963939 IP 10.0.0.1.59708 > 10.0.0.2.5014: Flags [F.], seq 3696573175, ack 1800887976, win 63, options [nop,nop,TS val 1169168321 ecr 3872111839], length 0
+1795999293.964022 IP 10.0.0.2.5014 > 10.0.0.1.59708: Flags [.], ack 3696573176, win 2040, options [nop,nop,TS val 3872111840 ecr 1169168321], length 0
+1795999294.964300 IP 10.0.0.2.5014 > 10.0.0.1.59708: Flags [.], seq 1800887976:1800889424, ack 3696573176, win 2048, options [nop,nop,TS val 3872112840 ecr 1169168321], length 1448
+1795999294.964410 IP 10.0.0.1.59708 > 10.0.0.2.5014: Flags [.], ack 1800889424, win 66, options [nop,nop,TS val 1169169322 ecr 3872112840], length 0
+1795999294.964429 IP 10.0.0.2.5014 > 10.0.0.1.59708: Flags [FP.], seq 1800889424:1800889976, ack 3696573176, win 2048, options [nop,nop,TS val 3872112840 ecr 1169168321], length 552
+1795999294.964437 IP 10.0.0.1.59708 > 10.0.0.2.5014: Flags [.], ack 1800889977, win 69, options [nop,nop,TS val 1169169322 ecr 3872112840], length 0
+-- rnet half-closes, the kernel sends for one more second
+[   0.000] server: listening on 5015, mode halfclose 1
+[   1.265] server: accepted 10.0.0.2:64725
+[   1.265] server: EOF after 1000 bytes; still sending for 1 s
+[   2.265] server: sent 2000 bytes, closing
+[   2.266] server: closed
+[   0.000] rnet: 10.0.0.2.64725 > 10.0.0.1.5015: CLOSED -> SYN-SENT
+[   0.000] rnet: 10.0.0.2.64725 > 10.0.0.1.5015: SYN-SENT -> ESTABLISHED
+[   0.000] client: connected in 0.331 ms
+[   0.000] client: sent 1000 bytes, shutdown (FIN)
+[   0.000] rnet: 10.0.0.2.64725 > 10.0.0.1.5015: ESTABLISHED -> FIN-WAIT-1
+[   0.000] rnet: 10.0.0.2.64725 > 10.0.0.1.5015: FIN-WAIT-1 -> FIN-WAIT-2
+[   1.001] rnet: 10.0.0.2.64725 > 10.0.0.1.5015: FIN-WAIT-2 -> TIME-WAIT
+[   1.001] client: read 2000 bytes, then EOF
+[   1.001] client: closed
+-- the kernel's ss -tino, at each change
+1795999298.362656 CLOSE-WAIT 0      0           10.0.0.1:5015     10.0.0.2:64725
+1795999299.326958 CLOSE-WAIT 10.0.0.1:5015 10.0.0.2:64725 gone
+1795999298.315072 IP 10.0.0.2.64725 > 10.0.0.1.5015: Flags [S], seq 2597221273, win 65535, options [mss 1460,sackOK,TS val 2885274651 ecr 0,nop,wscale 7], length 0
+1795999298.315201 IP 10.0.0.1.5015 > 10.0.0.2.64725: Flags [S.], seq 2304762108, ack 2597221274, win 65160, options [mss 1460,sackOK,TS val 1950690063 ecr 2885274651,nop,wscale 10], length 0
+1795999298.315265 IP 10.0.0.2.64725 > 10.0.0.1.5015: Flags [.], ack 2304762109, win 2048, options [nop,nop,TS val 2885274651 ecr 1950690063], length 0
+1795999298.315343 IP 10.0.0.2.64725 > 10.0.0.1.5015: Flags [FP.], seq 2597221274:2597222274, ack 2304762109, win 2048, options [nop,nop,TS val 2885274651 ecr 1950690063], length 1000
+1795999298.315361 IP 10.0.0.1.5015 > 10.0.0.2.64725: Flags [.], ack 2597222275, win 66, options [nop,nop,TS val 1950690063 ecr 2885274651], length 0
+1795999299.315685 IP 10.0.0.1.5015 > 10.0.0.2.64725: Flags [.], seq 2304762109:2304763557, ack 2597222275, win 66, options [nop,nop,TS val 1950691063 ecr 2885274651], length 1448
+1795999299.315711 IP 10.0.0.1.5015 > 10.0.0.2.64725: Flags [P.], seq 2304763557:2304764109, ack 2597222275, win 66, options [nop,nop,TS val 1950691063 ecr 2885274651], length 552
+1795999299.315847 IP 10.0.0.1.5015 > 10.0.0.2.64725: Flags [F.], seq 2304764109, ack 2597222275, win 66, options [nop,nop,TS val 1950691063 ecr 2885274651], length 0
+1795999299.316134 IP 10.0.0.2.64725 > 10.0.0.1.5015: Flags [.], ack 2304764109, win 2032, options [nop,nop,TS val 2885275652 ecr 1950691063], length 0
+1795999299.316208 IP 10.0.0.2.64725 > 10.0.0.1.5015: Flags [.], ack 2304764110, win 2032, options [nop,nop,TS val 2885275652 ecr 1950691063], length 0
+== 4: simultaneous close (100 ms each way)
+[   0.401] client: connected in 401.055 ms
+[   0.602] client: echo b'hello'
+[   1.102] client: closed
+[   0.000] server: listening on 5016, mode holdecho 0.6
+[   1.661] rnet: 10.0.0.2.5016 > 10.0.0.1.38748: LISTEN -> SYN-RECEIVED
+[   1.862] rnet: 10.0.0.2.5016 > 10.0.0.1.38748: SYN-RECEIVED -> ESTABLISHED
+[   1.862] server: accepted 10.0.0.1:38748
+[   1.862] server: echoed 5 bytes
+[   2.463] server: closed
+[   2.463] rnet: 10.0.0.2.5016 > 10.0.0.1.38748: ESTABLISHED -> FIN-WAIT-1
+[   2.562] rnet: 10.0.0.2.5016 > 10.0.0.1.38748: FIN-WAIT-1 -> CLOSING
+[   2.663] rnet: 10.0.0.2.5016 > 10.0.0.1.38748: CLOSING -> TIME-WAIT
+-- the kernel's ss -tino, at each change
+1795999302.977351 SYN-SENT 0      1           10.0.0.1:38748     10.0.0.2:5016 timer:(on,993ms,0)
+1795999303.378001 ESTAB 0      5           10.0.0.1:38748     10.0.0.2:5016 timer:(on,995ms,0)
+1795999304.079945 FIN-WAIT-1 0      1           10.0.0.1:38748     10.0.0.2:5016 timer:(on,945ms,0)
+1795999304.175262 CLOSING 1      1           10.0.0.1:38748     10.0.0.2:5016 timer:(on,849ms,0)
+1795999304.281531 TIME-WAIT 0      0           10.0.0.1:38748     10.0.0.2:5016 timer:(timewait,59sec,0)
+1795999303.268440 IP 10.0.0.1.38748 > 10.0.0.2.5016: Flags [S], seq 308654701, win 64240, options [mss 1460,sackOK,TS val 3448839547 ecr 0,nop,wscale 10], length 0
+1795999303.268653 IP 10.0.0.2.5016 > 10.0.0.1.38748: Flags [S.], seq 3827192118, ack 308654702, win 65535, options [mss 1460,sackOK,TS val 3255397788 ecr 3448839547,nop,wscale 7], length 0
+1795999303.468795 IP 10.0.0.1.38748 > 10.0.0.2.5016: Flags [.], ack 3827192119, win 63, options [nop,nop,TS val 3448839948 ecr 3255397788], length 0
+1795999303.468964 IP 10.0.0.1.38748 > 10.0.0.2.5016: Flags [P.], seq 308654702:308654707, ack 3827192119, win 63, options [nop,nop,TS val 3448839948 ecr 3255397788], length 5
+1795999303.469044 IP 10.0.0.2.5016 > 10.0.0.1.38748: Flags [P.], seq 3827192119:3827192124, ack 308654707, win 2048, options [nop,nop,TS val 3255397988 ecr 3448839948], length 5
+1795999303.669172 IP 10.0.0.1.38748 > 10.0.0.2.5016: Flags [.], ack 3827192124, win 63, options [nop,nop,TS val 3448840148 ecr 3255397988], length 0
+1795999304.069958 IP 10.0.0.2.5016 > 10.0.0.1.38748: Flags [F.], seq 3827192124, ack 308654707, win 2048, options [nop,nop,TS val 3255398589 ecr 3448840148], length 0
+1795999304.169516 IP 10.0.0.1.38748 > 10.0.0.2.5016: Flags [F.], seq 308654707, ack 3827192124, win 63, options [nop,nop,TS val 3448840649 ecr 3255397988], length 0
+1795999304.169673 IP 10.0.0.2.5016 > 10.0.0.1.38748: Flags [.], ack 308654708, win 2047, options [nop,nop,TS val 3255398689 ecr 3448840649], length 0
+1795999304.270051 IP 10.0.0.1.38748 > 10.0.0.2.5016: Flags [.], ack 3827192125, win 63, options [nop,nop,TS val 3448840749 ecr 3255398589], length 0
+== 5: close with unread data
+-- rnet closes with 1000 bytes unread
+[   0.001] client: connected in 0.547 ms
+[   0.001] client: sent 1000 bytes, reading
+[   0.502] client: ECONNRESET ([Errno 104] Connection reset by peer)
+[   0.502] client: closed
+[   0.000] server: listening on 5017, mode unread 0.5
+[   1.346] server: accepted 10.0.0.1:32914
+[   1.847] server: close() with 1000 unread bytes
+[   1.847] server: closed
+  tcp_abort_on_close             1
+1795999308.476107 IP 10.0.0.1.32914 > 10.0.0.2.5017: Flags [S], seq 1219251638, win 64240, options [mss 1460,sackOK,TS val 1463353123 ecr 0,nop,wscale 10], length 0
+1795999308.476142 IP 10.0.0.2.5017 > 10.0.0.1.32914: Flags [S.], seq 4134951103, ack 1219251639, win 65535, options [mss 1460,sackOK,TS val 1692313949 ecr 1463353123,nop,wscale 7], length 0
+1795999308.476347 IP 10.0.0.1.32914 > 10.0.0.2.5017: Flags [.], ack 4134951104, win 63, options [nop,nop,TS val 1463353124 ecr 1692313949], length 0
+1795999308.476491 IP 10.0.0.1.32914 > 10.0.0.2.5017: Flags [P.], seq 1219251639:1219252639, ack 4134951104, win 63, options [nop,nop,TS val 1463353124 ecr 1692313949], length 1000
+1795999308.476563 IP 10.0.0.2.5017 > 10.0.0.1.32914: Flags [.], ack 1219252639, win 2040, options [nop,nop,TS val 1692313950 ecr 1463353124], length 0
+1795999308.977284 IP 10.0.0.2.5017 > 10.0.0.1.32914: Flags [R.], seq 4134951104, ack 1219252639, win 0, length 0
+-- the kernel closes with 1000 bytes unread
+[   0.000] server: listening on 5018, mode unread 0.5
+[   1.269] server: accepted 10.0.0.2:64931
+[   1.769] server: close() with unread data in the receive queue
+[   1.769] server: closed
+[   0.000] client: connected in 0.154 ms
+[   0.000] client: sent 1000 bytes, reading
+[   0.501] client: ECONNRESET (reset by peer)
+[   0.501] client: closed
+TcpEstabResets                  1                  0.0
+TcpOutRsts                      1                  0.0
+TcpExtTCPAbortOnClose           1                  0.0
+1795999311.342003 IP 10.0.0.2.64931 > 10.0.0.1.5018: Flags [S], seq 2574706115, win 65535, options [mss 1460,sackOK,TS val 4230761401 ecr 0,nop,wscale 7], length 0
+1795999311.342044 IP 10.0.0.1.5018 > 10.0.0.2.64931: Flags [S.], seq 2820349831, ack 2574706116, win 65160, options [mss 1460,sackOK,TS val 559973715 ecr 4230761401,nop,wscale 10], length 0
+1795999311.342103 IP 10.0.0.2.64931 > 10.0.0.1.5018: Flags [.], ack 2820349832, win 2048, options [nop,nop,TS val 4230761401 ecr 559973715], length 0
+1795999311.342184 IP 10.0.0.2.64931 > 10.0.0.1.5018: Flags [P.], seq 2574706116:2574707116, ack 2820349832, win 2048, options [nop,nop,TS val 4230761401 ecr 559973715], length 1000
+1795999311.342199 IP 10.0.0.1.5018 > 10.0.0.2.64931: Flags [.], ack 2574707116, win 66, options [nop,nop,TS val 559973716 ecr 4230761401], length 0
+1795999311.842760 IP 10.0.0.1.5018 > 10.0.0.2.64931: Flags [R.], seq 2820349832, ack 2574707116, win 66, options [nop,nop,TS val 559974216 ecr 4230761401], length 0
+-- rnet closes with 1000 bytes unread, --tcp close_rst=off
+[   0.001] client: connected in 0.369 ms
+[   0.001] client: sent 1000 bytes, reading
+[   0.502] client: recv returned b''
+[   0.502] client: closed
+1795999314.243588 IP 10.0.0.1.48820 > 10.0.0.2.5019: Flags [S], seq 1107488228, win 64240, options [mss 1460,sackOK,TS val 778066467 ecr 0,nop,wscale 10], length 0
+1795999314.243623 IP 10.0.0.2.5019 > 10.0.0.1.48820: Flags [S.], seq 3376098948, ack 1107488229, win 65535, options [mss 1460,sackOK,TS val 3425030619 ecr 778066467,nop,wscale 7], length 0
+1795999314.243659 IP 10.0.0.1.48820 > 10.0.0.2.5019: Flags [.], ack 3376098949, win 63, options [nop,nop,TS val 778066467 ecr 3425030619], length 0
+1795999314.243803 IP 10.0.0.1.48820 > 10.0.0.2.5019: Flags [P.], seq 1107488229:1107489229, ack 3376098949, win 63, options [nop,nop,TS val 778066467 ecr 3425030619], length 1000
+1795999314.243864 IP 10.0.0.2.5019 > 10.0.0.1.48820: Flags [.], ack 1107489229, win 2040, options [nop,nop,TS val 3425030620 ecr 778066467], length 0
+1795999314.744566 IP 10.0.0.2.5019 > 10.0.0.1.48820: Flags [F.], seq 3376098949, ack 1107489229, win 2048, options [nop,nop,TS val 3425031120 ecr 778066467], length 0
+== 6: data after close: rnet reads for 0.2 s, closes, data still comes
+[   0.001] client: connected in 0.400 ms
+[   0.208] client: EPIPE ([Errno 32] Broken pipe)
+[   0.208] client: closed
+[   0.000] server: listening on 5020, mode closeafter 0.2
+[   1.346] server: accepted 10.0.0.1:43868
+[   1.547] server: read 19655152 bytes, closing
+[   1.547] server: closed
+  tcp_abort_on_data              1
+TcpEstabResets                  1                  0.0
+1795999317.345638 IP 10.0.0.2.5020 > 10.0.0.1.43868: Flags [R], seq 1106968888, win 0, length 0
+1795999317.345642 IP 10.0.0.2.5020 > 10.0.0.1.43868: Flags [R], seq 1106968888, win 0, length 0
+1795999317.345646 IP 10.0.0.2.5020 > 10.0.0.1.43868: Flags [R], seq 1106968888, win 0, length 0
+1795999317.345650 IP 10.0.0.2.5020 > 10.0.0.1.43868: Flags [R], seq 1106968888, win 0, length 0
+1795999317.345654 IP 10.0.0.2.5020 > 10.0.0.1.43868: Flags [R], seq 1106968888, win 0, length 0
+1795999317.345658 IP 10.0.0.2.5020 > 10.0.0.1.43868: Flags [R], seq 1106968888, win 0, length 0
+== 7: rnet aborts (SO_LINGER {1, 0})
+[   0.000] server: listening on 5021, mode sink
+[   1.266] server: accepted 10.0.0.2:54649
+[   1.467] server: ECONNRESET ([Errno 104] Connection reset by peer)
+[   1.467] server: closed
+[   0.001] client: connected in 0.655 ms
+[   0.202] client: abort (SO_LINGER {1, 0} and close)
+[   0.202] client: closed
+1795999319.790479 IP 10.0.0.2.54649 > 10.0.0.1.5021: Flags [S], seq 3539329488, win 65535, options [mss 1460,sackOK,TS val 2962046818 ecr 0,nop,wscale 7], length 0
+1795999319.790522 IP 10.0.0.1.5021 > 10.0.0.2.54649: Flags [S.], seq 2274121446, ack 3539329489, win 65160, options [mss 1460,sackOK,TS val 3776291104 ecr 2962046818,nop,wscale 10], length 0
+1795999319.791243 IP 10.0.0.2.54649 > 10.0.0.1.5021: Flags [.], ack 2274121447, win 2048, options [nop,nop,TS val 2962046818 ecr 3776291104], length 0
+1795999319.791518 IP 10.0.0.2.54649 > 10.0.0.1.5021: Flags [P.], seq 3539329489:3539330489, ack 2274121447, win 2048, options [nop,nop,TS val 2962046819 ecr 3776291104], length 1000
+1795999319.791545 IP 10.0.0.1.5021 > 10.0.0.2.54649: Flags [.], ack 3539330489, win 66, options [nop,nop,TS val 3776291105 ecr 2962046819], length 0
+1795999319.991943 IP 10.0.0.2.54649 > 10.0.0.1.5021: Flags [R.], seq 3539330489, ack 2274121447, win 0, length 0
+== 8: rnet's last ACK is lost; the kernel sends its FIN again
+-- rnet with TIME-WAIT
+counter packets 1
+[   0.000] rnet: 10.0.0.2.53999 > 10.0.0.1.5022: CLOSED -> SYN-SENT
+[   0.003] rnet: 10.0.0.2.53999 > 10.0.0.1.5022: SYN-SENT -> ESTABLISHED
+[   1.004] rnet: 10.0.0.2.53999 > 10.0.0.1.5022: ESTABLISHED -> FIN-WAIT-1
+[   1.006] rnet: 10.0.0.2.53999 > 10.0.0.1.5022: FIN-WAIT-1 -> FIN-WAIT-2
+[   1.006] rnet: 10.0.0.2.53999 > 10.0.0.1.5022: FIN-WAIT-2 -> TIME-WAIT
+-- the kernel's ss -tino, at each change
+1795999322.401974 ESTAB  0      0           10.0.0.1:5022     10.0.0.2:53999
+1795999323.366055 LAST-ACK 0      1           10.0.0.1:5022     10.0.0.2:53999 timer:(on,196ms,0)
+1795999323.578571 LAST-ACK 10.0.0.1:5022 10.0.0.2:53999 gone
+1795999322.354766 IP 10.0.0.2.53999 > 10.0.0.1.5022: Flags [.], ack 2151071314, win 2047, options [nop,nop,TS val 3247954783 ecr 2398974680], length 0
+1795999323.355279 IP 10.0.0.2.53999 > 10.0.0.1.5022: Flags [F.], seq 740899258, ack 2151071314, win 2047, options [nop,nop,TS val 3247955784 ecr 2398974680], length 0
+1795999323.355473 IP 10.0.0.1.5022 > 10.0.0.2.53999: Flags [F.], seq 2151071314, ack 740899259, win 64, options [nop,nop,TS val 2398975681 ecr 3247955784], length 0
+1795999323.357331 IP 10.0.0.2.53999 > 10.0.0.1.5022: Flags [.], ack 2151071315, win 2047, options [nop,nop,TS val 3247955786 ecr 2398975681], length 0
+1795999323.565195 IP 10.0.0.1.5022 > 10.0.0.2.53999: Flags [F.], seq 2151071314, ack 740899259, win 64, options [nop,nop,TS val 2398975891 ecr 3247955784], length 0
+1795999323.566270 IP 10.0.0.2.53999 > 10.0.0.1.5022: Flags [.], ack 2151071315, win 2047, options [nop,nop,TS val 3247955995 ecr 2398975681], length 0
+-- rnet --tcp time_wait=0
+counter packets 1
+[   0.000] rnet: 10.0.0.2.58942 > 10.0.0.1.5022: CLOSED -> SYN-SENT
+[   0.000] rnet: 10.0.0.2.58942 > 10.0.0.1.5022: SYN-SENT -> ESTABLISHED
+[   1.003] rnet: 10.0.0.2.58942 > 10.0.0.1.5022: ESTABLISHED -> FIN-WAIT-1
+[   1.004] rnet: 10.0.0.2.58942 > 10.0.0.1.5022: FIN-WAIT-1 -> FIN-WAIT-2
+[   1.004] rnet: 10.0.0.2.58942 > 10.0.0.1.5022: FIN-WAIT-2 -> TIME-WAIT
+[   1.004] rnet: 10.0.0.2.58942 > 10.0.0.1.5022: TIME-WAIT -> CLOSED
+  tcp_no_socket                  1
+  tcp_rst_tx                     1
+-- the kernel's ss -tino, at each change
+1795999327.320727 ESTAB  0      0           10.0.0.1:5022     10.0.0.2:58942
+1795999328.284604 LAST-ACK 0      1           10.0.0.1:5022     10.0.0.2:58942 timer:(on,196ms,0)
+1795999328.485965 LAST-ACK 10.0.0.1:5022 10.0.0.2:58942 gone
+1795999327.273273 IP 10.0.0.2.58942 > 10.0.0.1.5022: Flags [.], ack 225569915, win 2047, options [nop,nop,TS val 2311380854 ecr 2789103222], length 0
+1795999328.274293 IP 10.0.0.2.58942 > 10.0.0.1.5022: Flags [F.], seq 73835402, ack 225569915, win 2047, options [nop,nop,TS val 2311381855 ecr 2789103222], length 0
+1795999328.274495 IP 10.0.0.1.5022 > 10.0.0.2.58942: Flags [F.], seq 225569915, ack 73835403, win 64, options [nop,nop,TS val 2789104224 ecr 2311381855], length 0
+1795999328.274606 IP 10.0.0.2.58942 > 10.0.0.1.5022: Flags [.], ack 225569916, win 2047, options [nop,nop,TS val 2311381855 ecr 2789104224], length 0
+1795999328.477307 IP 10.0.0.1.5022 > 10.0.0.2.58942: Flags [F.], seq 225569915, ack 73835403, win 64, options [nop,nop,TS val 2789104427 ecr 2311381855], length 0
+1795999328.477459 IP 10.0.0.2.58942 > 10.0.0.1.5022: Flags [R], seq 73835403, win 0, length 0
+== 9: a new SYN while rnet holds TIME-WAIT: curl from port 50000, twice
+-- rnet --tcp tw_reuse=on
+curl 1: connect 0.000459 s, total 0.000720 s
+curl 2: connect 0.000254 s, total 0.000482 s
+  tcp_tw_reused                  1
+1795999332.207245 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [.], ack 1099485462, win 2047, options [nop,nop,TS val 596321573 ecr 1235645274], length 0
+1795999332.722577 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [S], seq 1107545456, win 64240, options [mss 1460,sackOK,TS val 1235645789 ecr 0,nop,wscale 10], length 0
+1795999332.722626 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [S.], seq 1556180129, ack 1107545457, win 65535, options [mss 1460,sackOK,TS val 596322088 ecr 1235645789,nop,wscale 7], length 0
+1795999332.722655 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [.], ack 1556180130, win 63, options [nop,nop,TS val 1235645789 ecr 596322088], length 0
+1795999332.722947 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [.], ack 1107545534, win 2047, options [nop,nop,TS val 596322088 ecr 1235645789], length 0
+-- rnet --tcp tw_reuse=off
+curl 1: connect 0.000345 s, total 0.000558 s
+curl 2: connect 0.002929 s, total 0.003123 s
+  tcp_rst_rx                     1
+1795999338.246362 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [.], ack 1193847850, win 2047, options [nop,nop,TS val 3567735519 ecr 1235651313], length 0
+1795999338.761456 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [S], seq 1201903099, win 64240, options [mss 1460,sackOK,TS val 1235651828 ecr 0,nop,wscale 10], length 0
+1795999338.761496 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [.], ack 1193847850, win 2047, options [nop,nop,TS val 3567736034 ecr 1235651313], length 0
+1795999338.761522 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [R], seq 1193847850, win 0, length 0
+1795999338.764168 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [S], seq 1201903099, win 64240, options [mss 1460,sackOK,TS val 1235651831 ecr 0,nop,wscale 10], length 0
+1795999338.764202 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [S.], seq 614499752, ack 1201903100, win 65535, options [mss 1460,sackOK,TS val 3567736037 ecr 1235651831,nop,wscale 7], length 0
+1795999338.764238 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [.], ack 614499753, win 63, options [nop,nop,TS val 1235651831 ecr 3567736037], length 0
+1795999338.764465 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [.], ack 1201903177, win 2047, options [nop,nop,TS val 3567736037 ecr 1235651831], length 0
+== 10: port reuse
+-- the kernel closes first, twice from port 50001 (nc -N)
+   ss -tano state time-wait sport = :50001
+0      0           10.0.0.1:50001     10.0.0.2:5023 timer:(timewait,59sec,0)
+nc: bind failed: Address already in use
+nc exit status 1
+   ss -tano state time-wait sport = :50001
+0      0           10.0.0.1:50001     10.0.0.2:5023 timer:(timewait,59sec,0)
+-- rnet closes first, twice from port 50002 (rnc -p 50002 -n 2)
+rnc: connected to 10.0.0.1:5024
+rnc: connect 10.0.0.1:5024: port in use
+rnc exit status 1
+== 11: rnet's TIME-WAIT runs its 60 s
+[   0.000] rnet: 10.0.0.2.59743 > 10.0.0.1.5025: CLOSED -> SYN-SENT
+[   0.000] rnet: 10.0.0.2.59743 > 10.0.0.1.5025: SYN-SENT -> ESTABLISHED
+[   0.201] client: closed
+[   0.201] rnet: 10.0.0.2.59743 > 10.0.0.1.5025: ESTABLISHED -> FIN-WAIT-1
+[   0.201] rnet: 10.0.0.2.59743 > 10.0.0.1.5025: FIN-WAIT-1 -> FIN-WAIT-2
+[   0.201] rnet: 10.0.0.2.59743 > 10.0.0.1.5025: FIN-WAIT-2 -> TIME-WAIT
+[  60.257] rnet: 10.0.0.2.59743 > 10.0.0.1.5025: TIME-WAIT -> CLOSED
+== ch10-close: exit 0 after 126 s

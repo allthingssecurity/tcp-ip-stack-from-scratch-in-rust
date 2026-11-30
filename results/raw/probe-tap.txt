@@ -1,0 +1,35 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 11:40 UTC
+fmt clean (max_width 80)
+clippy clean
+== before attach
+3: tap0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc fq_codel state DOWN mode DEFAULT group default qlen 1000
+    link/ether 06:08:c4:d7:81:df brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 68 maxmtu 65521 
+    tun type tap pi off vnet_hdr off persist on user user addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+== while attached
+3: tap0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+== ping -c 3 10.0.0.2
+PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
+
+--- 10.0.0.2 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2035ms
+
+== tap-read output
+attached to tap0
+  90 bytes 06:08:c4:d7:81:df > 33:33:00:00:00:16 type 0x86dd
+     33 33 00 00 00 16 06 08 c4 d7 81 df 86 dd 60 00 00 00 00 24 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ff 02 00 00
+  90 bytes 4a:2a:d2:ab:79:f9 > 33:33:00:00:00:16 type 0x86dd
+     33 33 00 00 00 16 4a 2a d2 ab 79 f9 86 dd 60 00 00 00 00 24 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ff 02 00 00
+  86 bytes 4a:2a:d2:ab:79:f9 > 33:33:ff:d7:81:df type 0x86dd
+     33 33 ff d7 81 df 4a 2a d2 ab 79 f9 86 dd 60 00 00 00 00 20 3a ff 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ff 02 00 00
+  42 bytes 4a:2a:d2:ab:79:f9 > ff:ff:ff:ff:ff:ff type 0x0806  ARP op 1: who has 10.0.0.2? tell 10.0.0.1
+     ff ff ff ff ff ff 4a 2a d2 ab 79 f9 08 06 00 01 08 00 06 04 00 01 4a 2a d2 ab 79 f9 0a 00 00 01 00 00 00 00 00 00 0a 00 00 02
+  90 bytes 4a:2a:d2:ab:79:f9 > 33:33:00:00:00:16 type 0x86dd
+     33 33 00 00 00 16 4a 2a d2 ab 79 f9 86 dd 60 00 00 00 00 24 00 01 fe 80 00 00 00 00 00 00 04 08 c4 ff fe d7 81 df ff 02 00 00
+  70 bytes 4a:2a:d2:ab:79:f9 > 33:33:00:00:00:02 type 0x86dd
+     33 33 00 00 00 02 4a 2a d2 ab 79 f9 86 dd 60 00 00 00 00 10 3a ff fe 80 00 00 00 00 00 00 04 08 c4 ff fe d7 81 df ff 02 00 00
+  42 bytes 4a:2a:d2:ab:79:f9 > ff:ff:ff:ff:ff:ff type 0x0806  ARP op 1: who has 10.0.0.2? tell 10.0.0.1
+     ff ff ff ff ff ff 4a 2a d2 ab 79 f9 08 06 00 01 08 00 06 04 00 01 4a 2a d2 ab 79 f9 0a 00 00 01 00 00 00 00 00 00 0a 00 00 02
+  90 bytes 4a:2a:d2:ab:79:f9 > 33:33:00:00:00:16 type 0x86dd
+     33 33 00 00 00 16 4a 2a d2 ab 79 f9 86 dd 60 00 00 00 00 24 00 01 fe 80 00 00 00 00 00 00 04 08 c4 ff fe d7 81 df ff 02 00 00
+== ip neigh show dev tap0
+10.0.0.2 FAILED 

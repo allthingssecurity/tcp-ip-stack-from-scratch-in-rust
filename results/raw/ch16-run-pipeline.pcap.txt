@@ -1,0 +1,15 @@
+1796018828.312251 IP 10.0.0.1.43156 > 10.0.0.2.80: Flags [S], seq 2805778394, win 64240, options [mss 1460,sackOK,TS val 3154073198 ecr 0,nop,wscale 10], length 0
+1796018828.312391 IP 10.0.0.2.80 > 10.0.0.1.43156: Flags [S.], seq 192475340, ack 2805778395, win 65535, options [mss 1460,sackOK,TS val 1000088597 ecr 3154073198,nop,wscale 7], length 0
+1796018828.312436 IP 10.0.0.1.43156 > 10.0.0.2.80: Flags [.], ack 192475341, win 63, options [nop,nop,TS val 3154073199 ecr 1000088597], length 0
+1796018828.312701 IP 10.0.0.1.43156 > 10.0.0.2.80: Flags [P.], seq 2805778395:2805778588, ack 192475341, win 63, options [nop,nop,TS val 3154073199 ecr 1000088597], length 193: HTTP: GET /small.txt HTTP/1.1
+1796018828.312728 IP 10.0.0.1.43156 > 10.0.0.2.80: Flags [F.], seq 2805778588, ack 192475341, win 63, options [nop,nop,TS val 3154073199 ecr 1000088597], length 0
+1796018828.312823 IP 10.0.0.2.80 > 10.0.0.1.43156: Flags [.], ack 2805778589, win 2046, options [nop,nop,TS val 1000088597 ecr 3154073199], length 0
+1796018828.312859 IP 10.0.0.2.60783 > 10.0.0.1.6379: Flags [S], seq 2903423570, win 65535, options [mss 1460,sackOK,TS val 2232828048 ecr 0,nop,wscale 7], length 0
+1796018828.312886 IP 10.0.0.1.6379 > 10.0.0.2.60783: Flags [S.], seq 2860379523, ack 2903423571, win 65160, options [mss 1460,sackOK,TS val 3757139931 ecr 2232828048,nop,wscale 10], length 0
+1796018828.312938 IP 10.0.0.2.60783 > 10.0.0.1.6379: Flags [.], ack 2860379524, win 2048, options [nop,nop,TS val 2232828048 ecr 3757139931], length 0
+1796018828.312970 IP 10.0.0.2.60783 > 10.0.0.1.6379: Flags [P.], seq 2903423571:2903423621, ack 2860379524, win 2048, options [nop,nop,TS val 2232828048 ecr 3757139931], length 50: RESP "GET" "greeting" "GET" "nope"
+1796018828.312983 IP 10.0.0.1.6379 > 10.0.0.2.60783: Flags [.], ack 2903423621, win 64, options [nop,nop,TS val 3757139931 ecr 2232828048], length 0
+1796018828.313231 IP 10.0.0.1.6379 > 10.0.0.2.60783: Flags [P.], seq 2860379524:2860379540, ack 2903423621, win 64, options [nop,nop,TS val 3757139932 ecr 2232828048], length 16: RESP "hello" null
+1796018828.313327 IP 10.0.0.2.80 > 10.0.0.1.43156: Flags [FP.], seq 192475341:192476158, ack 2805778589, win 2046, options [nop,nop,TS val 1000088598 ecr 3154073199], length 817: HTTP: HTTP/1.1 200 OK
+1796018828.313353 IP 10.0.0.1.43156 > 10.0.0.2.80: Flags [.], ack 192476159, win 66, options [nop,nop,TS val 3154073200 ecr 1000088598], length 0
+1796018828.313443 IP 10.0.0.2.60783 > 10.0.0.1.6379: Flags [.], ack 2860379540, win 2047, options [nop,nop,TS val 2232828049 ecr 3757139932], length 0

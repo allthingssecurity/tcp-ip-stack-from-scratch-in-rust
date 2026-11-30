@@ -1,0 +1,12 @@
+# The XDP program is built for the eBPF target, which ships without a
+# precompiled `core`: cargo builds it from source (-Z build-std), which
+# needs either a nightly toolchain or RUSTC_BOOTSTRAP=1 (see build.sh).
+[build]
+target = "bpfel-unknown-none"
+target-dir = "../target-ebpf"
+
+[unstable]
+build-std = ["core"]
+
+[target.bpfel-unknown-none]
+rustflags = ["-C", "debuginfo=2", "-C", "link-arg=--btf"]

@@ -1,0 +1,264 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 00:40 UTC
+== 1: three connections from port 50000 to nginx, 1 s apart
+-- ISN: clock 
+rnc: connected to 10.0.0.1:80
+rnc: received 857 bytes in 0.001 s
+rnc: connected to 10.0.0.1:80
+rnc: received 857 bytes in 0.001 s
+rnc: connected to 10.0.0.1:80
+rnc: received 857 bytes in 0.001 s
+-- ss -tan state time-wait (the kernel's side)
+Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+0      0           10.0.0.1:80       10.0.0.2:50000       
+1795999017.734109 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [S], seq 1758419684, win 65535, options [mss 1460], length 0
+1795999017.734164 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [S.], seq 434186980, ack 1758419685, win 64240, options [mss 1460], length 0
+1795999017.734743 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 434186981, win 65535, length 0
+1795999017.734796 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [P.], seq 1758419685:1758419703, ack 434186981, win 65535, length 18: HTTP: GET / HTTP/1.0
+1795999017.734809 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1758419703, win 64222, length 0
+1795999017.735196 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [FP.], seq 434186981:434187838, ack 1758419703, win 64222, length 857: HTTP: HTTP/1.1 200 OK
+1795999017.735297 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 434187839, win 64678, length 0
+1795999017.735347 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [F.], seq 1758419703, ack 434187839, win 65535, length 0
+1795999017.735364 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1758419704, win 64222, length 0
+1795999018.736564 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [S], seq 1758670307, win 65535, options [mss 1460], length 0
+1795999018.736625 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [S.], seq 434253376, ack 1758670308, win 64240, options [mss 1460], length 0
+1795999018.736686 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 434253377, win 65535, length 0
+1795999018.736724 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [P.], seq 1758670308:1758670326, ack 434253377, win 65535, length 18: HTTP: GET / HTTP/1.0
+1795999018.736745 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1758670326, win 64222, length 0
+1795999018.737061 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [FP.], seq 434253377:434254234, ack 1758670326, win 64222, length 857: HTTP: HTTP/1.1 200 OK
+1795999018.737200 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 434254235, win 64678, length 0
+1795999018.737251 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [F.], seq 1758670326, ack 434254235, win 65535, length 0
+1795999018.737273 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1758670327, win 64222, length 0
+1795999019.738466 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [S], seq 1758920781, win 65535, options [mss 1460], length 0
+1795999019.738526 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [S.], seq 434319772, ack 1758920782, win 64240, options [mss 1460], length 0
+1795999019.738590 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 434319773, win 65535, length 0
+1795999019.738630 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [P.], seq 1758920782:1758920800, ack 434319773, win 65535, length 18: HTTP: GET / HTTP/1.0
+1795999019.738649 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1758920800, win 64222, length 0
+1795999019.738858 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [FP.], seq 434319773:434320630, ack 1758920800, win 64222, length 857: HTTP: HTTP/1.1 200 OK
+1795999019.738969 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 434320631, win 64678, length 0
+1795999019.738993 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [F.], seq 1758920800, ack 434320631, win 65535, length 0
+1795999019.739005 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1758920801, win 64222, length 0
+-- ISN: fixed --tcp isn=1000
+rnc: connected to 10.0.0.1:80
+rnc: received 857 bytes in 1.002 s
+rnc: connected to 10.0.0.1:80
+rnc: received 857 bytes in 1.002 s
+rnc: connected to 10.0.0.1:80
+rnc: received 857 bytes in 1.002 s
+-- ss -tan state time-wait (the kernel's side)
+Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+0      0           10.0.0.1:80       10.0.0.2:50000       
+1795999082.787005 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [S], seq 1000, win 65535, options [mss 1460], length 0
+1795999082.787060 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1758920801, win 64222, length 0
+1795999082.787080 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [R], seq 1758920801, win 0, length 0
+1795999083.788302 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [S], seq 1000, win 65535, options [mss 1460], length 0
+1795999083.788390 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [S.], seq 1466284273, ack 1001, win 64240, options [mss 1460], length 0
+1795999083.788474 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 1466284274, win 65535, length 0
+1795999083.788530 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [P.], seq 1001:1019, ack 1466284274, win 65535, length 18: HTTP: GET / HTTP/1.0
+1795999083.788546 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1019, win 64222, length 0
+1795999083.788930 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [FP.], seq 1466284274:1466285131, ack 1019, win 64222, length 857: HTTP: HTTP/1.1 200 OK
+1795999083.789063 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 1466285132, win 64678, length 0
+1795999083.789106 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [F.], seq 1019, ack 1466285132, win 65535, length 0
+1795999083.789130 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1020, win 64222, length 0
+1795999084.790404 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [S], seq 1000, win 65535, options [mss 1460], length 0
+1795999084.790467 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1020, win 64222, length 0
+1795999084.790504 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [R], seq 1020, win 0, length 0
+1795999085.791775 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [S], seq 1000, win 65535, options [mss 1460], length 0
+1795999085.791852 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [S.], seq 1497588414, ack 1001, win 64240, options [mss 1460], length 0
+1795999085.791932 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 1497588415, win 65535, length 0
+1795999085.791986 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [P.], seq 1001:1019, ack 1497588415, win 65535, length 18: HTTP: GET / HTTP/1.0
+1795999085.792014 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1019, win 64222, length 0
+1795999085.792337 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [FP.], seq 1497588415:1497589272, ack 1019, win 64222, length 857: HTTP: HTTP/1.1 200 OK
+1795999085.792441 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 1497589273, win 64678, length 0
+1795999085.792485 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [F.], seq 1019, ack 1497589273, win 65535, length 0
+1795999085.792509 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1020, win 64222, length 0
+1795999086.793740 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [S], seq 1000, win 65535, options [mss 1460], length 0
+1795999086.793803 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1020, win 64222, length 0
+1795999086.793841 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [R], seq 1020, win 0, length 0
+1795999087.795063 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [S], seq 1000, win 65535, options [mss 1460], length 0
+1795999087.795141 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [S.], seq 1528889803, ack 1001, win 64240, options [mss 1460], length 0
+1795999087.795245 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 1528889804, win 65535, length 0
+1795999087.795307 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [P.], seq 1001:1019, ack 1528889804, win 65535, length 18: HTTP: GET / HTTP/1.0
+1795999087.795332 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1019, win 64222, length 0
+1795999087.795608 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [FP.], seq 1528889804:1528890661, ack 1019, win 64222, length 857: HTTP: HTTP/1.1 200 OK
+1795999087.795727 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [.], ack 1528890662, win 64678, length 0
+1795999087.795765 IP 10.0.0.2.50000 > 10.0.0.1.80: Flags [F.], seq 1019, ack 1528890662, win 65535, length 0
+1795999087.795787 IP 10.0.0.1.80 > 10.0.0.2.50000: Flags [.], ack 1020, win 64222, length 0
+== 2: wraparound (recho -t --tcp isn=4294966296)
+-- nc sends 1000000 random bytes and reads them back
+1000000 bytes back; cmp: 
+5f10a8912672c186935416ef844beb23  -
+5f10a8912672c186935416ef844beb23  -
+-- rnet's segments around 2^32
+1795999151.448941 IP 10.0.0.2.7 > 10.0.0.1.46136: Flags [.], ack 147975453, win 53855, length 0
+1795999151.448959 IP 10.0.0.2.7 > 10.0.0.1.46136: Flags [.], ack 147978373, win 50935, length 0
+1795999151.449100 IP 10.0.0.2.7 > 10.0.0.1.46136: Flags [.], seq 4294966297:461, ack 147978373, win 65535, length 1460
+1795999151.449126 IP 10.0.0.2.7 > 10.0.0.1.46136: Flags [.], seq 461:1921, ack 147978373, win 65535, length 1460
+1795999151.449137 IP 10.0.0.2.7 > 10.0.0.1.46136: Flags [.], seq 1921:3381, ack 147978373, win 65535, length 1460
+-- the kernel's ACKs around it
+1795999151.449033 IP 10.0.0.1.46136 > 10.0.0.2.7: Flags [.], seq 148006113:148007573, ack 4294966297, win 64240, length 1460
+1795999151.449119 IP 10.0.0.1.46136 > 10.0.0.2.7: Flags [.], ack 461, win 65535, length 0
+1795999151.449132 IP 10.0.0.1.46136 > 10.0.0.2.7: Flags [.], ack 1921, win 65535, length 0
+1795999151.449142 IP 10.0.0.1.46136 > 10.0.0.2.7: Flags [.], ack 3381, win 65535, length 0
+== 3: blind guesses against the kernel (rblind)
+rblind: connected, echo works
+rblind: RST, SEQ = RCV.NXT + 1000 x1: 1 segment(s) back
+rblind: RST, SEQ = RCV.NXT + 10^9 (outside the window) x1: 0 segment(s) back
+rblind: SYN, SEQ = RCV.NXT + 5 x1: 1 segment(s) back
+rblind: data, SEQ = RCV.NXT, ACK = SND.UNA - 2^20 x1: 1 segment(s) back
+rblind: RST, SEQ = RCV.NXT + 1000, burst x20: 1 segment(s) back
+rblind: RST, SEQ = RCV.NXT + 1000, slower x20: 4 segment(s) back
+rblind: RST, SEQ = RCV.NXT (exact) x1: 0 segment(s) back
+rblind: connection: connection reset by peer
+-- nstat (kernel counters that moved)
+TcpOutRsts                      1                  0.0
+TcpExtTCPChallengeACK           8                  0.0
+TcpExtTCPSYNChallenge           1                  0.0
+TcpExtTCPACKSkippedChallenge    35                 0.0
+[   0.000] server: listening on 5007, mode echo
+[   1.469] server: accepted 10.0.0.2:54000
+[   7.182] server: ECONNRESET ([Errno 104] Connection reset by peer)
+[   7.182] server: closed
+1795999159.522037 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [S], seq 1675696951, win 65535, options [mss 1460], length 0
+1795999159.522086 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [S.], seq 1227381154, ack 1675696952, win 64240, options [mss 1460], length 0
+1795999159.522143 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [.], ack 1227381155, win 65535, length 0
+1795999159.522219 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [P.], seq 1675696952:1675696958, ack 1227381155, win 65535, length 6
+1795999159.522238 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [.], ack 1675696958, win 64234, length 0
+1795999159.522455 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [P.], seq 1227381155:1227381161, ack 1675696958, win 64234, length 6
+1795999159.523250 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999159.523274 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [.], ack 1675696958, win 64234, length 0
+1795999159.523282 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [.], ack 1227381161, win 65535, length 0
+1795999160.124081 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 2749438782, win 512, length 0
+1795999160.725039 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [S], seq 1675696963, win 512, length 0
+1795999160.725090 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [.], ack 1675696958, win 64234, length 0
+1795999161.325926 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [P.], seq 1675696958:1675696967, ack 1226332585, win 512, length 9
+1795999161.325968 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [.], ack 1675696958, win 64234, length 0
+1795999161.926782 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999161.926843 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [.], ack 1675696958, win 64234, length 0
+1795999161.937112 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999161.947691 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999161.958058 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999161.968448 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999161.978839 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999161.989302 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999161.999684 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.010091 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.020464 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.030833 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.041225 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.051766 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.062170 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.072548 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.082958 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.093366 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.103738 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.114197 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.124590 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.725277 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.725314 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [.], ack 1675696958, win 64234, length 0
+1795999162.825647 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999162.926103 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999163.026559 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999163.126972 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999163.227506 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999163.227559 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [.], ack 1675696958, win 64234, length 0
+1795999163.327885 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999163.428389 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999163.528764 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999163.629326 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999163.729879 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999163.729952 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [.], ack 1675696958, win 64234, length 0
+1795999163.830414 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999163.930872 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999164.031308 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999164.131742 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999164.232187 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999164.232229 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [.], ack 1675696958, win 64234, length 0
+1795999164.332545 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999164.432994 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999164.533568 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999164.634110 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675697958, win 512, length 0
+1795999165.235100 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [R], seq 1675696958, win 512, length 0
+1795999165.836038 IP 10.0.0.2.54000 > 10.0.0.1.5007: Flags [P.], seq 1675696958:1675696971, ack 1227381161, win 65535, length 13
+1795999165.836088 IP 10.0.0.1.5007 > 10.0.0.2.54000: Flags [R], seq 1227381161, win 0, length 0
+== 4: blind guesses against rnet (hping3 from the kernel's side)
+-- recho -t --tcp rfc5961=on
+nc's port: 54590, rnet's RCV.NXT: 3231539838
+-- 1 RST at RCV.NXT + 1000
+1 packets transmitted, 1 packets received, 0% packet loss
+-- 1 SYN at RCV.NXT + 5
+1 packets transmitted, 1 packets received, 0% packet loss
+-- 30 RSTs at RCV.NXT + 1000, 10 ms apart
+30 packets transmitted, 8 packets received, 74% packet loss
+-- 1 RST at RCV.NXT
+1 packets transmitted, 0 packets received, 100% packet loss
+-- nc's output
+hello
+counters:
+  tcp_rx                        38
+  tcp_tx                        13
+  tcp_rst_rx                    32
+  tcp_rst_tx                     1
+  tcp_passive_opens              1
+  tcp_challenge_acks            10
+  tcp_challenge_acks_suppressed      22
+-- capture (from nc's hello on, the 30-RST burst shortened)
+1795999168.396518 IP 10.0.0.1.54590 > 10.0.0.2.7: Flags [P.], seq 3231539832:3231539838, ack 835710208, win 64240, length 6
+1795999168.396568 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [P.], seq 835710208:835710214, ack 3231539838, win 65535, length 6
+1795999168.396589 IP 10.0.0.1.54590 > 10.0.0.2.7: Flags [.], ack 835710214, win 64234, length 0
+1795999169.435528 IP 10.0.0.1.54590 > 10.0.0.2.7: Flags [R], seq 3231540838, win 64240, length 0
+1795999169.435683 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [.], ack 3231539838, win 65535, length 0
+1795999169.974477 IP 10.0.0.1.54590 > 10.0.0.2.7: Flags [S], seq 3231539843, win 64240, length 0
+1795999169.974558 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [.], ack 3231539838, win 65535, length 0
+1795999170.513482 IP 10.0.0.1.54590 > 10.0.0.2.7: Flags [R], seq 3231540838, win 64240, length 0
+1795999170.513639 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [.], ack 3231539838, win 65535, length 0
+1795999170.523655 IP 10.0.0.1.54590 > 10.0.0.2.7: Flags [R], seq 3231540838, win 64240, length 0
+1795999170.523816 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [.], ack 3231539838, win 65535, length 0
+1795999170.533808 IP 10.0.0.1.54590 > 10.0.0.2.7: Flags [R], seq 3231540838, win 64240, length 0
+1795999170.533966 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [.], ack 3231539838, win 65535, length 0
+1795999170.544093 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [.], ack 3231539838, win 65535, length 0
+1795999170.554247 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [.], ack 3231539838, win 65535, length 0
+1795999170.564337 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [.], ack 3231539838, win 65535, length 0
+1795999170.574602 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [.], ack 3231539838, win 65535, length 0
+1795999170.584816 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [.], ack 3231539838, win 65535, length 0
+1795999170.798873 IP 10.0.0.1.54590 > 10.0.0.2.7: Flags [R], seq 3231540838, win 64240, length 0
+1795999170.809050 IP 10.0.0.1.54590 > 10.0.0.2.7: Flags [R], seq 3231540838, win 64240, length 0
+1795999172.354507 IP 10.0.0.1.54590 > 10.0.0.2.7: Flags [R], seq 3231539838, win 64240, length 0
+1795999174.395490 IP 10.0.0.1.54590 > 10.0.0.2.7: Flags [F.], seq 3231539838, ack 835710214, win 64234, length 0
+1795999174.395584 IP 10.0.0.2.7 > 10.0.0.1.54590: Flags [R], seq 835710214, win 0, length 0
+-- recho -t --tcp rfc5961=off
+nc's port: 58130, rnet's RCV.NXT: 1571855658
+-- 1 RST at RCV.NXT + 1000
+1 packets transmitted, 0 packets received, 100% packet loss
+-- 1 SYN at RCV.NXT + 5
+1 packets transmitted, 1 packets received, 0% packet loss
+-- 30 RSTs at RCV.NXT + 1000, 10 ms apart
+30 packets transmitted, 0 packets received, 100% packet loss
+-- 1 RST at RCV.NXT
+1 packets transmitted, 0 packets received, 100% packet loss
+-- nc's output
+hello
+counters:
+  tcp_rx                        39
+  tcp_tx                         5
+  tcp_rst_rx                     2
+  tcp_rst_tx                     1
+  tcp_passive_opens              2
+  tcp_out_of_window              1
+-- capture (from nc's hello on, the 30-RST burst shortened)
+1795999180.453927 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [P.], seq 1571855652:1571855658, ack 3880463942, win 64240, length 6
+1795999180.453973 IP 10.0.0.2.7 > 10.0.0.1.58130: Flags [P.], seq 3880463942:3880463948, ack 1571855658, win 65535, length 6
+1795999180.453985 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [.], ack 3880463948, win 64234, length 0
+1795999181.488509 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [R], seq 1571856658, win 64240, length 0
+1795999183.026505 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [S], seq 1571855663, win 64240, length 0
+1795999183.026588 IP 10.0.0.2.7 > 10.0.0.1.58130: Flags [S.], seq 3881107133, ack 1571855664, win 65535, options [mss 1460], length 0
+1795999183.026613 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [.], ack 3880463948, win 64234, length 0
+1795999183.026638 IP 10.0.0.2.7 > 10.0.0.1.58130: Flags [.], ack 1571855664, win 65535, length 0
+1795999183.564493 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [R], seq 1571856658, win 64240, length 0
+1795999183.574641 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [R], seq 1571856658, win 64240, length 0
+1795999183.584793 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [R], seq 1571856658, win 64240, length 0
+1795999183.848827 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [R], seq 1571856658, win 64240, length 0
+1795999183.858945 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [R], seq 1571856658, win 64240, length 0
+1795999185.394464 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [R], seq 1571855658, win 64240, length 0
+1795999186.453252 IP 10.0.0.1.58130 > 10.0.0.2.7: Flags [F.], seq 1571855658, ack 3880463948, win 64234, length 0
+1795999186.453335 IP 10.0.0.2.7 > 10.0.0.1.58130: Flags [R], seq 3880463948, win 0, length 0
+== ch07-seq: exit 0 after 175 s

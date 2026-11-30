@@ -1,0 +1,33 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 11:58 UTC
+== tcpdump -n -e -tt -i ens4 host 10.128.0.43 or arp
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on ens4, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+1795953495.778599 42:01:0a:80:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.42 tell 10.128.0.1, length 28
+1795953495.778615 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype ARP (0x0806), length 42: Reply 10.128.0.42 is-at 42:01:0a:80:00:2a, length 28
+1795953501.778422 42:01:0a:80:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.42 tell 10.128.0.1, length 28
+1795953501.778438 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype ARP (0x0806), length 42: Reply 10.128.0.42 is-at 42:01:0a:80:00:2a, length 28
+1795953507.778411 42:01:0a:80:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.42 tell 10.128.0.1, length 28
+1795953507.778426 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype ARP (0x0806), length 42: Reply 10.128.0.42 is-at 42:01:0a:80:00:2a, length 28
+1795953507.915648 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 98: 10.128.0.41 > 10.128.0.43: ICMP echo request, id 5609, seq 1, length 64
+1795953507.915676 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype IPv4 (0x0800), length 98: 10.128.0.43 > 10.128.0.41: ICMP echo reply, id 5609, seq 1, length 64
+1795953508.916400 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 98: 10.128.0.41 > 10.128.0.43: ICMP echo request, id 5609, seq 2, length 64
+1795953508.916426 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype IPv4 (0x0800), length 98: 10.128.0.43 > 10.128.0.41: ICMP echo reply, id 5609, seq 2, length 64
+1795953509.925463 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 98: 10.128.0.41 > 10.128.0.43: ICMP echo request, id 5609, seq 3, length 64
+1795953509.925487 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype IPv4 (0x0800), length 98: 10.128.0.43 > 10.128.0.41: ICMP echo reply, id 5609, seq 3, length 64
+1795953509.966493 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 74: 10.128.0.41.58052 > 10.128.0.43.7000: Flags [S], seq 4065862358, win 65320, options [mss 1420,sackOK,TS val 2405811531 ecr 0,nop,wscale 7], length 0
+1795953509.966517 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype IPv4 (0x0800), length 54: 10.128.0.43.7000 > 10.128.0.41.58052: Flags [R.], seq 0, ack 4065862359, win 0, length 0
+1795953509.969448 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 74: 10.128.0.41.39176 > 10.128.0.43.22: Flags [S], seq 1786009312, win 65320, options [mss 1420,sackOK,TS val 100370993 ecr 0,nop,wscale 7], length 0
+1795953509.969471 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype IPv4 (0x0800), length 74: 10.128.0.43.22 > 10.128.0.41.39176: Flags [S.], seq 1005639040, ack 1786009313, win 64768, options [mss 1420,sackOK,TS val 2330216876 ecr 100370993,nop,wscale 10], length 0
+1795953509.969600 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 66: 10.128.0.41.39176 > 10.128.0.43.22: Flags [.], ack 1, win 511, options [nop,nop,TS val 100370993 ecr 2330216876], length 0
+1795953509.969688 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 66: 10.128.0.41.39176 > 10.128.0.43.22: Flags [F.], seq 1, ack 1, win 511, options [nop,nop,TS val 100370993 ecr 2330216876], length 0
+1795953509.969784 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype IPv4 (0x0800), length 66: 10.128.0.43.22 > 10.128.0.41.39176: Flags [.], ack 2, win 64, options [nop,nop,TS val 2330216877 ecr 100370993], length 0
+1795953509.978209 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype IPv4 (0x0800), length 109: 10.128.0.43.22 > 10.128.0.41.39176: Flags [P.], seq 1:44, ack 2, win 64, options [nop,nop,TS val 2330216885 ecr 100370993], length 43: SSH: SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20
+1795953509.978364 42:01:0a:80:00:01 > 42:01:0a:80:00:2a, ethertype IPv4 (0x0800), length 54: 10.128.0.41.39176 > 10.128.0.43.22: Flags [R], seq 1786009314, win 0, length 0
+1795953513.778320 42:01:0a:80:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.42 tell 10.128.0.1, length 28
+1795953513.778337 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype ARP (0x0806), length 42: Reply 10.128.0.42 is-at 42:01:0a:80:00:2a, length 28
+1795953519.778522 42:01:0a:80:00:01 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.128.0.42 tell 10.128.0.1, length 28
+1795953519.778539 42:01:0a:80:00:2a > 42:01:0a:80:00:01, ethertype ARP (0x0806), length 42: Reply 10.128.0.42 is-at 42:01:0a:80:00:2a, length 28
+
+25 packets captured
+25 packets received by filter
+0 packets dropped by kernel

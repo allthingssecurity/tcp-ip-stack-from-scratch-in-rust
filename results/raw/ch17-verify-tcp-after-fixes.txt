@@ -1,0 +1,22 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 04:27 UTC
+# sh verify-tcp.sh none 60, on rnet with the ch16 and ch18 lead patches (integrator, 2026-11-30 03:1x UTC); no campaign output on tcp1, so only the shrunk inputs are replayed
+-- replay: the shrunk inputs
+icmp-b5d5d91d9687a6af.min: no panic
+stack-0514c057ca087bad.min: no panic
+stack-8575a4cab375fa5b.min: no panic
+stack-cbf9eee67c5a62a1.min: no panic
+stack-d307698cc82bc4b3.min: no panic
+stack-d30e708cc831ef46.min: no panic
+stack-d315008cc8374fa4.min: no panic
+tcp-b5edd21d969c2cab.min: no panic
+-- replay: every input the campaign saved, by its first signature
+-- generator (CPU 0) and rfuzz (CPU 1), stack, 60 s
+gen.txt:RESULT engine=gen target=stack secs=60 execs=115332 eps=1922 edges=1974 total=9365 corpus=0 bugs=0 cov=inline-8bit-counters
+fuzz.txt:RESULT engine=rfuzz target=stack secs=60 execs=152832 eps=2546 edges=1959 total=9365 corpus=766 bugs=0 cov=inline-8bit-counters
+-- libFuzzer, stack, 60 s
+#220736	DONE   cov: 1950 ft: 7128 corp: 676/2117Kb lim: 8192 exec/s: 3618 rss: 35Mb
+-- rfuzz, tcp parser, 60 s
+RESULT engine=rfuzz target=tcp secs=60 execs=8888576 eps=148139 edges=104 total=9365 corpus=103 bugs=0 cov=inline-8bit-counters
+-- soak, 2 million frames, normal and hostile
+RESULT engine=soak frames=2000000 secs=14 peak=1627868 bugs=0
+RESULT engine=soak frames=2000000 secs=12 peak=1025701 bugs=0

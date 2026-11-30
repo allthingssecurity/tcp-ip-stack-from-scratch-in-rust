@@ -1,0 +1,237 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 06:07 UTC
+== 0: the site, tap0 for rginx, tap1 for kvring on rnet
+5500a4404d18667f  ./16k.bin
+59ed7c5fd2723e79  ./1m.bin
+1e1b7b6fe827868f  ./index.html
+853ff93762a06ddb  ./small.txt
+ef74fb330de99854  ./sub/a b.txt
+== 1: curl against rginx on rnet
+-- curl -si http://10.0.0.2/small.txt
+HTTP/1.1 200 OK
+Server: rginx
+Date: Mon, 30 Nov 2026 06:07:06 GMT
+Content-Type: text/plain
+Content-Length: 13
+Last-Modified: Mon, 30 Nov 2026 06:07:05 GMT
+ETag: "6b0d1289-d"
+
+hello, world
+-- curl -sI http://10.0.0.2/
+HTTP/1.1 200 OK
+Server: rginx
+Date: Mon, 30 Nov 2026 06:07:06 GMT
+Content-Type: text/html
+Content-Length: 445
+Last-Modified: Mon, 30 Nov 2026 06:07:05 GMT
+ETag: "6b0d1289-1bd"
+
+-- curl -s -o /dev/null -w '%{http_code} %{size_download}' http://10.0.0.2/nope
+404 9
+-- curl -s 'http://10.0.0.2/sub/a%20b.txt'
+a name with a space
+-- curl -sv http://10.0.0.2/ http://10.0.0.2/16k.bin (two requests, one connection)
+* Connected to 10.0.0.2 (10.0.0.2) port 80
+< HTTP/1.1 200 OK
+< Content-Length: 445
+* Connection #0 to host 10.0.0.2 left intact
+* Re-using existing connection with host 10.0.0.2
+< HTTP/1.1 200 OK
+< Content-Length: 16384
+* Connection #0 to host 10.0.0.2 left intact
+-- 1 MiB: sha256 of what came, and of the file
+59ed7c5fd2723e792cced87caa847cc0137ee5632b1f30a0399fb6c8fce60276  -
+59ed7c5fd2723e792cced87caa847cc0137ee5632b1f30a0399fb6c8fce60276  -
+-- curl -s http://10.0.0.2/rginx_status
+Active connections: 1
+server accepts handled requests
+ 7 7 7
+Reading: 1 Writing: 0 Waiting: 0
+responses: 2xx 6 3xx 0 4xx 1 5xx 0; refused 0; bytes 1066717
+upstream: kv requests 0 in 0 exchanges, connects 0, errors 0, timeouts 0, pool waits 0
+rginx: listening on 10.0.0.2:80, 5 files (1065438 bytes) in memory
+rginx: /kv/ -> 10.0.0.1:6379 (kv, pool 8)
+== 2: five requests in one segment, files and /kv/ mixed
+OK
+HTTP/1.1 200 OK
+Content-Length: 13
+hello, world
+HTTP/1.1 200 OK
+Content-Length: 5
+helloHTTP/1.1 404 Not Found
+Content-Length: 9
+Content-Length: 16384
+HTTP/1.1 404 Not Found
+Content-Length: 9
+Connection: close
+1796018828.312251 IP 10.0.0.1.43156 > 10.0.0.2.80: Flags [S], seq 2805778394, win 64240, options [mss 1460,sackOK,TS val 3154073198 ecr 0,nop,wscale 10], length 0
+1796018828.312391 IP 10.0.0.2.80 > 10.0.0.1.43156: Flags [S.], seq 192475340, ack 2805778395, win 65535, options [mss 1460,sackOK,TS val 1000088597 ecr 3154073198,nop,wscale 7], length 0
+1796018828.312436 IP 10.0.0.1.43156 > 10.0.0.2.80: Flags [.], ack 192475341, win 63, options [nop,nop,TS val 3154073199 ecr 1000088597], length 0
+1796018828.312701 IP 10.0.0.1.43156 > 10.0.0.2.80: Flags [P.], seq 2805778395:2805778588, ack 192475341, win 63, options [nop,nop,TS val 3154073199 ecr 1000088597], length 193: HTTP: GET /small.txt HTTP/1.1
+1796018828.312728 IP 10.0.0.1.43156 > 10.0.0.2.80: Flags [F.], seq 2805778588, ack 192475341, win 63, options [nop,nop,TS val 3154073199 ecr 1000088597], length 0
+1796018828.312823 IP 10.0.0.2.80 > 10.0.0.1.43156: Flags [.], ack 2805778589, win 2046, options [nop,nop,TS val 1000088597 ecr 3154073199], length 0
+1796018828.312859 IP 10.0.0.2.60783 > 10.0.0.1.6379: Flags [S], seq 2903423570, win 65535, options [mss 1460,sackOK,TS val 2232828048 ecr 0,nop,wscale 7], length 0
+1796018828.312886 IP 10.0.0.1.6379 > 10.0.0.2.60783: Flags [S.], seq 2860379523, ack 2903423571, win 65160, options [mss 1460,sackOK,TS val 3757139931 ecr 2232828048,nop,wscale 10], length 0
+1796018828.312938 IP 10.0.0.2.60783 > 10.0.0.1.6379: Flags [.], ack 2860379524, win 2048, options [nop,nop,TS val 2232828048 ecr 3757139931], length 0
+1796018828.312970 IP 10.0.0.2.60783 > 10.0.0.1.6379: Flags [P.], seq 2903423571:2903423621, ack 2860379524, win 2048, options [nop,nop,TS val 2232828048 ecr 3757139931], length 50: RESP "GET" "greeting" "GET" "nope"
+1796018828.312983 IP 10.0.0.1.6379 > 10.0.0.2.60783: Flags [.], ack 2903423621, win 64, options [nop,nop,TS val 3757139931 ecr 2232828048], length 0
+1796018828.313231 IP 10.0.0.1.6379 > 10.0.0.2.60783: Flags [P.], seq 2860379524:2860379540, ack 2903423621, win 64, options [nop,nop,TS val 3757139932 ecr 2232828048], length 16: RESP "hello" null
+1796018828.313327 IP 10.0.0.2.80 > 10.0.0.1.43156: Flags [FP.], seq 192475341:192476158, ack 2805778589, win 2046, options [nop,nop,TS val 1000088598 ecr 3154073199], length 817: HTTP: HTTP/1.1 200 OK
+1796018828.313353 IP 10.0.0.1.43156 > 10.0.0.2.80: Flags [.], ack 192476159, win 66, options [nop,nop,TS val 3154073200 ecr 1000088598], length 0
+1796018828.313443 IP 10.0.0.2.60783 > 10.0.0.1.6379: Flags [.], ack 2860379540, win 2047, options [nop,nop,TS val 2232828049 ecr 3757139932], length 0
+-- curl -s http://10.0.0.2/rginx_status
+Active connections: 1
+server accepts handled requests
+ 2 2 5
+Reading: 1 Writing: 0 Waiting: 0
+responses: 2xx 3 3xx 0 4xx 2 5xx 0; refused 0; bytes 817
+upstream: kv requests 2 in 1 exchanges, connects 1, errors 0, timeouts 0, pool waits 0
+rginx: listening on 10.0.0.2:80, 5 files (1065438 bytes) in memory
+rginx: /kv/ -> 10.0.0.1:6379 (kv, pool 8)
+== 3: the proxy to kvring-k on the kernel's stack
+OK
+-- curl -s -w ' %{http_code}' http://10.0.0.2/kv/greeting
+hello 200
+-- curl -s -w ' %{http_code}' http://10.0.0.2/kv/nope
+Not Found 404
+-- curl -s -w ' %{http_code}' http://10.0.0.2/kv/a%20key
+Not Found 404
+-- curl -s -w ' %{http_code}' http://10.0.0.2/kv/
+Bad Request 400
+-- 16 KiB value: sha256 of what came, and of the file
+5500a4404d18667f3905d41b97d42c9bdf2f712f3f9d4b020ed43eab84df8005  -
+5500a4404d18667f3905d41b97d42c9bdf2f712f3f9d4b020ed43eab84df8005  -
+-- curl -s http://10.0.0.2/rginx_status
+Active connections: 1
+server accepts handled requests
+ 6 6 5
+Reading: 1 Writing: 0 Waiting: 0
+responses: 2xx 2 3xx 0 4xx 3 5xx 0; refused 0; bytes 17054
+upstream: kv requests 4 in 4 exchanges, connects 1, errors 0, timeouts 0, pool waits 0
+rginx: listening on 10.0.0.2:80, 5 files (1065438 bytes) in memory
+rginx: /kv/ -> 10.0.0.1:6379 (kv, pool 8)
+== 4: the proxy to kvring on rnet (tap1, the kernel forwarding)
+OK
+-- curl -s http://10.0.0.2/kv/greeting
+hello from rnet
+-- curl -s http://10.0.0.2/kv/greeting
+hello from rnet
+1796018832.473487 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [S], seq 2572741234, win 65535, options [mss 1460,sackOK,TS val 2581603176 ecr 0,nop,wscale 7], length 0
+1796018832.473593 IP 10.0.2.2.6379 > 10.0.0.2.49393: Flags [S.], seq 557708578, ack 2572741235, win 65535, options [mss 1460,sackOK,TS val 2533883537 ecr 2581603176,nop,wscale 7], length 0
+1796018832.473663 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [.], ack 557708579, win 2048, options [nop,nop,TS val 2581603177 ecr 2533883537], length 0
+1796018832.473676 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [P.], seq 2572741235:2572741262, ack 557708579, win 2048, options [nop,nop,TS val 2581603177 ecr 2533883537], length 27: RESP "GET" "greeting"
+1796018832.473727 IP 10.0.2.2.6379 > 10.0.0.2.49393: Flags [.], ack 2572741262, win 2047, options [nop,nop,TS val 2533883537 ecr 2581603177], length 0
+1796018832.473769 IP 10.0.2.2.6379 > 10.0.0.2.49393: Flags [P.], seq 557708579:557708601, ack 2572741262, win 2047, options [nop,nop,TS val 2533883538 ecr 2581603177], length 22: RESP "hello from rnet"
+1796018832.473850 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [.], ack 557708601, win 2047, options [nop,nop,TS val 2581603177 ecr 2533883538], length 0
+1796018832.482981 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [P.], seq 2572741262:2572741289, ack 557708601, win 2047, options [nop,nop,TS val 2581603186 ecr 2533883538], length 27: RESP "GET" "greeting"
+1796018832.483067 IP 10.0.2.2.6379 > 10.0.0.2.49393: Flags [P.], seq 557708601:557708623, ack 2572741289, win 2046, options [nop,nop,TS val 2533883547 ecr 2581603186], length 22: RESP "hello from rnet"
+1796018832.483138 IP 10.0.0.2.49393 > 10.0.2.2.6379: Flags [.], ack 557708623, win 2047, options [nop,nop,TS val 2581603186 ecr 2533883547], length 0
+-- curl -s http://10.0.0.2/rginx_status
+Active connections: 1
+server accepts handled requests
+ 3 3 2
+Reading: 1 Writing: 0 Waiting: 0
+responses: 2xx 2 3xx 0 4xx 0 5xx 0; refused 0; bytes 292
+upstream: kv requests 2 in 2 exchanges, connects 1, errors 0, timeouts 0, pool waits 0
+rginx: listening on 10.0.0.2:80, 5 files (1065438 bytes) in memory
+rginx: /kv/ -> 10.0.2.2:6379 (kv, pool 2)
+== 5: an upstream that is not there
+-- curl -s -w ' %{http_code}' http://10.0.0.2/kv/greeting
+Bad Gateway 502
+-- curl -s http://10.0.0.2/rginx_status
+Active connections: 1
+server accepts handled requests
+ 2 2 1
+Reading: 1 Writing: 0 Waiting: 0
+responses: 2xx 0 3xx 0 4xx 0 5xx 1; refused 0; bytes 137
+upstream: kv requests 1 in 1 exchanges, connects 2, errors 1, timeouts 0, pool waits 0
+rginx: listening on 10.0.0.2:80, 5 files (1065438 bytes) in memory
+rginx: /kv/ -> 10.0.0.1:6390 (kv, pool 8)
+== 6: requests rginx refuses
+-- printf 'garbage\r\n\r\n' | nc
+HTTP/1.1 400 Bad Request
+-- printf 'GET / HTTP/2.0\r\n\r\n' | nc
+HTTP/1.1 505 HTTP Version Not Supported
+-- printf 'POST / HTTP/1.1\r\nHost: a\r\nContent-Length: 2\r\n\r\nhi' | nc
+HTTP/1.1 405 Method Not Allowed
+-- printf 'GET / HTTP/1.1\r\n\r\n' | nc
+HTTP/1.1 400 Bad Request
+-- a 9000-byte header
+HTTP/1.1 431 Request Header Fields Too Large
+-- curl -s http://10.0.0.2/rginx_status
+Active connections: 1
+server accepts handled requests
+ 6 6 5
+Reading: 1 Writing: 0 Waiting: 0
+responses: 2xx 0 3xx 0 4xx 4 5xx 1; refused 0; bytes 863
+upstream: kv requests 0 in 0 exchanges, connects 0, errors 0, timeouts 0, pool waits 0
+rginx: listening on 10.0.0.2:80, 5 files (1065438 bytes) in memory
+rginx: /kv/ -> 10.0.0.1:6379 (kv, pool 8)
+== 7: worker_connections 4, five connections
+-- curl -s -w ' %{http_code}' http://10.0.0.2/small.txt (four held open)
+Service Unavailable 503
+-- curl -s -w ' %{http_code}' http://10.0.0.2/small.txt (released)
+hello, world
+ 200
+-- curl -s http://10.0.0.2/rginx_status
+Active connections: 1
+server accepts handled requests
+ 7 6 2
+Reading: 1 Writing: 0 Waiting: 0
+responses: 2xx 1 3xx 0 4xx 0 5xx 1; refused 1; bytes 368
+upstream: kv requests 0 in 0 exchanges, connects 0, errors 0, timeouts 0, pool waits 0
+rginx: listening on 10.0.0.2:80, 5 files (1065438 bytes) in memory
+rginx: /kv/ -> 10.0.0.1:6379 (kv, pool 8)
+== 8: keepalive_requests 3, five requests pipelined
+HTTP/1.1 200 OK
+HTTP/1.1 200 OK
+HTTP/1.1 200 OK
+Connection: close
+-- curl -s http://10.0.0.2/rginx_status
+Active connections: 1
+server accepts handled requests
+ 2 2 3
+Reading: 1 Writing: 0 Waiting: 0
+responses: 2xx 3 3xx 0 4xx 0 5xx 0; refused 0; bytes 607
+upstream: kv requests 0 in 0 exchanges, connects 0, errors 0, timeouts 0, pool waits 0
+rginx: listening on 10.0.0.2:80, 5 files (1065438 bytes) in memory
+rginx: /kv/ -> 10.0.0.1:6379 (kv, pool 8)
+== 9: h2load (16 pipelined per connection) and wrk
+-- h2load --h1 -n 20000 -c 10 -m 16 http://10.0.0.2/small.txt
+finished in 67.97ms, 294238.80 req/s, 55.00MB/s
+requests: 20000 total, 20000 started, 20000 done, 20000 succeeded, 0 failed, 0 errored, 0 timeout
+-- h2load --h1 -n 20000 -c 10 -m 16 http://10.0.0.2/kv/greeting
+finished in 104.05ms, 192213.43 req/s, 24.75MB/s
+requests: 20000 total, 20000 started, 20000 done, 20000 succeeded, 0 failed, 0 errored, 0 timeout
+-- wrk -t2 -c50 -d5s http://10.0.0.2/small.txt
+  395205 requests in 5.00s, 73.87MB read
+Requests/sec:  78997.76
+-- wrk -t2 -c50 -d5s http://10.0.0.2/16k.bin
+  59131 requests in 5.00s, 0.91GB read
+Requests/sec:  11816.82
+-- wrk -t2 -c50 -d5s http://10.0.0.2/kv/greeting
+  125152 requests in 5.00s, 16.11MB read
+Requests/sec:  25027.81
+rginx: listening on 10.0.0.2:80, 5 files (1065438 bytes) in memory
+rginx: /kv/ -> 10.0.0.1:6379 (kv, pool 8)
+rginx: 173 connections (0 refused), 619625 requests
+rginx: responses: 2xx 619625 3xx 0 4xx 0 5xx 0; refused 0; bytes 1082592411
+upstream: kv requests 145198 in 126449 exchanges, connects 8, errors 0, timeouts 0, pool waits 94079
+rginx: sockets at exit: ESTABLISHED 8, LISTEN 1
+executor: turns 52297 waits 21589 polls 838126 io_wakes 712663 timer_wakes 1 spawned 173
+arp cache:
+  10.0.0.1        02:00:00:00:00:01  expires in 20s
+counters:
+  eth_rx                    924557
+  arp_rx                         1
+  arp_requests_answered          1
+  ip_rx                     924556
+  ip_tx                    1585032
+  tcp_rx                    924556
+  tcp_tx                   1585032
+  tcp_rst_rx                   174
+  tcp_active_opens               8
+  tcp_passive_opens            173
+  tcp_out_of_window             37
+  tcp_tx_queue_full          80308
+kvring: listening on 10.0.2.2:6379
+kvring: 3 clients, 4 commands, 1 keys

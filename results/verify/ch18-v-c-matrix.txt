@@ -1,0 +1,59 @@
+# VM v-c, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-30 09:48 UTC
+# sh matrix.sh by job-c-b.sh under the VM lock (the first attempt hung: see the report)
+== ch18-matrix2 from 09:43:52
+== ch18-matrix2 exit 0 after 234 s
+== protocol rows: 1 MB each way, 1% loss and 5 ms delay each way
+defaults               | rnet->k: ok 0.60s retrans:8 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 1.813 s  rnet  tcp_retransmits 7  tcp_timeouts 2 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,sackOK,TS,wscale 7|
+kernel sack=0          | rnet->k: ok 0.98s retrans:9 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.398 s  rnet  tcp_retransmits 4 
+                         SYN|SYN-ACK: mss 1460,TS,wscale 7|mss 1460,TS,wscale 7|
+rnet sack=off          | rnet->k: ok 0.63s retrans:4 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.339 s  rnet  tcp_retransmits 8 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,TS,wscale 7|
+kernel timestamps=0    | rnet->k: ok 0.67s retrans:6 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.653 s  rnet  tcp_retransmits 7 
+                         SYN|SYN-ACK: mss 1460,sackOK,wscale 7|mss 1460,sackOK,wscale 7|
+rnet timestamps=off    | rnet->k: ok 0.65s retrans:8 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.833 s  rnet  tcp_retransmits 4 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,sackOK,wscale 7|
+kernel window_scaling=0 | rnet->k: ok 0.53s retrans:9 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.470 s  rnet  tcp_retransmits 6 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS|mss 1460,sackOK,TS|
+rnet window_scale=off  | rnet->k: ok 0.44s retrans:12 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.502 s  rnet  tcp_retransmits 4 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,sackOK,TS|
+all three off, both    | rnet->k: ok 0.39s retrans:4 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.429 s  rnet  tcp_retransmits 6 
+                         SYN|SYN-ACK: mss 1460|mss 1460|
+kernel cc=reno         | rnet->k: ok 0.48s retrans:16 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 1.400 s  rnet  tcp_retransmits 3  tcp_timeouts 1 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,sackOK,TS,wscale 7|
+kernel cc=bbr          | rnet->k: ok 0.46s retrans:4 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.136 s  rnet  tcp_retransmits 6 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,sackOK,TS,wscale 7|
+rnet cc=reno           | rnet->k: ok 0.25s retrans:15 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.623 s  rnet  tcp_retransmits 5 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,sackOK,TS,wscale 7|
+rnet cc=newreno        | rnet->k: ok 0.78s retrans:11 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.711 s  rnet  tcp_retransmits 6 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,sackOK,TS,wscale 7|
+rnet cc=none           | rnet->k: ok 0.56s retrans:7 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.166 s  rnet  tcp_retransmits 11 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,sackOK,TS,wscale 7|
+rnet rto_min=200ms     | rnet->k: ok 0.76s retrans:18 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.435 s  rnet  tcp_retransmits 10 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,sackOK,TS,wscale 7|
+rnet delayed_ack=off   | rnet->k: ok 0.35s retrans:6 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.377 s  rnet  tcp_retransmits 2 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,sackOK,TS,wscale 7|
+rnet nagle=off         | rnet->k: ok 0.70s retrans:11 timeouts:0 | k->rnet: ok 1048576/1048576 bytes in 0.663 s  rnet  tcp_retransmits 6 
+                         SYN|SYN-ACK: mss 1460,sackOK,TS,wscale 7|mss 1460,sackOK,TS,wscale 7|
+== small writes: 200 x (write 50, write 50, read 100), clean link
+defaults                           | wwr x200: median 0.07 ms, max 0.13 ms, over 20 ms: 0
+kernel TCP_NODELAY                 | wwr x200: median 0.05 ms, max 41.22 ms, over 20 ms: 2
+rnet ack_push=off                  | wwr x200: median 0.07 ms, max 0.13 ms, over 20 ms: 0
+rnet ack_push=off,delayed_ack=off  | wwr x200: median 0.07 ms, max 0.12 ms, over 20 ms: 0
+rnet ack_push=off, kernel NODELAY  | wwr x200: median 0.05 ms, max 41.25 ms, over 20 ms: 4
+== applications, clean link
+nc -N to recho -t (200 kB echoed): ok 200000 B
+rnc to nc -l (200 kB): ok 200000 B
+curl -s http://10.0.0.2/1m: 200 1048576 B
+curl, two requests on one connection: 200 1 200 0 
+wrk:  220617 requests in 3.10s, 27.56MB read (no errors, all 2xx)
+h2load: requests: 4000 total, 4000 started, 4000 done, 4000 succeeded, 0 failed, 0 errored, 0 timeout
+redis-cli PING: PONG
+redis-cli SET k hello: OK
+redis-cli GET k: hello
+redis-cli INCR n: 1
+redis-cli INCR n: 2
+redis-cli DEL k: 1
+redis-benchmark SET: 52631.58 requests per second, p50=0.103 msec
+redis-benchmark GET: 53763.44 requests per second, p50=0.103 msec
+iperf3: not run (rnet has no iperf3 control protocol; rnc -t is its stand-in, chapter 11)

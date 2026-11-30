@@ -1,0 +1,33 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 20:05 UTC
+inline 13797232 target/inline/release/rfuzz
+== eth, 60 s
+seeded 0s execs 16 exec/s 34251 edges 14 corpus 1 bugs 0
+RESULT engine=rfuzz target=eth secs=60 execs=22309120 eps=371816 edges=17 total=8851 corpus=3 bugs=0 cov=inline-8bit-counters
+== arp, 60 s
+seeded 0s execs 16 exec/s 32332 edges 29 corpus 5 bugs 0
+RESULT engine=rfuzz target=arp secs=60 execs=23529472 eps=392157 edges=30 total=8851 corpus=6 bugs=0 cov=inline-8bit-counters
+== ipv4, 60 s
+seeded 0s execs 16 exec/s 37380 edges 44 corpus 4 bugs 0
+RESULT engine=rfuzz target=ipv4 secs=60 execs=22771712 eps=379528 edges=51 total=8851 corpus=12 bugs=0 cov=inline-8bit-counters
+== icmp, 60 s
+seeded 0s execs 16 exec/s 22587 edges 45 corpus 7 bugs 0
+RESULT engine=rfuzz target=icmp secs=60 execs=7074304 eps=117902 edges=53 total=8851 corpus=24 bugs=0 cov=inline-8bit-counters
+== udp, 60 s
+seeded 0s execs 16 exec/s 26358 edges 21 corpus 6 bugs 0
+RESULT engine=rfuzz target=udp secs=60 execs=9579008 eps=159648 edges=28 total=8851 corpus=17 bugs=0 cov=inline-8bit-counters
+== tcp, 60 s
+seeded 0s execs 16 exec/s 24885 edges 83 corpus 9 bugs 0
+NEW BUG at 0.3s exec 65698: targets/src/parsers.rs:98 options that parsed take 44 bytes in our layout
+RESULT engine=rfuzz target=tcp secs=60 execs=13128192 eps=218802 edges=179 total=8851 corpus=86 bugs=1 cov=inline-8bit-counters
+  targets/src/parsers.rs:98 (48x): options that parsed take 44 bytes in our layout
+== trace, 60 s
+seeded 0s execs 16 exec/s 14758 edges 197 corpus 11 bugs 0
+RESULT engine=rfuzz target=trace secs=60 execs=5446656 eps=90776 edges=289 total=8851 corpus=90 bugs=0 cov=inline-8bit-counters
+== frag, 300 s
+seeded 0s execs 16 exec/s 2603 edges 278 corpus 15 bugs 0
+RESULT engine=rfuzz target=frag secs=300 execs=1873152 eps=6244 edges=308 total=8851 corpus=195 bugs=0 cov=inline-8bit-counters
+== stack, 300 s
+seeded 0s execs 16 exec/s 3100 edges 1553 corpus 16 bugs 0
+NEW BUG at 0.3s exec 1385: targets/src/check.rs:175 ICMP 11/1 about a packet to 255.255.255.255
+RESULT engine=rfuzz target=stack secs=300 execs=1221632 eps=4071 edges=1974 total=8851 corpus=965 bugs=1 cov=inline-8bit-counters
+  targets/src/check.rs:175 (8x): ICMP 11/1 about a packet to 255.255.255.255

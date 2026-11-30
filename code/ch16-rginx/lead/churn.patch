@@ -1,0 +1,175 @@
+diff -ru a/src/socket.rs b/src/socket.rs
+--- a/src/socket.rs	2026-11-30 07:16:28
++++ b/src/socket.rs	2026-11-30 07:16:51
+@@ -20,10 +20,14 @@
+     value: Option<T>,
+ }
+ 
+-/// A fixed-capacity table of `T`, addressed by [`Handle`].
++/// A fixed-capacity table of `T`, addressed by [`Handle`]. Free slots
++/// are kept on a list and the live ones counted, so `insert` and `len`
++/// cost the same with ten sockets or fifty thousand (chapter 16).
+ #[derive(Debug)]
+ pub struct Slab<T> {
+     slots: Vec<Slot<T>>,
++    free: Vec<u32>,
++    live: usize,
+     max: usize,
+ }
+ 
+@@ -31,22 +35,27 @@
+     pub fn new(max: usize) -> Slab<T> {
+         Slab {
+             slots: Vec::new(),
++            free: Vec::new(),
++            live: 0,
+             max,
+         }
+     }
+ 
+     pub fn insert(&mut self, value: T) -> Option<Handle> {
+-        if let Some(i) = self.slots.iter().position(|s| s.value.is_none()) {
+-            let s = &mut self.slots[i];
++        if let Some(i) = self.free.pop()
++            && let Some(s) = self.slots.get_mut(i as usize)
++        {
+             s.value = Some(value);
++            self.live += 1;
+             return Some(Handle {
+-                index: i as u32,
++                index: i,
+                 generation: s.generation,
+             });
+         }
+         if self.slots.len() >= self.max {
+             return None;
+         }
++        self.live += 1;
+         self.slots.push(Slot {
+             generation: 0,
+             value: Some(value),
+@@ -82,6 +91,8 @@
+         }
+         let v = s.value.take()?;
+         s.generation = s.generation.wrapping_add(1);
++        self.free.push(h.index);
++        self.live -= 1;
+         Some(v)
+     }
+ 
+@@ -106,7 +117,7 @@
+     }
+ 
+     pub fn len(&self) -> usize {
+-        self.slots.iter().filter(|s| s.value.is_some()).count()
++        self.live
+     }
+ 
+     pub fn is_empty(&self) -> bool {
+diff -ru a/src/stack/tcp.rs b/src/stack/tcp.rs
+--- a/src/stack/tcp.rs	2026-11-30 07:16:29
++++ b/src/stack/tcp.rs	2026-11-30 07:16:51
+@@ -112,12 +112,7 @@
+         };
+         let (backlog, queued) = (ls.backlog, ls.accept_queue.len());
+         // Half-open and established connections both count (chapter 6).
+-        let waiting = self
+-            .tcp
+-            .sockets
+-            .iter()
+-            .filter(|(_, s)| s.parent == Some(l))
+-            .count();
++        let waiting = self.tcp.children.get(&l).copied().unwrap_or(0);
+         if queued >= backlog {
+             // The application is not accepting: a cookie would only make
+             // one more connection it does not take (Linux's
+@@ -146,6 +141,7 @@
+             self.stats.tcp_listen_drops += 1;
+             return;
+         };
++        *self.tcp.children.entry(l).or_insert(0) += 1;
+         self.tcp.conns.insert((local, remote), hd);
+         self.stats.tcp_passive_opens += 1;
+         self.tcp_after(now, hd, Mode::Receive, tx);
+@@ -213,6 +209,7 @@
+             self.stats.tcp_listen_drops += 1;
+             return true;
+         };
++        *self.tcp.children.entry(l).or_insert(0) += 1;
+         self.tcp.conns.insert(tuple, hd);
+         self.stats.tcp_passive_opens += 1;
+         if let Some(s) = self.tcp.sockets.get_mut(hd) {
+@@ -282,6 +279,17 @@
+         for hd in handles {
+             let tcp = &mut self.tcp;
+             if let Some(s) = tcp.sockets.get_mut(hd) {
++                // Chapter 16: in a busy server most sockets have nothing
++                // to do on a given turn (thousands sit in TIME-WAIT):
++                // no timer due, nothing to send, no state change to
++                // report. tcp_after would find nothing for them either.
++                let idle = !s.needs_iss()
++                    && s.transitions.is_empty()
++                    && s.poll_at().is_none_or(|t| t > now)
++                    && !s.output_ready(Mode::Poll);
++                if idle {
++                    continue;
++                }
+                 if s.rto_due(now)
+                     && let Some(hop) = self.routes.next_hop(*s.remote.ip())
+                     && self.arp.is_pending(hop)
+@@ -433,9 +441,23 @@
+             if self.tcp.listeners.get(&s.local.port()) == Some(&hd) {
+                 self.tcp.listeners.remove(&s.local.port());
+             }
++            if let Some(p) = s.parent {
++                self.tcp_child_gone(p);
++            }
++            self.tcp.children.remove(&hd);
+         }
+     }
+ 
++    /// A listener's child was accepted or freed.
++    fn tcp_child_gone(&mut self, l: Handle) {
++        if let Some(n) = self.tcp.children.get_mut(&l) {
++            *n -= 1;
++            if *n == 0 {
++                self.tcp.children.remove(&l);
++            }
++        }
++    }
++
+     // ---- the socket calls --------------------------------------------
+ 
+     fn tcp_sock(&self, h: TcpHandle) -> Result<&TcpSocket, Error> {
+@@ -489,7 +511,9 @@
+             // A connection reset while it waited is gone: try the next.
+             if let Some(s) = self.tcp.sockets.get_mut(c) {
+                 s.owned = true;
+-                s.parent = None;
++                if let Some(p) = s.parent.take() {
++                    self.tcp_child_gone(p);
++                }
+                 return Ok(TcpHandle(c));
+             }
+         }
+diff -ru a/src/tcp/mod.rs b/src/tcp/mod.rs
+--- a/src/tcp/mod.rs	2026-11-30 07:16:29
++++ b/src/tcp/mod.rs	2026-11-30 07:16:51
+@@ -52,6 +52,9 @@
+     pub conns: HashMap<FourTuple, Handle>,
+     /// Listening sockets by local port.
+     pub listeners: HashMap<u16, Handle>,
++    /// Connections each listener has that nobody has accepted yet,
++    /// half-open or established (its backlog counts them).
++    pub children: HashMap<Handle, usize>,
+     pub isn: isn::IsnGen,
+     /// The SYN cookie keys (chapter 17).
+     pub cookies: cookie::CookieJar,
+@@ -71,6 +74,7 @@
+             sockets: Slab::new(cfg.tcp.max_sockets),
+             conns: HashMap::new(),
+             listeners: HashMap::new(),
++            children: HashMap::new(),
+             isn: isn::IsnGen::new(cfg.seed, cfg.tcp.isn),
+             cookies: cookie::CookieJar::new(cfg.seed),
+             ports: Rng::new(cfg.seed ^ 0x7463_705f_706f_7274), // "tcp_port"

@@ -1,0 +1,15 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 09:28 UTC
+round 1 c50 /home/user/work/before/rnet/target/release: 108358.52 requests/s, 18.36 us of CPU per request
+round 1 c50 /home/user/code/rnet/target/release: 111166.77 requests/s, 17.95 us of CPU per request
+round 1 c400 /home/user/work/before/rnet/target/release: 85416.47 requests/s, 22.53 us of CPU per request
+round 1 c400 /home/user/code/rnet/target/release: 86853.00 requests/s, 22.48 us of CPU per request
+round 2 c50 /home/user/work/before/rnet/target/release: 107874.06 requests/s, 18.49 us of CPU per request
+round 2 c50 /home/user/code/rnet/target/release: 107142.33 requests/s, 18.59 us of CPU per request
+round 2 c400 /home/user/work/before/rnet/target/release: 85137.43 requests/s, 22.45 us of CPU per request
+round 2 c400 /home/user/code/rnet/target/release: 88201.20 requests/s, 22.05 us of CPU per request
+round 3 c50 /home/user/work/before/rnet/target/release: 109038.08 requests/s, 18.27 us of CPU per request
+round 3 c50 /home/user/code/rnet/target/release: 108623.60 requests/s, 18.34 us of CPU per request
+round 3 c400 /home/user/work/before/rnet/target/release: 84723.86 requests/s, 22.53 us of CPU per request
+round 3 c400 /home/user/code/rnet/target/release: 87685.48 requests/s, 22.16 us of CPU per request
+cachegrind /home/user/work/before/rnet/target/release: 77852 requests, 14282 instructions per request
+cachegrind /home/user/code/rnet/target/release: 89150 requests, 12378 instructions per request

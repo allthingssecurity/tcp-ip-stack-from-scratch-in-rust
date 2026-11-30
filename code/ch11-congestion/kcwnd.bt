@@ -1,0 +1,8 @@
+// The kernel's congestion window, ACK by ACK, for connections to port
+// 5005 (kcubic.sh): time (ns since boot), cwnd and ssthresh in segments,
+// SRTT in microseconds (the tracepoint gives tp->srtt_us >> 3).
+tracepoint:tcp:tcp_probe /args->dport == 5005/
+{
+	printf("%llu %u %u %u\n", nsecs, args->snd_cwnd, args->ssthresh,
+	       args->srtt);
+}

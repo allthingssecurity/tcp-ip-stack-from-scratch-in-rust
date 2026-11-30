@@ -1,0 +1,29 @@
+# The XDP program rnet's AF_XDP device needs (chapter 14). Its own
+# workspace: it is built for the eBPF target with -Z build-std (see
+# .cargo/config.toml and ../build.sh), and nothing in rnet's workspace
+# depends on it, so `cargo build` of rnet never builds Aya.
+[package]
+name = "rnet-xdp-ebpf"
+version = "0.1.0"
+edition = "2024"
+# Ubuntu's newest rustc is 1.97; with resolver 3 cargo picks dependency
+# versions that support it (aya-ebpf 0.3 needs 1.98).
+rust-version = "1.97"
+license = "MIT"
+
+[dependencies]
+aya-ebpf = "=0.2.1"
+
+[[bin]]
+name = "rnet-steer"
+path = "src/main.rs"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+debug = 2
+
+[workspace]
+resolver = "3"

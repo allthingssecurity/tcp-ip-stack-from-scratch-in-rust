@@ -1,0 +1,9 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 19:48 UTC
+== ch02-lab/run.sh
+exit 0
+== ch03-ethernet/run.sh
+exit 0
+== ch04-ipv4/run.sh
+exit 0
+== ch05-udp/run.sh
+exit 0

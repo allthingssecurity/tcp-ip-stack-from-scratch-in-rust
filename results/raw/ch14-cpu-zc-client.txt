@@ -1,0 +1,8 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 15:23 UTC
+== client CPU
+cpu   user  10.0%  kernel  22.4%  softirq   2.3%  idle  62.6%
+cpu0  user   0.6%  kernel   0.8%  softirq   1.8%  idle  93.4%
+cpu1  user  16.9%  kernel  38.5%  softirq   2.6%  idle  39.7%
+over 20 s
+udpbench: 10.128.0.46:7 64-byte requests, window 32, 30.00 s: sent 2700468 received 2700437 lost 0 stray 0
+udpbench: 90014 req/s, rtt us p50 281.4 p90 588.8 p99 1162.2 p999 1830.9 max 6941.1

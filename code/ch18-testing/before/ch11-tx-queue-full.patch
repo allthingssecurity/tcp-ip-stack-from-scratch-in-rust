@@ -1,0 +1,13 @@
+--- a/src/stack/tcp.rs
++++ b/src/stack/tcp.rs
+@@ -380,10 +380,6 @@
+             // The device's queue is full: what is left waits for the next
+             // poll, after a flush (a segment dropped here would cost a
+             // retransmission and a congestion window cut).
+-            if tx.room() == 0 {
+-                self.stats.tcp_tx_queue_full += 1;
+-                break;
+-            }
+             let Some(s) = self.tcp.sockets.get_mut(hd) else {
+                 break;
+             };

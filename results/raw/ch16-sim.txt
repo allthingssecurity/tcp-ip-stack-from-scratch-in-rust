@@ -1,0 +1,19 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 06:04 UTC
+== 1: cargo test --release --test ch18_sim --test ch18_scripts
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.24s
+== 3: today's rnet (with lead/*.patch)
+   closed-tcb-rst.patch
+   closing.patch
+   rtx-again.patch
+   ts-recent-lost-ack.patch
+   window-update.patch
+-- rsim --seeds 1..20000 -q 
+seeds 1..20000: 20000 passed, 0 failed []; 60419 s of virtual time, 5678082 frames, 2297889129 bytes, in 69.5 s
+  (real time 69.45 s, 7660 KB)
+-- rsim --seeds 1..20000 -q --server-waits
+seeds 1..20000: 20000 passed, 0 failed []; 60519 s of virtual time, 5682650 frames, 2297889129 bytes, in 82.8 s
+  (real time 82.76 s, 7564 KB)
+-- the ignored tests
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.94s

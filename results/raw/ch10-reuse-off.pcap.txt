@@ -1,0 +1,17 @@
+1795973142.421692 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [S], seq 3216989661, win 64240, options [mss 1460,sackOK,TS val 3258251977 ecr 0,nop,wscale 10], length 0
+1795973142.421724 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [S.], seq 155507686, ack 3216989662, win 65535, options [mss 1460,sackOK,TS val 1872284233 ecr 3258251977,nop,wscale 7], length 0
+1795973142.421757 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [.], ack 155507687, win 63, options [nop,nop,TS val 3258251978 ecr 1872284233], length 0
+1795973142.421875 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [P.], seq 3216989662:3216989738, ack 155507687, win 63, options [nop,nop,TS val 3258251978 ecr 1872284233], length 76: HTTP: GET / HTTP/1.1
+1795973142.421909 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [FP.], seq 155507687:155507800, ack 3216989738, win 2048, options [nop,nop,TS val 1872284233 ecr 3258251978], length 113: HTTP: HTTP/1.1 200 OK
+1795973142.422007 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [F.], seq 3216989738, ack 155507801, win 63, options [nop,nop,TS val 3258251978 ecr 1872284233], length 0
+1795973142.422023 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [.], ack 3216989739, win 2047, options [nop,nop,TS val 1872284233 ecr 3258251978], length 0
+1795973142.936744 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [S], seq 3225038418, win 64240, options [mss 1460,sackOK,TS val 3258252493 ecr 0,nop,wscale 10], length 0
+1795973142.936782 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [.], ack 3216989739, win 2047, options [nop,nop,TS val 1872284748 ecr 3258251978], length 0
+1795973142.936806 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [R], seq 3216989739, win 0, length 0
+1795973142.939640 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [S], seq 3225038418, win 64240, options [mss 1460,sackOK,TS val 3258252496 ecr 0,nop,wscale 10], length 0
+1795973142.939667 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [S.], seq 155637172, ack 3225038419, win 65535, options [mss 1460,sackOK,TS val 1872284751 ecr 3258252496,nop,wscale 7], length 0
+1795973142.939694 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [.], ack 155637173, win 63, options [nop,nop,TS val 3258252496 ecr 1872284751], length 0
+1795973142.939763 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [P.], seq 3225038419:3225038495, ack 155637173, win 63, options [nop,nop,TS val 3258252496 ecr 1872284751], length 76: HTTP: GET / HTTP/1.1
+1795973142.939793 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [FP.], seq 155637173:155637286, ack 3225038495, win 2048, options [nop,nop,TS val 1872284751 ecr 3258252496], length 113: HTTP: HTTP/1.1 200 OK
+1795973142.939891 IP 10.0.0.1.50000 > 10.0.0.2.8080: Flags [F.], seq 3225038495, ack 155637287, win 63, options [nop,nop,TS val 3258252496 ecr 1872284751], length 0
+1795973142.939904 IP 10.0.0.2.8080 > 10.0.0.1.50000: Flags [.], ack 3225038496, win 2047, options [nop,nop,TS val 1872284751 ecr 3258252496], length 0

@@ -1,0 +1,60 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 19:01 UTC
+== 1: instrumentation cost, stack target, generator, 30 s
+plain run 1: execs 326112 exec/s 10870 edges 0
+inline run 1: execs 110915 exec/s 3697 edges 2046
+guard run 1: execs 75422 exec/s 2514 edges 2045
+plain run 2: execs 326557 exec/s 10885 edges 0
+inline run 2: execs 110678 exec/s 3689 edges 2046
+guard run 2: execs 76164 exec/s 2539 edges 2045
+plain run 3: execs 326662 exec/s 10889 edges 0
+inline run 3: execs 110550 exec/s 3685 edges 2046
+guard run 3: execs 69818 exec/s 2327 edges 2043
+== 2: soak
+frames 100000 t 78s live 868273 peak 970838 sockets 5 arp 7
+frames 200000 t 0s live 862190 peak 1024070 sockets 2 arp 0
+frames 300000 t 136s live 4881446 peak 4987166 sockets 5 arp 4
+frames 400000 t 529s live 4882871 peak 5116727 sockets 5 arp 9
+frames 500000 t 349s live 4882096 peak 5116727 sockets 5 arp 6
+frames 600000 t 246s live 4882117 peak 5116727 sockets 5 arp 3
+frames 700000 t 70s live 4881270 peak 5116727 sockets 5 arp 5
+frames 800000 t 175s live 4883314 peak 5116727 sockets 5 arp 9
+frames 900000 t 31s live 4885536 peak 5116727 sockets 3 arp 1
+frames 1000000 t 513s live 4886204 peak 5133433 sockets 4 arp 2
+frames 1100000 t 831s live 4884361 peak 5133433 sockets 5 arp 7
+frames 1200000 t 499s live 4907719 peak 5133433 sockets 5 arp 2
+frames 1300000 t 154s live 4882000 peak 5133433 sockets 5 arp 6
+frames 1400000 t 711s live 4882041 peak 5133433 sockets 5 arp 4
+frames 1500000 t 380s live 4883689 peak 5133433 sockets 5 arp 12
+frames 1600000 t 8s live 4913088 peak 5133433 sockets 4 arp 5
+frames 1700000 t 58s live 4882283 peak 5139014 sockets 5 arp 11
+frames 1800000 t 1036s live 4886345 peak 5139014 sockets 5 arp 21
+frames 1900000 t 154s live 4893179 peak 5139014 sockets 4 arp 1
+frames 2000000 t 106s live 4881359 peak 5139014 sockets 5 arp 8
+RESULT engine=soak frames=2000000 secs=12 peak=5139014 bugs=4
+  rnet/src/tcp/send.rs:79 (2x): range end index 1 out of range for slice of length 0
+  rnet/src/tcp/tcb.rs:1471 (31x): attempt to subtract with overflow
+  targets/src/check.rs:110 (3787x): RFC 1122 3.3.6: unicast IP 10.0.0.1 in a link broadcast to ff:ff:ff:ff:ff:ff
+  targets/src/check.rs:174 (420x): ICMP 11/1 about a packet to 10.0.0.255
+frames 100000 t 2609s live 871925 peak 906500 sockets 5 arp 0
+frames 200000 t 1666s live 882498 peak 937015 sockets 5 arp 2
+frames 300000 t 3037s live 875349 peak 937015 sockets 5 arp 16
+frames 400000 t 693s live 907774 peak 937015 sockets 6 arp 15
+frames 500000 t 212s live 879178 peak 937015 sockets 5 arp 1
+frames 600000 t 234s live 879913 peak 937015 sockets 5 arp 9
+frames 700000 t 6068s live 878915 peak 937015 sockets 5 arp 5
+frames 800000 t 1383s live 872389 peak 937015 sockets 5 arp 1
+frames 900000 t 2318s live 871917 peak 937015 sockets 2 arp 2
+frames 1000000 t 413s live 871343 peak 937015 sockets 5 arp 3
+frames 1100000 t 1093s live 876378 peak 937015 sockets 5 arp 21
+frames 1200000 t 922s live 872549 peak 937015 sockets 5 arp 5
+frames 1300000 t 1860s live 875270 peak 937015 sockets 1 arp 2
+frames 1400000 t 4331s live 884960 peak 941406 sockets 5 arp 12
+frames 1500000 t 352s live 877074 peak 941406 sockets 5 arp 5
+frames 1600000 t 2211s live 879544 peak 941406 sockets 5 arp 10
+frames 1700000 t 6394s live 875604 peak 941406 sockets 6 arp 5
+frames 1800000 t 8994s live 871587 peak 941406 sockets 5 arp 3
+frames 1900000 t 2839s live 876956 peak 941406 sockets 5 arp 2
+frames 2000000 t 248s live 874137 peak 941406 sockets 5 arp 2
+RESULT engine=soak frames=2000000 secs=11 peak=941406 bugs=2
+  targets/src/check.rs:110 (679x): RFC 1122 3.3.6: unicast IP 10.0.0.176 in a link broadcast to ff:ff:ff:ff:ff:ff
+  targets/src/check.rs:174 (7x): ICMP 11/1 about a packet to 10.0.0.255

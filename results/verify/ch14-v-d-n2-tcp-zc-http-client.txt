@@ -1,0 +1,49 @@
+# VM v-d-cl, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 07:52 UTC
+ready after 1
+-- curl -si http://10.128.0.62/
+HTTP/1.1 200 OK
+Server: rhttpd
+Date: Mon, 30 Nov 2026 07:52:05 GMT
+Content-Type: text/plain
+Content-Length: 13
+
+hello, world
+-- curl -sv http://10.128.0.62/ http://10.128.0.62/1k (two requests, one connection)
+* Connected to 10.128.0.62 (10.128.0.62) port 80
+< HTTP/1.1 200 OK
+< Content-Length: 13
+* Connection #0 to host 10.128.0.62 left intact
+* Re-using existing connection with host 10.128.0.62
+< HTTP/1.1 200 OK
+< Content-Length: 1024
+* Connection #0 to host 10.128.0.62 left intact
+-- 1 MiB: sha256 of what came, and of what should have come
+1048576 bytes in 0.012329 s
+f52a0b325139ea9e4538ab4f8ad93956d6dde7cfddc18b91b2b039b3e818eb6e  -
+f52a0b325139ea9e4538ab4f8ad93956d6dde7cfddc18b91b2b039b3e818eb6e  -
+== tcpdump -n -tt -r ch14-tcp-http.pcap (on the client), first lines
+1796025125.421355 IP 10.128.0.61.46894 > 10.128.0.62.80: Flags [S], seq 577822354, win 65320, options [mss 1420,sackOK,TS val 3801302312 ecr 0,nop,wscale 10], length 0
+1796025125.421753 IP 10.128.0.62.80 > 10.128.0.61.46894: Flags [S.], seq 3380133760, ack 577822355, win 65535, options [mss 1420,sackOK,TS val 3526572238 ecr 3801302312,nop,wscale 7], length 0
+1796025125.421789 IP 10.128.0.61.46894 > 10.128.0.62.80: Flags [.], ack 1, win 64, options [nop,nop,TS val 3801302313 ecr 3526572238], length 0
+1796025125.421860 IP 10.128.0.61.46894 > 10.128.0.62.80: Flags [P.], seq 1:75, ack 1, win 64, options [nop,nop,TS val 3801302313 ecr 3526572238], length 74: HTTP: GET / HTTP/1.1
+1796025125.422219 IP 10.128.0.62.80 > 10.128.0.61.46894: Flags [.], ack 75, win 2047, options [nop,nop,TS val 3526572239 ecr 3801302313], length 0
+1796025125.422220 IP 10.128.0.62.80 > 10.128.0.61.46894: Flags [P.], seq 1:132, ack 75, win 2047, options [nop,nop,TS val 3526572239 ecr 3801302313], length 131: HTTP: HTTP/1.1 200 OK
+1796025125.422254 IP 10.128.0.61.46894 > 10.128.0.62.80: Flags [.], ack 132, win 64, options [nop,nop,TS val 3801302313 ecr 3526572239], length 0
+1796025125.422445 IP 10.128.0.61.46894 > 10.128.0.62.80: Flags [F.], seq 75, ack 132, win 64, options [nop,nop,TS val 3801302313 ecr 3526572239], length 0
+1796025125.422571 IP 10.128.0.62.80 > 10.128.0.61.46894: Flags [.], ack 76, win 2046, options [nop,nop,TS val 3526572239 ecr 3801302313], length 0
+1796025125.422571 IP 10.128.0.62.80 > 10.128.0.61.46894: Flags [F.], seq 132, ack 76, win 2046, options [nop,nop,TS val 3526572239 ecr 3801302313], length 0
+1796025125.422613 IP 10.128.0.61.46894 > 10.128.0.62.80: Flags [.], ack 133, win 64, options [nop,nop,TS val 3801302314 ecr 3526572239], length 0
+1796025125.437671 IP 10.128.0.61.46902 > 10.128.0.62.80: Flags [S], seq 242825001, win 65320, options [mss 1420,sackOK,TS val 2146942118 ecr 0,nop,wscale 10], length 0
+1796025125.438011 IP 10.128.0.62.80 > 10.128.0.61.46902: Flags [S.], seq 2258139116, ack 242825002, win 65535, options [mss 1420,sackOK,TS val 4279164263 ecr 2146942118,nop,wscale 7], length 0
+1796025125.438051 IP 10.128.0.61.46902 > 10.128.0.62.80: Flags [.], ack 1, win 64, options [nop,nop,TS val 2146942118 ecr 4279164263], length 0
+1796025125.438154 IP 10.128.0.61.46902 > 10.128.0.62.80: Flags [P.], seq 1:75, ack 1, win 64, options [nop,nop,TS val 2146942118 ecr 4279164263], length 74: HTTP: GET / HTTP/1.1
+1796025125.438390 IP 10.128.0.62.80 > 10.128.0.61.46902: Flags [P.], seq 1:132, ack 75, win 2048, options [nop,nop,TS val 4279164263 ecr 2146942118], length 131: HTTP: HTTP/1.1 200 OK
+1796025125.438416 IP 10.128.0.61.46902 > 10.128.0.62.80: Flags [.], ack 132, win 64, options [nop,nop,TS val 2146942118 ecr 4279164263], length 0
+1796025125.439034 IP 10.128.0.61.46902 > 10.128.0.62.80: Flags [P.], seq 75:151, ack 132, win 64, options [nop,nop,TS val 2146942119 ecr 4279164263], length 76: HTTP: GET /1k HTTP/1.1
+1796025125.439418 IP 10.128.0.62.80 > 10.128.0.61.46902: Flags [P.], seq 132:1276, ack 151, win 2047, options [nop,nop,TS val 4279164264 ecr 2146942119], length 1144: HTTP: HTTP/1.1 200 OK
+1796025125.439792 IP 10.128.0.61.46902 > 10.128.0.62.80: Flags [F.], seq 151, ack 1276, win 63, options [nop,nop,TS val 2146942120 ecr 4279164264], length 0
+1796025125.440090 IP 10.128.0.62.80 > 10.128.0.61.46902: Flags [.], ack 152, win 2047, options [nop,nop,TS val 4279164265 ecr 2146942120], length 0
+1796025125.440090 IP 10.128.0.62.80 > 10.128.0.61.46902: Flags [F.], seq 1276, ack 152, win 2047, options [nop,nop,TS val 4279164265 ecr 2146942120], length 0
+1796025125.440131 IP 10.128.0.61.46902 > 10.128.0.62.80: Flags [.], ack 1277, win 63, options [nop,nop,TS val 2146942120 ecr 4279164265], length 0
+1796025125.450198 IP 10.128.0.61.46908 > 10.128.0.62.80: Flags [S], seq 1170652306, win 65320, options [mss 1420,sackOK,TS val 3811327579 ecr 0,nop,wscale 10], length 0
+... 76 packets

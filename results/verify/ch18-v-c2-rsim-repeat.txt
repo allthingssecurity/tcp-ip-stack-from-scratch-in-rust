@@ -1,0 +1,7 @@
+# VM v-c2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 08:42 UTC
+# rsim timing repeats under the VM lock: seeds 1..2000 on the five-bugs scratch copy x3, seeds 1..20000 on rnet x2
+seeds 1..2000: 1881 passed, 119 failed [...]; 5921 s of virtual time, 551726 frames, 223697788 bytes, in 10.0 s
+seeds 1..2000: 1881 passed, 119 failed [...]; 5921 s of virtual time, 551726 frames, 223697788 bytes, in 9.8 s
+seeds 1..2000: 1881 passed, 119 failed [...]; 5921 s of virtual time, 551726 frames, 223697788 bytes, in 10.0 s
+seeds 1..20000: 20000 passed, 0 failed []; 60419 s of virtual time, 5678082 frames, 2297889129 bytes, in 72.0 s
+seeds 1..20000: 20000 passed, 0 failed []; 60419 s of virtual time, 5678082 frames, 2297889129 bytes, in 71.1 s

@@ -1,0 +1,346 @@
+# VM v-b2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 07:53 UTC
+# run: ch08 (./run.sh ) start 07:49:17 UTC
+== 1: rnet sends 30 segments, the 11th is lost once
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 0.042 s
+rnc: TIME-WAIT 10.0.0.2:63904 10.0.0.1:5001 rto:1000 backoff:0 rtt:13.318/4.549 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:34 segs_in:32 retrans:1 timeouts:0 fast_retrans:1 dupacks_in:19 challenge_acks:0
+  tcp_dup_acks_rx               19
+  tcp_retransmits                1
+  tcp_fast_retransmits           1
+[   1.288] server: accepted 10.0.0.2:63904
+[   1.298] server: EOF after 43800 bytes in 0.010 s
+[   1.298] server: closed
+qdisc netem 8001: root refcnt 2 limit 1000 delay 10ms
+ Sent 1774 bytes 33 pkt (dropped 0, overlimits 0 requeues 0) 
+		iif "tap0" tcp dport 5001 ip length > 100 numgen inc mod 100000 10 counter packets 1 bytes 1500 drop
+1796024959.822071 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [S], seq 3348327175, win 65535, options [mss 1460], length 0
+1796024959.832180 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [S.], seq 1237306030, ack 3348327176, win 64240, options [mss 1460], length 0
+1796024959.832655 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], ack 1237306031, win 65535, length 0
+1796024959.832742 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348327176:3348328636, ack 1237306031, win 65535, length 1460
+1796024959.832781 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348328636:3348330096, ack 1237306031, win 65535, length 1460
+1796024959.832799 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348330096:3348331556, ack 1237306031, win 65535, length 1460
+1796024959.832808 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348331556:3348333016, ack 1237306031, win 65535, length 1460
+1796024959.832815 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348333016:3348334476, ack 1237306031, win 65535, length 1460
+1796024959.832822 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348334476:3348335936, ack 1237306031, win 65535, length 1460
+1796024959.832830 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348335936:3348337396, ack 1237306031, win 65535, length 1460
+1796024959.832837 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348337396:3348338856, ack 1237306031, win 65535, length 1460
+1796024959.832843 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348338856:3348340316, ack 1237306031, win 65535, length 1460
+1796024959.832850 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348340316:3348341776, ack 1237306031, win 65535, length 1460
+1796024959.832857 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348341776:3348343236, ack 1237306031, win 65535, length 1460
+1796024959.832862 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348343236:3348344696, ack 1237306031, win 65535, length 1460
+1796024959.832871 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348344696:3348346156, ack 1237306031, win 65535, length 1460
+1796024959.832879 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348346156:3348347616, ack 1237306031, win 65535, length 1460
+1796024959.832886 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348347616:3348349076, ack 1237306031, win 65535, length 1460
+1796024959.832893 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348349076:3348350536, ack 1237306031, win 65535, length 1460
+1796024959.832900 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348350536:3348351996, ack 1237306031, win 65535, length 1460
+1796024959.832920 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348351996:3348353456, ack 1237306031, win 65535, length 1460
+1796024959.832926 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348353456:3348354916, ack 1237306031, win 65535, length 1460
+1796024959.832933 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348354916:3348356376, ack 1237306031, win 65535, length 1460
+1796024959.832939 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348356376:3348357836, ack 1237306031, win 65535, length 1460
+1796024959.832946 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348357836:3348359296, ack 1237306031, win 65535, length 1460
+1796024959.832952 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348359296:3348360756, ack 1237306031, win 65535, length 1460
+1796024959.832958 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348360756:3348362216, ack 1237306031, win 65535, length 1460
+1796024959.832964 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348362216:3348363676, ack 1237306031, win 65535, length 1460
+1796024959.832971 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348363676:3348365136, ack 1237306031, win 65535, length 1460
+1796024959.832977 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348365136:3348366596, ack 1237306031, win 65535, length 1460
+1796024959.832983 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348366596:3348368056, ack 1237306031, win 65535, length 1460
+1796024959.832990 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348368056:3348369516, ack 1237306031, win 65535, length 1460
+1796024959.832996 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [FP.], seq 3348369516:3348370976, ack 1237306031, win 65535, length 1460
+1796024959.842829 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348328636, win 65535, length 0
+1796024959.842967 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348330096, win 65535, length 0
+1796024959.842969 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348331556, win 65535, length 0
+1796024959.842971 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348333016, win 65535, length 0
+1796024959.842973 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348334476, win 65535, length 0
+1796024959.842975 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348335936, win 65535, length 0
+1796024959.842977 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348337396, win 65535, length 0
+1796024959.842979 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348338856, win 65535, length 0
+1796024959.842981 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348340316, win 65535, length 0
+1796024959.842983 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.842985 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.842987 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.842989 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.842991 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.842993 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.842995 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.842996 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.842998 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843000 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843002 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843004 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843006 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843008 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843011 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843012 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843014 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843016 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843018 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843020 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348341776, win 65535, length 0
+1796024959.843164 IP 10.0.0.2.63904 > 10.0.0.1.5001: Flags [.], seq 3348341776:3348343236, ack 1237306031, win 65535, length 1460
+1796024959.853258 IP 10.0.0.1.5001 > 10.0.0.2.63904: Flags [.], ack 3348370977, win 61320, length 0
+-- tshark: retransmissions
+1796024959.843164000	10.0.0.2	3348341776	1460	1	
+== 2: rnet sends 10 segments, the last is lost once
+-- rnc (RFC 6298 defaults)
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 1.043 s
+rnc: TIME-WAIT 10.0.0.2:52026 10.0.0.1:5001 rto:2000 backoff:1 rtt:14.501/6.582 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:14 segs_in:10 retrans:1 timeouts:1 fast_retrans:0 dupacks_in:0 challenge_acks:0
+  tcp_retransmits                1
+  tcp_timeouts                   1
+[   1.289] server: accepted 10.0.0.2:52026
+[   2.300] server: EOF after 14600 bytes in 1.011 s
+[   2.301] server: closed
+1796024962.570592 IP 10.0.0.1.5001 > 10.0.0.2.52026: Flags [.], ack 2061325195, win 65535, length 0
+1796024962.570594 IP 10.0.0.1.5001 > 10.0.0.2.52026: Flags [.], ack 2061326655, win 65535, length 0
+1796024963.571896 IP 10.0.0.2.52026 > 10.0.0.1.5001: Flags [FP.], seq 2061326655:2061328115, ack 1905542120, win 65535, length 1460
+1796024963.582011 IP 10.0.0.1.5001 > 10.0.0.2.52026: Flags [.], ack 2061328116, win 65535, length 0
+1796024963.582226 IP 10.0.0.1.5001 > 10.0.0.2.52026: Flags [F.], seq 1905542120, ack 2061328116, win 65535, length 0
+1796024963.582401 IP 10.0.0.2.52026 > 10.0.0.1.5001: Flags [.], ack 1905542121, win 65535, length 0
+-- rnc --tcp rto_min=200ms
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 0.242 s
+rnc: TIME-WAIT 10.0.0.2:63704 10.0.0.1:5001 rto:400 backoff:1 rtt:13.418/5.279 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:14 segs_in:12 retrans:1 timeouts:1 fast_retrans:0 dupacks_in:0 challenge_acks:0
+  tcp_retransmits                1
+  tcp_timeouts                   1
+[   1.288] server: accepted 10.0.0.2:63704
+[   1.498] server: EOF after 14600 bytes in 0.211 s
+[   1.499] server: closed
+1796024966.039921 IP 10.0.0.1.5001 > 10.0.0.2.63704: Flags [.], ack 257370128, win 65535, length 0
+1796024966.039923 IP 10.0.0.1.5001 > 10.0.0.2.63704: Flags [.], ack 257371588, win 65535, length 0
+1796024966.240469 IP 10.0.0.2.63704 > 10.0.0.1.5001: Flags [FP.], seq 257371588:257373048, ack 760345325, win 65535, length 1460
+1796024966.250570 IP 10.0.0.1.5001 > 10.0.0.2.63704: Flags [.], ack 257373049, win 65535, length 0
+1796024966.250805 IP 10.0.0.1.5001 > 10.0.0.2.63704: Flags [F.], seq 760345325, ack 257373049, win 65535, length 0
+1796024966.251057 IP 10.0.0.2.63704 > 10.0.0.1.5001: Flags [.], ack 760345326, win 65535, length 0
+== 3: rnet sends 5 segments, the last is lost three times
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 8.048 s
+rnc: TIME-WAIT 10.0.0.2:59331 10.0.0.1:5001 rto:8000 backoff:3 rtt:10.606/2.236 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:11 segs_in:7 retrans:3 timeouts:3 fast_retrans:0 dupacks_in:0 challenge_acks:0
+  tcp_retransmits                3
+  tcp_timeouts                   3
+[   2.285] server: accepted 10.0.0.2:59331
+[   9.300] server: EOF after 7300 bytes in 7.016 s
+[   9.301] server: closed
+1796024969.715965 IP 10.0.0.2.59331 > 10.0.0.1.5001: Flags [.], seq 1359863440:1359864900, ack 1102491715, win 65535, length 1460
+1796024969.715972 IP 10.0.0.2.59331 > 10.0.0.1.5001: Flags [FP.], seq 1359864900:1359866360, ack 1102491715, win 65535, length 1460
+1796024970.727367 IP 10.0.0.2.59331 > 10.0.0.1.5001: Flags [FP.], seq 1359864900:1359866360, ack 1102491715, win 65535, length 1460
+1796024972.729532 IP 10.0.0.2.59331 > 10.0.0.1.5001: Flags [FP.], seq 1359864900:1359866360, ack 1102491715, win 65535, length 1460
+1796024976.731587 IP 10.0.0.2.59331 > 10.0.0.1.5001: Flags [FP.], seq 1359864900:1359866360, ack 1102491715, win 65535, length 1460
+== 4: random loss on what rnet sends: 2 MB, delay 10 ms
+-- loss 1%, run 1
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 0.459 s
+rnc: TIME-WAIT 10.0.0.2:51726 10.0.0.1:5001 rto:1000 backoff:0 rtt:10.572/0.308 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:1391 segs_in:900 retrans:13 timeouts:0 fast_retrans:9 dupacks_in:390 challenge_acks:0
+  tcp_dup_acks_rx              390
+  tcp_retransmits               13
+  tcp_fast_retransmits           9
+[   1.282] server: accepted 10.0.0.2:51726
+[   1.709] server: EOF after 2000000 bytes in 0.426 s
+[   1.709] server: closed
+ Sent 48646 bytes 901 pkt (dropped 0, overlimits 0 requeues 0) 
+qdisc netem 8003: root refcnt 2 limit 10000 loss 1%
+ Sent 2074655 bytes 1379 pkt (dropped 13, overlimits 0 requeues 0) 
+-- loss 1%, run 2
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 0.407 s
+rnc: TIME-WAIT 10.0.0.2:61304 10.0.0.1:5001 rto:1000 backoff:0 rtt:10.504/0.186 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:1388 segs_in:945 retrans:11 timeouts:0 fast_retrans:7 dupacks_in:319 challenge_acks:0
+  tcp_dup_acks_rx              319
+  tcp_retransmits               11
+  tcp_fast_retransmits           7
+[   1.288] server: accepted 10.0.0.2:61304
+[   1.662] server: EOF after 2000000 bytes in 0.375 s
+[   1.663] server: closed
+ Sent 51076 bytes 946 pkt (dropped 0, overlimits 0 requeues 0) 
+qdisc netem 8005: root refcnt 2 limit 10000 loss 1%
+ Sent 2074436 bytes 1378 pkt (dropped 11, overlimits 0 requeues 0) 
+-- loss 1%, run 3
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 1.444 s
+rnc: TIME-WAIT 10.0.0.2:57182 10.0.0.1:5001 rto:1000 backoff:0 rtt:10.421/0.098 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:1394 segs_in:993 retrans:16 timeouts:0 fast_retrans:9 dupacks_in:367 challenge_acks:0
+  tcp_dup_acks_rx              367
+  tcp_retransmits               16
+  tcp_fast_retransmits           9
+[   2.289] server: accepted 10.0.0.2:57182
+[   2.700] server: EOF after 2000000 bytes in 0.411 s
+[   2.700] server: closed
+ Sent 53668 bytes 994 pkt (dropped 0, overlimits 0 requeues 0) 
+qdisc netem 8007: root refcnt 2 limit 10000 loss 1%
+ Sent 2074715 bytes 1380 pkt (dropped 16, overlimits 0 requeues 0) 
+-- loss 5%, run 1
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 20.845 s
+rnc: TIME-WAIT 10.0.0.2:52832 10.0.0.1:5001 rto:1000 backoff:0 rtt:10.490/0.183 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:1934 segs_in:1745 retrans:554 timeouts:11 fast_retrans:19 dupacks_in:1445 challenge_acks:0
+  tcp_dup_acks_rx             1445
+  tcp_retransmits              554
+  tcp_fast_retransmits          19
+  tcp_timeouts                  11
+[   1.285] server: accepted 10.0.0.2:52832
+[  22.098] server: EOF after 2000000 bytes in 20.813 s
+[  22.098] server: closed
+ Sent 94318 bytes 1747 pkt (dropped 0, overlimits 0 requeues 0) 
+qdisc netem 8009: root refcnt 2 limit 10000 loss 5%
+ Sent 2733912 bytes 1820 pkt (dropped 118, overlimits 0 requeues 0) 
+-- loss 5%, run 2
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 9.908 s
+rnc: TIME-WAIT 10.0.0.2:64003 10.0.0.1:5001 rto:1000 backoff:0 rtt:11.689/1.321 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:1718 segs_in:1576 retrans:339 timeouts:6 fast_retrans:20 dupacks_in:1299 challenge_acks:0
+  tcp_dup_acks_rx             1299
+  tcp_retransmits              339
+  tcp_fast_retransmits          20
+  tcp_timeouts                   6
+[   1.286] server: accepted 10.0.0.2:64003
+[  11.162] server: EOF after 2000000 bytes in 9.876 s
+[  11.162] server: closed
+ Sent 85192 bytes 1578 pkt (dropped 0, overlimits 0 requeues 0) 
+qdisc netem 800b: root refcnt 2 limit 10000 loss 5%
+ Sent 2440402 bytes 1624 pkt (dropped 97, overlimits 0 requeues 0) 
+-- loss 5%, run 3
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 2.702 s
+rnc: TIME-WAIT 10.0.0.2:56602 10.0.0.1:5001 rto:1000 backoff:0 rtt:10.401/0.098 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:1517 segs_in:1410 retrans:137 timeouts:2 fast_retrans:17 dupacks_in:1005 challenge_acks:0
+  tcp_dup_acks_rx             1005
+  tcp_retransmits              137
+  tcp_fast_retransmits          17
+  tcp_timeouts                   2
+[   1.232] server: accepted 10.0.0.2:56602
+[   3.897] server: EOF after 2000000 bytes in 2.664 s
+[   3.897] server: closed
+ Sent 76186 bytes 1411 pkt (dropped 0, overlimits 0 requeues 0) 
+qdisc netem 800d: root refcnt 2 limit 10000 loss 5%
+ Sent 2196753 bytes 1462 pkt (dropped 57, overlimits 0 requeues 0) 
+-- loss 5%, run 4
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 12.909 s
+rnc: TIME-WAIT 10.0.0.2:55225 10.0.0.1:5001 rto:2000 backoff:1 rtt:10.424/0.010 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:1831 segs_in:1668 retrans:444 timeouts:9 fast_retrans:19 dupacks_in:1402 challenge_acks:0
+  tcp_dup_acks_rx             1402
+  tcp_retransmits              444
+  tcp_fast_retransmits          19
+  tcp_timeouts                   9
+[   1.264] server: accepted 10.0.0.2:55225
+[  14.139] server: EOF after 2000000 bytes in 12.874 s
+[  14.139] server: closed
+ Sent 90160 bytes 1670 pkt (dropped 0, overlimits 0 requeues 0) 
+qdisc netem 800f: root refcnt 2 limit 10000 loss 5%
+ Sent 2588761 bytes 1730 pkt (dropped 105, overlimits 0 requeues 0) 
+-- loss 5%, run 5
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 2.744 s
+rnc: TIME-WAIT 10.0.0.2:52596 10.0.0.1:5001 rto:1000 backoff:0 rtt:10.432/0.162 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:1528 segs_in:1406 retrans:146 timeouts:2 fast_retrans:21 dupacks_in:1061 challenge_acks:0
+  tcp_dup_acks_rx             1061
+  tcp_retransmits              146
+  tcp_fast_retransmits          21
+  tcp_timeouts                   2
+[   1.292] server: accepted 10.0.0.2:52596
+[   4.002] server: EOF after 2000000 bytes in 2.710 s
+[   4.002] server: closed
+ Sent 76024 bytes 1408 pkt (dropped 0, overlimits 0 requeues 0) 
+qdisc netem 8011: root refcnt 2 limit 10000 loss 5%
+ Sent 2186488 bytes 1458 pkt (dropped 73, overlimits 0 requeues 0) 
+-- the kernel on both ends (two namespaces), the same loss and delay
+kernel, sack=1, loss 1%: 0.170 s, 13 retransmissions, 0 timeouts, netem dropped 9
+kernel, sack=1, loss 1%: 0.918 s, 14 retransmissions, 0 timeouts, netem dropped 13
+kernel, sack=1, loss 1%: 0.343 s, 12 retransmissions, 0 timeouts, netem dropped 11
+kernel, sack=0, loss 1%: 0.723 s, 335 retransmissions, 2 timeouts, netem dropped 29
+kernel, sack=0, loss 1%: 0.829 s, 11 retransmissions, 1 timeouts, netem dropped 11
+kernel, sack=0, loss 1%: 0.902 s, 12 retransmissions, 0 timeouts, netem dropped 10
+kernel, sack=1, loss 5%: 3.243 s, 71 retransmissions, 0 timeouts, netem dropped 69
+kernel, sack=1, loss 5%: 3.557 s, 77 retransmissions, 0 timeouts, netem dropped 77
+kernel, sack=1, loss 5%: 3.056 s, 76 retransmissions, 1 timeouts, netem dropped 74
+kernel, sack=1, loss 5%: 3.276 s, 69 retransmissions, 0 timeouts, netem dropped 69
+kernel, sack=1, loss 5%: 2.576 s, 62 retransmissions, 0 timeouts, netem dropped 60
+kernel, sack=0, loss 5%: 7.017 s, 167 retransmissions, 15 timeouts, netem dropped 96
+kernel, sack=0, loss 5%: 6.603 s, 77 retransmissions, 10 timeouts, netem dropped 76
+kernel, sack=0, loss 5%: 4.141 s, 68 retransmissions, 4 timeouts, netem dropped 63
+kernel, sack=0, loss 5%: 5.492 s, 93 retransmissions, 9 timeouts, netem dropped 72
+kernel, sack=0, loss 5%: 6.526 s, 96 retransmissions, 12 timeouts, netem dropped 78
+== 5: the kernel sends 2 MB to rnet through the same loss
+-- loss 1%
+rto:221 rtt:20.299/10.149 cwnd:10 ssthresh:64076 rtt:20.299 
+rto:211 rtt:10.677/0.051 cwnd:10 ssthresh:75 retrans:1460 retrans:1/1 lost:1 ssthresh:64076 rtt:10.166 
+rto:211 rtt:10.677/0.051 cwnd:10 ssthresh:75 retrans:1460 retrans:1/1 lost:1 ssthresh:64076 rtt:10.166 
+rto:211 rtt:10.571/0.027 cwnd:75 ssthresh:75 retrans:2920 retrans:0/2 ssthresh:64076 rtt:10.166 
+rto:211 rtt:10.343/0.035 cwnd:26 ssthresh:25 retrans:7300 retrans:0/5 ssthresh:64076 rtt:10.054 
+[   0.021] client: connected in 20.499 ms
+[   0.662] client: sendall(2000000) returned after 0.641 s
+[   1.057] client: EOF from server, 1.036 s after the first byte
+[   1.057] client: closed
+rnc: listening on 10.0.0.2:5002
+rnc: connection from 10.0.0.1:33026
+rnc: received 2000000 bytes in 1.035 s
+rnc: CLOSED 10.0.0.2:5002 10.0.0.1:33026 rto:1000 backoff:0 rtt:11.249/4.583 mss:1460 snd_wnd:64239 rcv_wnd:65535 unacked:0 segs_out:859 segs_in:1372 retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0
+TcpRetransSegs                  14                 0.0
+TcpExtTCPRenoRecovery           11                 0.0
+TcpExtTCPLostRetransmit         1                  0.0
+TcpExtTCPFastRetrans            13                 0.0
+TcpExtTCPTimeouts               1                  0.0
+TcpExtTCPRenoRecoveryFail       1                  0.0
+TcpExtTcpTimeoutRehash          1                  0.0
+tshark: 11 retransmissions, 10 marked fast
+qdisc netem 8022: root refcnt 2 limit 10000 delay 10ms loss 1%
+ Sent 2074204 bytes 1374 pkt (dropped 14, overlimits 0 requeues 0) 
+-- loss 5%
+rto:1000 cwnd:10 ssthresh:64240 
+rto:1000 cwnd:10 ssthresh:64240 
+rto:1000 cwnd:10 ssthresh:64240 
+rto:1000 cwnd:10 ssthresh:64240 
+rto:1000 cwnd:10 ssthresh:64240 
+[   1.069] client: connected in 1068.740 ms
+[   5.589] client: sendall(2000000) returned after 4.519 s
+[   6.483] client: EOF from server, 5.414 s after the first byte
+[   6.483] client: closed
+rnc: listening on 10.0.0.2:5002
+rnc: connection from 10.0.0.1:33030
+rnc: received 2000000 bytes in 5.414 s
+rnc: CLOSED 10.0.0.2:5002 10.0.0.1:33030 rto:1000 backoff:0 rtt:10.147/3.810 mss:1460 snd_wnd:64239 rcv_wnd:65535 unacked:0 segs_out:985 segs_in:1373 retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0
+TcpRetransSegs                  69                 0.0
+TcpExtTCPRenoRecovery           46                 0.0
+TcpExtTCPLostRetransmit         1                  0.0
+TcpExtTCPFastRetrans            57                 0.0
+TcpExtTCPSlowStartRetrans       3                  0.0
+TcpExtTCPTimeouts               10                 0.0
+TcpExtTCPRenoRecoveryFail       5                  0.0
+TcpExtTCPSpuriousRTOs           1                  0.0
+TcpExtTCPSpuriousRtxHostQueues  1                  0.0
+TcpExtTcpTimeoutRehash          10                 0.0
+tshark: 61 retransmissions, 47 marked fast
+qdisc netem 8023: root refcnt 2 limit 10000 delay 10ms loss 5%
+ Sent 2075718 bytes 1375 pkt (dropped 69, overlimits 0 requeues 0) 
+== 6: every ACK lost for 3 seconds
+-- rnet sends; the kernel's ACKs are dropped from 0.5 s to 3.5 s
+blackout from 1796025129.586610326
+blackout until 1796025132.609730195
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 9.468 s
+rnc: TIME-WAIT 10.0.0.2:61134 10.0.0.1:5001 rto:200 backoff:0 rtt:10.499/0.187 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:13961 segs_in:2376 retrans:225 timeouts:5 fast_retrans:0 dupacks_in:44 challenge_acks:0
+  tcp_retransmits              225
+  tcp_timeouts                   5
+-- rnet's retransmissions in bursts: time of the first, its seq, how many
+1796025129.790239000 3930355338 45
+1796025130.191323000 3930355338 45
+1796025130.992692000 3930355338 45
+1796025132.594614000 3930355338 45
+1796025135.796625000 3930355338 45
+-- the kernel sends; rnet's ACKs are dropped from 0.5 s to 3.5 s
+blackout from 1796025142.418201237
+timer:(on,120ms,1) rto:422 backoff:1 cwnd:1 
+timer:(on,449ms,2) rto:844 backoff:2 cwnd:1 
+timer:(on,1.674ms,3) rto:1688 backoff:3 cwnd:1 
+timer:(on,1.158ms,3) rto:1688 backoff:3 cwnd:1 
+timer:(on,642ms,3) rto:1688 backoff:3 cwnd:1 
+timer:(on,126ms,3) rto:1688 backoff:3 cwnd:1 
+blackout until 1796025145.544800531
+[   0.021] client: connected in 20.487 ms
+[   3.722] client: sendall(3000000) returned after 3.701 s
+[   3.806] client: EOF from server, 3.784 s after the first byte
+[   3.806] client: closed
+rnc: listening on 10.0.0.2:5002
+rnc: connection from 10.0.0.1:37318
+rnc: received 3000000 bytes in 3.785 s
+rnc: CLOSED 10.0.0.2:5002 10.0.0.1:37318 rto:1000 backoff:0 rtt:10.181/3.865 mss:1460 snd_wnd:64239 rcv_wnd:65535 unacked:0 segs_out:1080 segs_in:2061 retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0
+TcpRetransSegs                  4                  0.0
+TcpExtTCPLostRetransmit         3                  0.0
+TcpExtTCPTimeouts               4                  0.0
+TcpExtTcpTimeoutRehash          4                  0.0
+1796025142.634447000	10.0.0.1	2458421336	1460		
+1796025143.058510000	10.0.0.1	2458421336	1460		
+1796025143.954565000	10.0.0.1	2458421336	1460		
+1796025145.682453000	10.0.0.1	2458421336	1460		
+# exit status 0 end 07:52:27 UTC

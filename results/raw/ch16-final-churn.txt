@@ -1,0 +1,30 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 09:24 UTC
+kernel: tcp_max_tw_buckets 32768, ip_local_port_range 32768-60999
+== rginx, max_sockets 1024: wrk -t2 -c10 -d10s, Connection: close
+    Latency   264.17us  118.52us   6.11ms   79.45%
+  Latency Distribution
+     50%  262.00us
+     90%  383.00us
+     99%  526.00us
+  215041 requests in 10.10s, 44.09MB read
+Requests/sec:  21292.05
+rginx: 215052 connections (0 refused), 215043 requests
+upstream: kv requests 0 in 0 exchanges, connects 0, errors 0, timeouts 0, pool waits 0
+rginx: sockets at exit: LISTEN 1, TIME-WAIT 14105
+executor: turns 96580 waits 1665 polls 692573 io_wakes 477519 timer_wakes 1 spawned 215052
+  tcp_passive_opens         215052
+  tcp_tw_reused             200936
+== rginx, max_sockets 65536: wrk -t2 -c10 -d10s, Connection: close
+    Latency   261.91us   87.49us   1.82ms   69.05%
+  Latency Distribution
+     50%  267.00us
+     90%  363.00us
+     99%  491.00us
+  218556 requests in 10.10s, 44.81MB read
+Requests/sec:  21639.42
+rginx: 218567 connections (0 refused), 218559 requests
+upstream: kv requests 0 in 0 exchanges, connects 0, errors 0, timeouts 0, pool waits 0
+rginx: sockets at exit: LISTEN 1, TIME-WAIT 14096
+executor: turns 94461 waits 1229 polls 693961 io_wakes 475392 timer_wakes 1 spawned 218567
+  tcp_passive_opens         218567
+  tcp_tw_reused             204460

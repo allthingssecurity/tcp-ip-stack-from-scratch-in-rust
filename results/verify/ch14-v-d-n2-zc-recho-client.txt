@@ -1,0 +1,26 @@
+# VM v-d-cl, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 07:51 UTC
+ready after 1
+-- ping -c 3 10.128.0.62
+PING 10.128.0.62 (10.128.0.62) 56(84) bytes of data.
+64 bytes from 10.128.0.62: icmp_seq=1 ttl=64 time=0.505 ms
+64 bytes from 10.128.0.62: icmp_seq=2 ttl=64 time=0.421 ms
+64 bytes from 10.128.0.62: icmp_seq=3 ttl=64 time=0.388 ms
+
+--- 10.128.0.62 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1010ms
+rtt min/avg/max/mdev = 0.388/0.438/0.505/0.049 ms
+-- echo hello | nc -u -w 1 10.128.0.62 7
+hello
+-- 1400 bytes
+1400
+== tcpdump -n -tt -r ch14-client-all.pcap (on the client)
+1796025091.042732 IP 10.128.0.61 > 10.128.0.62: ICMP echo request, id 4088, seq 1, length 64
+1796025091.043223 IP 10.128.0.62 > 10.128.0.61: ICMP echo reply, id 4088, seq 1, length 64
+1796025091.548682 IP 10.128.0.61 > 10.128.0.62: ICMP echo request, id 4088, seq 2, length 64
+1796025091.549076 IP 10.128.0.62 > 10.128.0.61: ICMP echo reply, id 4088, seq 2, length 64
+1796025092.052610 IP 10.128.0.61 > 10.128.0.62: ICMP echo request, id 4088, seq 3, length 64
+1796025092.052969 IP 10.128.0.62 > 10.128.0.61: ICMP echo reply, id 4088, seq 3, length 64
+1796025092.058441 IP 10.128.0.61.42786 > 10.128.0.62.7: UDP, length 6
+1796025092.060256 IP 10.128.0.62.7 > 10.128.0.61.42786: UDP, length 6
+1796025093.065899 IP 10.128.0.61.56911 > 10.128.0.62.7: UDP, length 1400
+1796025093.066296 IP 10.128.0.62.7 > 10.128.0.61.56911: UDP, length 1400

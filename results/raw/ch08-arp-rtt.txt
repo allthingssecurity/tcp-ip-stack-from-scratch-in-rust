@@ -1,0 +1,34 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 16:23 UTC
+# The first (debugging) run of code/ch08-retransmit/run.sh, 2026-11-29 about 14:57 UTC, before the
+# fix that takes no RTT sample from a segment delayed by ARP; sections 2 and 3, from /tmp/ch08-run.txt
+== 2: rnet sends 10 segments, the last is lost once
+-- rnc (RFC 6298 defaults)
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 1.043 s
+rnc: TIME-WAIT 10.0.0.2:56949 10.0.0.1:5001 rto:2000 backoff:1 rtt:13.474/5.265 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:14 segs_in:12 retrans:1 timeouts:1 fast_retrans:0 dupacks_in:0 challenge_acks:0
+1795966029.714388 IP 10.0.0.1.5001 > 10.0.0.2.56949: Flags [.], ack 1857659639, win 65535, length 0
+1795966029.714391 IP 10.0.0.1.5001 > 10.0.0.2.56949: Flags [.], ack 1857661099, win 65535, length 0
+1795966030.715726 IP 10.0.0.2.56949 > 10.0.0.1.5001: Flags [FP.], seq 1857661099:1857662559, ack 1595310970, win 65535, length 1460
+1795966030.725815 IP 10.0.0.1.5001 > 10.0.0.2.56949: Flags [.], ack 1857662560, win 65535, length 0
+1795966030.726191 IP 10.0.0.1.5001 > 10.0.0.2.56949: Flags [F.], seq 1595310970, ack 1857662560, win 65535, length 0
+1795966030.726353 IP 10.0.0.2.56949 > 10.0.0.1.5001: Flags [.], ack 1595310971, win 65535, length 0
+-- rnc --tcp rto_min=200ms
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 3.338 s
+rnc: TIME-WAIT 10.0.0.2:58341 10.0.0.1:5001 rto:4585 backoff:1 rtt:314.516/494.513 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:14 segs_in:12 retrans:1 timeouts:1 fast_retrans:0 dupacks_in:0 challenge_acks:0
+1795966034.186435 IP 10.0.0.1.5001 > 10.0.0.2.58341: Flags [.], ack 3623581220, win 65535, length 0
+1795966034.186436 IP 10.0.0.1.5001 > 10.0.0.2.58341: Flags [.], ack 3623582680, win 65535, length 0
+1795966036.482014 IP 10.0.0.2.58341 > 10.0.0.1.5001: Flags [FP.], seq 3623582680:3623584140, ack 680219028, win 65535, length 1460
+1795966036.492117 IP 10.0.0.1.5001 > 10.0.0.2.58341: Flags [.], ack 3623584141, win 65535, length 0
+1795966036.492311 IP 10.0.0.1.5001 > 10.0.0.2.58341: Flags [F.], seq 680219028, ack 3623584141, win 65535, length 0
+1795966036.492455 IP 10.0.0.2.58341 > 10.0.0.1.5001: Flags [.], ack 680219029, win 65535, length 0
+== 3: rnet sends 5 segments, the last is lost three times
+rnc: connected to 10.0.0.1:5001
+rnc: received 0 bytes in 25.090 s
+rnc: TIME-WAIT 10.0.0.2:55929 10.0.0.1:5001 rto:27456 backoff:3 rtt:603.108/707.221 mss:1460 snd_wnd:65535 rcv_wnd:65535 unacked:0 segs_out:11 segs_in:7 retrans:3 timeouts:3 fast_retrans:0 dupacks_in:0 challenge_acks:0
+1795966039.963338 IP 10.0.0.2.55929 > 10.0.0.1.5001: Flags [.], seq 1440618501:1440619961, ack 1195689526, win 65535, length 1460
+1795966039.963345 IP 10.0.0.2.55929 > 10.0.0.1.5001: Flags [FP.], seq 1440619961:1440621421, ack 1195689526, win 65535, length 1460
+1795966043.409080 IP 10.0.0.2.55929 > 10.0.0.1.5001: Flags [FP.], seq 1440619961:1440621421, ack 1195689526, win 65535, length 1460
+1795966050.279315 IP 10.0.0.2.55929 > 10.0.0.1.5001: Flags [FP.], seq 1440619961:1440621421, ack 1195689526, win 65535, length 1460
+1795966064.021282 IP 10.0.0.2.55929 > 10.0.0.1.5001: Flags [FP.], seq 1440619961:1440621421, ack 1195689526, win 65535, length 1460
+== 4: random loss on what rnet sends: 2 MB, delay 10 ms

@@ -1,0 +1,16 @@
+--- a/src/tcp/cc.rs
++++ b/src/tcp/cc.rs
+@@ -187,7 +187,12 @@
+         }
+         let mut acked = a.acked;
+         if self.cwnd < self.ssthresh {
+-            (self.cwnd, acked) = slow_start(self.cwnd, self.ssthresh, acked);
++            // Chapter 11 before its fix: RFC 3465 with L = 2, at most two
++            // segments of growth per ACK.
++            let limited = acked.min(2 * self.mss);
++            let rest = acked - limited;
++            (self.cwnd, acked) = slow_start(self.cwnd, self.ssthresh, limited);
++            acked += rest;
+         }
+         // One segment per window's worth of acknowledged bytes: one
+         // segment per round trip, however the receiver spaces its ACKs.

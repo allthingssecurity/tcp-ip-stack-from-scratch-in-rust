@@ -1,0 +1,10 @@
+[package]
+name = "xsk"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.97"
+resolver = "3"
+
+[dependencies]
+aya = "=0.14.0"
+libc = "0.2"

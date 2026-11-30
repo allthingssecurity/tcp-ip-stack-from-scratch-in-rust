@@ -1,0 +1,102 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 15:54 UTC
+steer attached to xv0 (Driver), frames for 10.14.0.2 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/xv0
+== 1: rping answers the peer's ping
+PING 10.14.0.2 (10.14.0.2) 56(84) bytes of data.
+64 bytes from 10.14.0.2: icmp_seq=1 ttl=64 time=0.393 ms
+64 bytes from 10.14.0.2: icmp_seq=2 ttl=64 time=0.202 ms
+64 bytes from 10.14.0.2: icmp_seq=3 ttl=64 time=0.217 ms
+
+--- 10.14.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 415ms
+rtt min/avg/max/mdev = 0.202/0.270/0.393/0.086 ms
+xsk: xv0 queue 0, copy (XDP_OPTIONS zero-copy: no), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+rping: answering on xsk:xv0:0:copy as 10.14.0.2 (02:00:00:00:0e:02)
+1795967684.198794 In  IP 10.14.0.1 > 10.14.0.2: ICMP echo request, id 21140, seq 1, length 64
+1795967684.198794 Out IP 10.14.0.2 > 10.14.0.1: ICMP echo reply, id 21140, seq 1, length 64
+1795967684.405322 In  IP 10.14.0.1 > 10.14.0.2: ICMP echo request, id 21140, seq 2, length 64
+1795967684.405322 Out IP 10.14.0.2 > 10.14.0.1: ICMP echo reply, id 21140, seq 2, length 64
+1795967684.613318 In  IP 10.14.0.1 > 10.14.0.2: ICMP echo request, id 21140, seq 3, length 64
+1795967684.613318 Out IP 10.14.0.2 > 10.14.0.1: ICMP echo reply, id 21140, seq 3, length 64
+arp cache:
+  10.14.0.1       02:00:00:00:0e:01  static
+counters:
+  eth_rx                         3
+  ip_rx                          3
+  ip_tx                          3
+  icmp_rx                        3
+  icmp_echo_requests_rx          3
+  icmp_echo_replies_tx           3
+xsk counters:
+  rx_frames                            3
+  rx_batches                           3
+  tx_frames                            3
+  tx_kicks                             3
+  completions                          3
+  fill_ring_now                     2048
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs               11
+== rping pings the peer
+xsk: xv0 queue 0, copy (XDP_OPTIONS zero-copy: no), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+PING 10.14.0.1 (10.14.0.1) 56(84) bytes of data.
+64 bytes from 10.14.0.1: icmp_seq=1 ttl=64 time=0.097 ms
+64 bytes from 10.14.0.1: icmp_seq=2 ttl=64 time=0.143 ms
+--- 10.14.0.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 200ms
+rtt min/avg/max/mdev = 0.097/0.120/0.143/0.023 ms
+== 2: recho
+hello
+1400
+xsk: xv0 queue 0, copy (XDP_OPTIONS zero-copy: no), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+recho: echoing UDP on 10.14.0.2:7
+1795967686.930529 In  IP 10.14.0.1.33395 > 10.14.0.2.7: UDP, length 6
+recho: 6 bytes from 10.14.0.1:33395
+1795967686.930529 Out IP 10.14.0.2.7 > 10.14.0.1.33395: UDP, length 6
+1795967687.940077 In  IP 10.14.0.1.47086 > 10.14.0.2.7: UDP, length 1400
+recho: 1400 bytes from 10.14.0.1:47086
+1795967687.940077 Out IP 10.14.0.2.7 > 10.14.0.1.47086: UDP, length 1400
+recho: echoed 2 datagrams
+arp cache:
+  10.14.0.1       02:00:00:00:0e:01  static
+counters:
+  eth_rx                         2
+  ip_rx                          2
+  ip_tx                          2
+  udp_rx                         2
+  udp_tx                         2
+xsk counters:
+  rx_frames                            2
+  rx_batches                           2
+  tx_frames                            2
+  tx_kicks                             2
+  completions                          2
+  fill_ring_now                     2048
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs                8
+== 3: the XDP program's counters
+xv0: steer attached, target 10.14.0.2
+  redirected to AF_XDP                7
+  passed, not ours                    0
+  passed, no socket                   0
+steer detached from xv0
+== tcpdump -n -tt -r ch14-veth.pcap (on xv1, the peer's side)
+1795967684.198494 IP 10.14.0.1 > 10.14.0.2: ICMP echo request, id 21140, seq 1, length 64
+1795967684.198867 IP 10.14.0.2 > 10.14.0.1: ICMP echo reply, id 21140, seq 1, length 64
+1795967684.405236 IP 10.14.0.1 > 10.14.0.2: ICMP echo request, id 21140, seq 2, length 64
+1795967684.405398 IP 10.14.0.2 > 10.14.0.1: ICMP echo reply, id 21140, seq 2, length 64
+1795967684.613228 IP 10.14.0.1 > 10.14.0.2: ICMP echo request, id 21140, seq 3, length 64
+1795967684.613406 IP 10.14.0.2 > 10.14.0.1: ICMP echo reply, id 21140, seq 3, length 64
+1795967685.715894 IP 10.14.0.2 > 10.14.0.1: ICMP echo request, id 45894, seq 1, length 64
+1795967685.715939 IP 10.14.0.1 > 10.14.0.2: ICMP echo reply, id 45894, seq 1, length 64
+1795967685.916334 IP 10.14.0.2 > 10.14.0.1: ICMP echo request, id 45894, seq 2, length 64
+1795967685.916412 IP 10.14.0.1 > 10.14.0.2: ICMP echo reply, id 45894, seq 2, length 64
+1795967686.930431 IP 10.14.0.1.33395 > 10.14.0.2.7: UDP, length 6
+1795967686.930615 IP 10.14.0.2.7 > 10.14.0.1.33395: UDP, length 6
+1795967687.939969 IP 10.14.0.1.47086 > 10.14.0.2.7: UDP, length 1400
+1795967687.940153 IP 10.14.0.2.7 > 10.14.0.1.47086: UDP, length 1400
+
+== sudo sh veth.sh zc
+steer attached to xv0 (Driver), frames for 10.14.0.2 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/xv0
+rping: bind xv0 queue 0 zero-copy: Operation not supported (os error 95) (the driver has no AF_XDP zero-copy; use :copy)
+rping exit status 1

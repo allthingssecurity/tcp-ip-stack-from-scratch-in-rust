@@ -1,0 +1,3 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 14:51 UTC
+Current hardware settings: RX:		2 TX:		2 
+rx_completed_desc[0]:401499 rx_completed_desc[1]:32422 

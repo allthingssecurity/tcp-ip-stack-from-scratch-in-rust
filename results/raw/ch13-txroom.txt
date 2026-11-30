@@ -1,0 +1,47 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:10 UTC
+-- wrk -t1 -c50 -d10s http://10.0.0.2/16k, tap0 txqueuelen 1000
+tap0 before: kernel rx 0 frames, dropped 0; kernel tx 0 frames, dropped 0
+  120728 requests in 10.00s, 1.86GB read
+Requests/sec:  12070.77
+Transfer/sec:    190.00MB
+tap0 after: kernel rx 1449467 frames, dropped 0; kernel tx 551894 frames, dropped 0
+kernel drop reasons (kfree_skb):
+@other_reason[31]: 37
+@other_reason[3]: 514
+rhttpd: 51 connections, 120778 requests
+  ip_tx                    1449466
+  tcp_tx                   1449466
+  tcp_tx_queue_full            151
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m, tap0 txqueuelen 1000
+tap0 before: kernel rx 1449467 frames, dropped 0; kernel tx 551894 frames, dropped 0
+  1940 requests in 10.00s, 1.91GB read
+  Socket errors: connect 0, read 0, write 0, timeout 20
+Requests/sec:    193.94
+Transfer/sec:    195.44MB
+tap0 after: kernel rx 2877056 frames, dropped 0; kernel tx 1045610 frames, dropped 92694
+kernel drop reasons (kfree_skb):
+@full_ring[tun_net_xmit, tap0]: 92694
+@other_reason[33]: 9
+@other_reason[31]: 21
+@other_reason[41]: 128
+@other_reason[3]: 2384
+rhttpd: 51 connections, 1990 requests
+  ip_tx                    1427588
+  tcp_tx                   1427588
+  tcp_dup_acks_rx               86
+  tcp_retransmits              135
+  tcp_timeouts                 135
+  tcp_tx_queue_full          68127
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m, tap0 txqueuelen 10000
+tap0 before: kernel rx 2877056 frames, dropped 0; kernel tx 1045610 frames, dropped 92694
+  1934 requests in 10.00s, 1.92GB read
+Requests/sec:    193.35
+Transfer/sec:    196.68MB
+tap0 after: kernel rx 4317827 frames, dropped 0; kernel tx 1652415 frames, dropped 92694
+kernel drop reasons (kfree_skb):
+@other_reason[31]: 46
+@other_reason[3]: 6447
+rhttpd: 51 connections, 1984 requests
+  ip_tx                    1440770
+  tcp_tx                   1440770
+  tcp_tx_queue_full          29648

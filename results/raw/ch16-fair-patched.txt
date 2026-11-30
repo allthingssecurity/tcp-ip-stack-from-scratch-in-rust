@@ -1,0 +1,81 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 02:15 UTC
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+== round 1: unpatched
+-- wrk -t1 -c50 -d10s http://10.0.0.2/16k.bin
+Transfer/sec:    171.20MB
+== result requests 108720 secs 10.046 rps 10822.6 p50 1697 p99 1090426 p999 1383937 max 1711965 errors connect 0 read 0 write 0 status 0 timeout 0
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m.bin
+  Socket errors: connect 0, read 0, write 0, timeout 2
+Transfer/sec:    128.09MB
+== result requests 1279 secs 10.043 rps 127.4 p50 33357 p99 866069 p999 1481234 max 1637385 errors connect 0 read 0 write 0 status 0 timeout 2
+rginx: 102 connections (0 refused), 110096 requests
+  tcp_tx_queue_full         327066
+ RX: bytes packets errors dropped missed mcast   23820044124 25143616 0 0 0 0   TX: bytes packets errors dropped carrier collsns   2041860757 14479907 0 388 0 0 
+== round 1: churn.patch + fair.patch
+-- wrk -t1 -c50 -d10s http://10.0.0.2/16k.bin
+Transfer/sec:    202.94MB
+== result requests 128467 secs 10.014 rps 12829.4 p50 3699 p99 5361 p999 8999 max 20061 errors connect 0 read 0 write 0 status 0 timeout 0
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m.bin
+Transfer/sec:    228.84MB
+== result requests 2287 secs 10.001 rps 228.7 p50 214628 p99 419348 p999 592801 max 686824 errors connect 0 read 0 write 0 status 0 timeout 0
+rginx: 102 connections (0 refused), 130853 requests
+  tcp_tx_queue_full         606229
+ RX: bytes packets errors dropped missed mcast   28572937661 28357073 0 0 0 0   TX: bytes packets errors dropped carrier collsns   2131863215 15763284 0 388 0 0 
+== round 2: unpatched
+-- wrk -t1 -c50 -d10s http://10.0.0.2/16k.bin
+  Socket errors: connect 0, read 0, write 0, timeout 27
+Transfer/sec:    211.18MB
+== result requests 133515 secs 10.001 rps 13350.0 p50 1614 p99 1393684 p999 1610576 max 1663722 errors connect 0 read 0 write 0 status 0 timeout 27
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m.bin
+Transfer/sec:    228.12MB
+== result requests 2276 secs 10.002 rps 227.6 p50 13567 p99 297481 p999 964276 max 1408806 errors connect 0 read 0 write 0 status 0 timeout 0
+rginx: 102 connections (0 refused), 135891 requests
+  tcp_tx_queue_full         594202
+ RX: bytes packets errors dropped missed mcast   33401839067 31623514 0 0 0 0   TX: bytes packets errors dropped carrier collsns   2225206449 17093199 0 388 0 0 
+== round 2: churn.patch + fair.patch
+-- wrk -t1 -c50 -d10s http://10.0.0.2/16k.bin
+Transfer/sec:    206.49MB
+== result requests 130550 secs 10.001 rps 13053.7 p50 3693 p99 4472 p999 4839 max 10380 errors connect 0 read 0 write 0 status 0 timeout 0
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m.bin
+Transfer/sec:    227.00MB
+== result requests 2269 secs 10.001 rps 226.9 p50 217159 p99 419854 p999 559085 max 585194 errors connect 0 read 0 write 0 status 0 timeout 0
+rginx: 102 connections (0 refused), 132919 requests
+  tcp_tx_queue_full         612906
+ RX: bytes packets errors dropped missed mcast   38170636848 34848521 0 0 0 0   TX: bytes packets errors dropped carrier collsns   2317642043 18412162 0 388 0 0 
+== round 3: unpatched
+-- wrk -t1 -c50 -d10s http://10.0.0.2/16k.bin
+  Socket errors: connect 0, read 0, write 0, timeout 22
+Transfer/sec:    211.79MB
+== result requests 133902 secs 10.001 rps 13388.4 p50 1603 p99 1332473 p999 1582925 max 1663047 errors connect 0 read 0 write 0 status 0 timeout 22
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m.bin
+  Socket errors: connect 0, read 0, write 0, timeout 9
+Transfer/sec:    231.56MB
+== result requests 2313 secs 10.010 rps 231.1 p50 13388 p99 920053 p999 1736294 max 1790489 errors connect 0 read 0 write 0 status 0 timeout 9
+rginx: 102 connections (0 refused), 136315 requests
+  tcp_tx_queue_full         608265
+ RX: bytes packets errors dropped missed mcast   43047565252 38146983 0 0 0 0   TX: bytes packets errors dropped carrier collsns   2411562169 19750626 0 388 0 0 
+== round 3: churn.patch + fair.patch
+-- wrk -t1 -c50 -d10s http://10.0.0.2/16k.bin
+Transfer/sec:    204.51MB
+== result requests 129303 secs 10.002 rps 12928.2 p50 3719 p99 4518 p999 4735 max 10915 errors connect 0 read 0 write 0 status 0 timeout 0
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m.bin
+Transfer/sec:    228.39MB
+== result requests 2282 secs 10.001 rps 228.2 p50 214705 p99 417729 p999 598121 max 677231 errors connect 0 read 0 write 0 status 0 timeout 0
+rginx: 102 connections (0 refused), 131684 requests
+  tcp_tx_queue_full         612821
+ RX: bytes packets errors dropped missed mcast   47809944169 41367161 0 0 0 0   TX: bytes packets errors dropped carrier collsns   2503583429 21064004 0 388 0 0 

@@ -1,0 +1,55 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 00:25-01:20 UTC
+# Final rerun of every chapter's run.sh (chapters 2 to 13) against the rnet of 2026-11-30 (pushed 00:2x UTC),
+# one after the other on one VM, under code/lab/locked.sh with nohup (code/ch13-async/rerun-all.sh, log
+# ~/rerun/all.log). Chapter 8 ran first, on its own (ch08-run.txt). Outputs: ch13-rerun-chNN.txt.
+# Compared with each chapter's quoted output and its results/raw/chNN-run*.txt, after masking times,
+# ports, ISNs, TS values and dates. Deterministic parts (flags, order, relative SEQ/ACK, windows, options,
+# counts) must match; timing and throughput must keep their order and rough ratios.
+
+chapter  run time  result   why
+ch02     6 s       PASS     identical apart from timestamps.
+ch03     85 s      PASS     ARP exchanges identical; the kernel's REACHABLE time is random (15-45 s): this run went
+                            DELAY at 30 s instead of STALE at 44 s. The text says the time is random and names this
+                            run's draw for its own run.
+ch04     51 s      PASS     ping/fragments/TTL identical; netem corrupt is random (9 lost, book 11); the first
+                            8.8.8.8 ping did not hit chapter 4's intermittent unanswered ARP this time (0.75 ms,
+                            book 1002 ms), which the text presents as intermittent.
+ch05     9 s       PASS     identical apart from the resolver's TTLs and answer order and random ports.
+ch06     158 s     PASS     handshakes, options, RSTs, retries, simultaneous open and the window of 63/78 identical;
+                            part 7 sent 3021 segments of 78 bytes (book 3022) and its remainders differ (timing);
+                            in part 1 recho's "TCP connection" line comes before the data segment (the ACK and the
+                            data arrived in separate batches).
+ch07     175 s     DIFFERS  part 1, fixed ISN: the first connection met the previous round's TIME-WAIT entry 63 s
+                            after it began (the script waits 61 s; timer-wheel granularity), so it took a RST and a
+                            retry too (1.002 s, book 0.002 s). Parts 2-4 identical (checksums of random data differ).
+                            Text unchanged (true for the book's run); script fix suggested, not mine to make.
+ch08     183 s     FIXED    rerun after the gso_max_segs fix; text, listings, table and figure 8.3 updated
+                            (warstories-ch08.md story 4). run.sh now restores gso_max_segs at the end.
+ch09     90 s      DIFFERS  in order after ch08: part 5 sws=off shows no runts (1448: 69, 88: 1; book 52: 54) and
+         (fresh)   PASS     part 2's kernel stays ESTAB. Cause: tap0 kept gso_max_segs 1 from chapter 8's run.sh.
+                            On a fresh tap0 (ch13-rerun-ch09-fresh.txt) every quoted line matches.
+ch10     126 s     PASS     on a fresh tap0 (ch13-rerun-ch10-fresh.txt) quoted states, flags and windows match;
+                            section 6 read 24,327,848 bytes (book 24,438,488; in order after ch08 19,655,152).
+                            Not quoted, changed: rflow --states no longer prints "-> gone" lines; in part 4 the
+                            echo now rides on the ACK (book: a pure ACK, then the data); in part 5c the kernel's
+                            ACK and FIN after rnet's FIN are missing from the capture.
+ch11     1148 s    PASS     part 2 identical in shape (Reno 2 fast retransmits, NewReno 1; 0.063-0.074 s; 10.4-10.5
+                            ms apart). Part 1: 18.7/18.7/19.0 Mbit/s (book 18.7/18.8/19.0). Part 3 same order: rnet
+                            1% 6.6-8.9, 0% 1442-1481 Mbit/s (book 1293-1402); kernel to rnet 0% Reno 614-619,
+                            CUBIC 662-691. Exception: the kernel's BBR to rnet at 0% gave 172.5, 227.3, 711.7
+                            (book 693-705); tap0 dropped 23,581 frames towards rnet
+                            during chapters 2 to 11 of the rerun, most likely here (story 5).
+ch12     215 s     DIFFERS  parts 1 and 7 identical; random-loss medians in the same order (rnet SACK 2.055 s,
+                            no SACK 2.602; kernel to rnet 3.478/6.163; kernel to kernel 3.373/6.060). Part 2 with
+                            SACK: 10 of 12 runs 0.073-0.093 s with 5-6 retransmissions (book 0.063-0.064 s, 4-5):
+                            coalesced kernel ACKs plus three SACK blocks per ACK (warstories-ch13.md story 6).
+ch13     35 s      PASS     curl, pipelining (three answers in one segment with the FIN), refusals, redis-cli and
+                            the 17-byte RESP header identical; h2load/wrk/redis-benchmark rates within a few %.
+                            Part 2: nc's FIN came before rnet's answer, so a pure ACK precedes the answer segment.
+
+Listings: python3 code/tools/check-listings.py ch*.md: 15 chapter(s), 0 listing problem(s) (none drifted).
+Text fixed because it became wrong: ch12-sack.md (chapter 8's median, 10.96 -> 8.73 s), ch08 throughout.
+check.sh (rnet as of 01:20 UTC, ch13-check.txt): fmt and clippy clean; cargo test fails in tests/ch18_sim.rs
+(twenty_request_response_seeds), the ch18 writer's work in progress.
+Handed to the lead: code/ch13-async/lead/ (RX_BATCH 64 -> 256, warstories-ch13.md story 5); tap0 settings
+leaking between chapters (story 6).

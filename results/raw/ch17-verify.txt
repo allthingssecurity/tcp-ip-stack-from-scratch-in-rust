@@ -1,0 +1,44 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 19:43 UTC
+== rnet with the icmp.rs and arp.rs fixes
+-- replay: the first input of every signature the campaign saved
+      2 rnet/src/tcp/sack.rs:88 stack: PANIC rnet/src/tcp/sack.rs:88: attempt to add with overflow
+      3 rnet/src/tcp/send.rs:79 stack: PANIC rnet/src/tcp/send.rs:79: range end index 1 out of range for slice of length 0
+      3 rnet/src/tcp/tcb.rs:1471 stack: PANIC rnet/src/tcp/tcb.rs:1544: attempt to subtract with overflow
+      9 targets/src/check.rs:110 stack: no panic
+      3 targets/src/check.rs:151 stack: no panic
+      4 targets/src/check.rs:174 stack: PANIC targets/src/check.rs:175: ICMP 11/1 about a packet to 10.0.0.255
+      5 targets/src/check.rs:174 stack: PANIC targets/src/check.rs:175: ICMP 11/1 about a packet to 255.255.255.255
+      6 targets/src/parsers.rs:69 icmp: no panic
+      7 targets/src/parsers.rs:98 tcp: PANIC targets/src/parsers.rs:98: options that parsed take 44 bytes in our layout
+-- generator, stack, 300 s
+RESULT engine=gen target=stack secs=300 execs=1010538 eps=3368 edges=2098 total=8851 corpus=0 bugs=4 cov=inline-8bit-counters
+  rnet/src/tcp/sack.rs:88 (2x): attempt to add with overflow
+  rnet/src/tcp/send.rs:79 (18x): range end index 8001 out of range for slice of length 8000
+  rnet/src/tcp/tcb.rs:1544 (225x): attempt to subtract with overflow
+  targets/src/check.rs:175 (11665x): ICMP 11/1 about a packet to 255.255.255.255
+-- libFuzzer, stack, 300 s
+NEW BUG at 105.7s: targets/src/check.rs:175 ICMP 11/1 about a packet to 255.255.255.255
+#1245058	DONE   cov: 2004 ft: 7887 corp: 993/2876Kb lim: 8192 exec/s: 4136 rss: 36Mb
+== and with lead/time-exceeded-broadcast.patch (scratch copy)
+patching file src/stack.rs
+Hunk #1 FAILED at 621.
+1 out of 1 hunk FAILED -- saving rejects to file src/stack.rs.rej
+-- replay: the first input of every signature the campaign saved
+      2 rnet/src/tcp/sack.rs:88 stack: PANIC rnet/src/tcp/sack.rs:88: attempt to add with overflow
+      3 rnet/src/tcp/send.rs:79 stack: PANIC rnet/src/tcp/send.rs:79: range end index 1 out of range for slice of length 0
+      3 rnet/src/tcp/tcb.rs:1471 stack: PANIC rnet/src/tcp/tcb.rs:1544: attempt to subtract with overflow
+      9 targets/src/check.rs:110 stack: no panic
+      3 targets/src/check.rs:151 stack: no panic
+      4 targets/src/check.rs:174 stack: PANIC targets/src/check.rs:175: ICMP 11/1 about a packet to 10.0.0.255
+      5 targets/src/check.rs:174 stack: PANIC targets/src/check.rs:175: ICMP 11/1 about a packet to 255.255.255.255
+      6 targets/src/parsers.rs:69 icmp: no panic
+      7 targets/src/parsers.rs:98 tcp: PANIC targets/src/parsers.rs:98: options that parsed take 44 bytes in our layout
+-- generator, stack, 300 s
+RESULT engine=gen target=stack secs=300 execs=1024540 eps=3415 edges=2098 total=8851 corpus=0 bugs=4 cov=inline-8bit-counters
+  rnet/src/tcp/sack.rs:88 (2x): attempt to add with overflow
+  rnet/src/tcp/send.rs:79 (18x): range end index 8001 out of range for slice of length 8000
+  rnet/src/tcp/tcb.rs:1544 (226x): attempt to subtract with overflow
+  targets/src/check.rs:175 (11828x): ICMP 11/1 about a packet to 255.255.255.255
+-- libFuzzer, stack, 300 s
+NEW BUG at 8.1s: targets/src/check.rs:175 ICMP 11/1 about a packet to 255.255.255.255
+#1278796	DONE   cov: 2014 ft: 7913 corp: 997/2738Kb lim: 8192 exec/s: 4248 rss: 36Mb

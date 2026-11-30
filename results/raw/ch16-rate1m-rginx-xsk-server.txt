@@ -1,0 +1,45 @@
+# VM tcp-c3, c3-standard-8, kernel 7.0.0-1018-gcp, 2026-11-30 07:29 UTC
+== rginx-xsk, 2026-11-30T07:29:56Z, 125 s, CPUs 0, 8 online
+steer attached to ens3 (Driver), frames for 10.128.0.55 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens3
+== rginx on queues 0-0, CPUs 0
+xsk: ens3 queue 0, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+rginx: listening on 10.128.0.55:80, 5 files (1065438 bytes) in memory
+rginx: /kv/ -> 10.0.0.1:6379 (kv, pool 8)
+rginx: 120 connections (0 refused), 18067 requests
+rginx: responses: 2xx 18067 3xx 0 4xx 0 5xx 0; refused 0; bytes 18948362461
+upstream: kv requests 0 in 0 exchanges, connects 0, errors 0, timeouts 0, pool waits 0
+rginx: sockets at exit: LISTEN 1
+executor: turns 148556 waits 145574 polls 216554 io_wakes 216432 timer_wakes 1 spawned 120
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                    418035
+  ip_rx                     418035
+  ip_tx                   13524918
+  tcp_rx                    418035
+  tcp_tx                  13524918
+  tcp_rst_rx                    42
+  tcp_passive_opens            120
+  tcp_out_of_window              1
+  tcp_oow_acks_suppressed        4
+  tcp_dup_acks_rx                2
+  tcp_retransmits              178
+  tcp_timeouts                   2
+  tcp_paws_rejected             37
+  tcp_tx_queue_full          48318
+xsk counters (ens3 queue 0):
+  rx_frames                       418035
+  rx_batches                      147072
+  tx_frames                     13524918
+  tx_kicks                        111581
+  completions                   13524918
+  fill_ring_now                     1026
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs           614824
+ens3: steer attached, target 10.128.0.55
+  redirected to AF_XDP           418035
+  passed, not ours                   48
+  passed, no socket                   0
+steer detached from ens3
+== /proc/stat samples

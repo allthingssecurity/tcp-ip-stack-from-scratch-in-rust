@@ -1,0 +1,49 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:47 UTC
+patching file src/socket.rs
+patching file src/stack/tcp.rs
+patching file src/tcp/mod.rs
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+kernel: tcp_max_tw_buckets 32768, ip_local_port_range 32768-60999
+== rginx, max_sockets 1024: wrk -t2 -c10 -d10s, Connection: close
+    Latency   483.40us  137.22us   0.91ms   69.89%
+  Latency Distribution
+     50%  490.00us
+     90%  654.00us
+     99%  797.00us
+  1023 requests in 10.02s, 214.79KB read
+Requests/sec:    102.08
+rginx: 1024 connections (0 refused), 1023 requests
+upstream: kv requests 0 in 0 exchanges, connects 0, errors 0, timeouts 0, pool waits 0
+rginx: sockets at exit: LISTEN 1, TIME-WAIT 1023
+executor: turns 411 waits 21 polls 2994 io_wakes 1968 timer_wakes 1 spawned 1024
+  tcp_passive_opens           1024
+  tcp_listen_drops              70
+== rginx, max_sockets 65536: wrk -t2 -c10 -d10s, Connection: close
+    Latency     2.02ms  685.01us   3.81ms   65.73%
+  Latency Distribution
+     50%    2.18ms
+     90%    2.78ms
+     99%    3.18ms
+  34168 requests in 10.01s, 7.01MB read
+Requests/sec:   3413.43
+rginx: 34179 connections (0 refused), 34175 requests
+upstream: kv requests 0 in 0 exchanges, connects 0, errors 0, timeouts 0, pool waits 0
+rginx: sockets at exit: LISTEN 1, TIME-WAIT 13165
+executor: turns 10424 waits 19 polls 77798 io_wakes 43617 timer_wakes 1 spawned 34179
+  tcp_passive_opens          34179
+  tcp_tw_reused              21003

@@ -1,0 +1,5 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 10:53 UTC
+seeds 1..20000: 20000 passed, 0 failed []; 60419 s of virtual time, 5678082 frames, 2297889129 bytes, in 56.0 s
+work/before/rnet: 55.97 s real, 50.63 s user, 5.32 s sys, 2640997 minor faults, 7600 KB
+seeds 1..20000: 20000 passed, 0 failed []; 60419 s of virtual time, 5678082 frames, 2297889129 bytes, in 62.2 s
+code/rnet: 62.16 s real, 43.08 s user, 19.06 s sys, 9530267 minor faults, 7468 KB

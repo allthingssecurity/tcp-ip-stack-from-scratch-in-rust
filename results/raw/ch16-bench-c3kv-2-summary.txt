@@ -1,0 +1,10 @@
+# chapter 16 benchmark, tag c3kv-2: median (min-max) over rounds; latencies in us; server CPUs = busy CPUs summed over the VM
+
+== kv
+mode        n requests/s                 p50                p99                  p999                   server CPUs        us/request         client CPUs
+rginx-xsk   3 111,077 (109,840-111,666)  3,656 (3,588-3,674) 15,964 (15,825-16,362) 24,199 (23,562-24,460) 1.06 (1.03-1.07)   9.51 (9.42-9.59)   4.17 (4.06-4.43)
+
+== per round: mode load round: requests/s, server count, server CPUs, us/request
+rginx-xsk kv 1: 111076.7, 552572, 1.07, 9.59
+rginx-xsk kv 2: 111665.5, 565306, 1.06, 9.51
+rginx-xsk kv 3: 109839.8, 553270, 1.03, 9.42

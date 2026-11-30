@@ -1,0 +1,10 @@
+[package]
+name = "rnet-fuzz"
+description = "Fuzz targets for rnet: the parsers and Stack::receive"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+rnet = { path = "../.." }

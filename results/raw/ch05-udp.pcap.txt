@@ -1,0 +1,80 @@
+# VM tcp1, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 13:34 UTC
+reading from file /home/user/code/ch05-udp/out/ch05-udp.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+1795959216.215178 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+1795959216.215306 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1795959216.215320 IP (tos 0x0, ttl 64, id 2291, offset 0, flags [DF], proto UDP (17), length 34)
+    10.0.0.1.53104 > 10.0.0.2.7: UDP, length 6
+1795959216.215344 IP (tos 0x0, ttl 64, id 37131, offset 0, flags [DF], proto UDP (17), length 34)
+    10.0.0.2.7 > 10.0.0.1.53104: UDP, length 6
+1795959217.221406 IP (tos 0x0, ttl 64, id 25553, offset 0, flags [+], proto UDP (17), length 1500)
+    10.0.0.1.60683 > 10.0.0.2.7: UDP, length 3000
+1795959217.221423 IP (tos 0x0, ttl 64, id 25553, offset 1480, flags [+], proto UDP (17), length 1500)
+    10.0.0.1 > 10.0.0.2: ip-proto-17
+1795959217.221424 IP (tos 0x0, ttl 64, id 25553, offset 2960, flags [none], proto UDP (17), length 68)
+    10.0.0.1 > 10.0.0.2: ip-proto-17
+1795959217.221588 IP (tos 0x0, ttl 64, id 37132, offset 0, flags [+], proto UDP (17), length 1500)
+    10.0.0.2.7 > 10.0.0.1.60683: UDP, length 3000
+1795959217.221600 IP (tos 0x0, ttl 64, id 37132, offset 1480, flags [+], proto UDP (17), length 1500)
+    10.0.0.2 > 10.0.0.1: ip-proto-17
+1795959217.221602 IP (tos 0x0, ttl 64, id 37132, offset 2960, flags [none], proto UDP (17), length 68)
+    10.0.0.2 > 10.0.0.1: ip-proto-17
+1795959218.225222 IP (tos 0x0, ttl 64, id 49833, offset 0, flags [DF], proto UDP (17), length 29)
+    10.0.0.1.56575 > 10.0.0.2.7: UDP, length 1
+1795959218.225245 IP (tos 0x0, ttl 64, id 49834, offset 0, flags [DF], proto UDP (17), length 29)
+    10.0.0.1.56575 > 10.0.0.2.7: UDP, length 1
+1795959218.225354 IP (tos 0x0, ttl 64, id 37133, offset 0, flags [DF], proto UDP (17), length 29)
+    10.0.0.2.7 > 10.0.0.1.56575: UDP, length 1
+1795959218.225370 IP (tos 0x0, ttl 64, id 37134, offset 0, flags [DF], proto UDP (17), length 29)
+    10.0.0.2.7 > 10.0.0.1.56575: UDP, length 1
+1795959219.225443 IP (tos 0x0, ttl 64, id 49835, offset 0, flags [DF], proto UDP (17), length 29)
+    10.0.0.1.56575 > 10.0.0.2.7: UDP, length 1
+1795959219.225656 IP (tos 0x0, ttl 64, id 37135, offset 0, flags [DF], proto UDP (17), length 29)
+    10.0.0.2.7 > 10.0.0.1.56575: UDP, length 1
+1795959219.225696 IP (tos 0xc0, ttl 64, id 49270, offset 0, flags [none], proto ICMP (1), length 57)
+    10.0.0.1 > 10.0.0.2: ICMP 10.0.0.1 udp port 56575 unreachable, length 37
+	IP (tos 0x0, ttl 64, id 37135, offset 0, flags [DF], proto UDP (17), length 29)
+    10.0.0.2.7 > 10.0.0.1.56575: UDP, length 1
+1795959219.227554 IP (tos 0x0, ttl 64, id 20630, offset 0, flags [DF], proto UDP (17), length 29)
+    10.0.0.1.52984 > 10.0.0.2.9999: UDP, length 1
+1795959219.227572 IP (tos 0x0, ttl 64, id 20631, offset 0, flags [DF], proto UDP (17), length 29)
+    10.0.0.1.52984 > 10.0.0.2.9999: UDP, length 1
+1795959219.227702 IP (tos 0x0, ttl 64, id 37136, offset 0, flags [DF], proto ICMP (1), length 57)
+    10.0.0.2 > 10.0.0.1: ICMP 10.0.0.2 udp port 9999 unreachable, length 37
+	IP (tos 0x0, ttl 64, id 20630, offset 0, flags [DF], proto UDP (17), length 29)
+    10.0.0.1.52984 > 10.0.0.2.9999: UDP, length 1
+1795959219.227719 IP (tos 0x0, ttl 64, id 37137, offset 0, flags [DF], proto ICMP (1), length 57)
+    10.0.0.2 > 10.0.0.1: ICMP 10.0.0.2 udp port 9999 unreachable, length 37
+	IP (tos 0x0, ttl 64, id 20631, offset 0, flags [DF], proto UDP (17), length 29)
+    10.0.0.1.52984 > 10.0.0.2.9999: UDP, length 1
+1795959221.221244 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959221.221272 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959221.221307 IP (tos 0x0, ttl 64, id 38745, offset 0, flags [DF], proto UDP (17), length 57)
+    10.0.0.2.56898 > 169.254.169.254.53: 5+ A? example.com. (29)
+1795959221.223987 IP (tos 0x0, ttl 63, id 0, offset 0, flags [none], proto UDP (17), length 89)
+    169.254.169.254.53 > 10.0.0.2.56898: 5 2/0/0 example.com. A 172.66.147.243, example.com. A 104.20.23.154 (61)
+1795959221.227546 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959221.227574 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959221.227593 IP (tos 0x0, ttl 64, id 7436, offset 0, flags [DF], proto UDP (17), length 57)
+    10.0.0.2.59785 > 169.254.169.254.53: 22835+ AAAA? example.com. (29)
+1795959221.245717 IP (tos 0x0, ttl 63, id 0, offset 0, flags [none], proto UDP (17), length 113)
+    169.254.169.254.53 > 10.0.0.2.59785: 22835 2/0/0 example.com. AAAA 2606:4700:10::ac42:93f3, example.com. AAAA 2606:4700:10::6814:179a (85)
+1795959221.248391 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959221.248414 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959221.248432 IP (tos 0x0, ttl 64, id 28276, offset 0, flags [DF], proto UDP (17), length 55)
+    10.0.0.2.61488 > 8.8.8.8.53: 51692+ MX? gmail.com. (27)
+1795959221.250708 IP (tos 0x0, ttl 114, id 19228, offset 0, flags [none], proto UDP (17), length 178)
+    8.8.8.8.53 > 10.0.0.2.61488: 51692 5/0/0 gmail.com. MX alt1.gmail-smtp-in.l.google.com. 10, gmail.com. MX alt3.gmail-smtp-in.l.google.com. 30, gmail.com. MX gmail-smtp-in.l.google.com. 5, gmail.com. MX alt4.gmail-smtp-in.l.google.com. 40, gmail.com. MX alt2.gmail-smtp-in.l.google.com. 20 (150)
+1795959221.253100 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959221.253121 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959221.253143 IP (tos 0x0, ttl 64, id 25348, offset 0, flags [DF], proto UDP (17), length 66)
+    10.0.0.2.63224 > 169.254.169.254.53: 52744+ A? no-such-name.invalid. (38)
+1795959221.261072 IP (tos 0x0, ttl 63, id 0, offset 0, flags [none], proto UDP (17), length 141)
+    169.254.169.254.53 > 10.0.0.2.63224: 52744 NXDomain 0/1/0 (113)
+1795959221.298501 ARP, Ethernet (len 6), IPv4 (len 4), Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1795959221.298528 ARP, Ethernet (len 6), IPv4 (len 4), Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1795959221.298565 IP (tos 0x0, ttl 64, id 48485, offset 0, flags [DF], proto UDP (17), length 57)
+    10.0.0.2.57241 > 10.0.0.1.53: 53908+ A? example.com. (29)
+1795959221.298641 IP (tos 0xc0, ttl 64, id 50987, offset 0, flags [none], proto ICMP (1), length 85)
+    10.0.0.1 > 10.0.0.2: ICMP 10.0.0.1 udp port 53 unreachable, length 65
+	IP (tos 0x0, ttl 64, id 48485, offset 0, flags [DF], proto UDP (17), length 57)
+    10.0.0.2.57241 > 10.0.0.1.53: 53908+ A? example.com. (29)

@@ -1,0 +1,59 @@
+# VM v-b, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-30 08:22 UTC
+# run: ch12:1,2,7 (./run.sh 1 2 7) start 08:20:28 UTC
+== 1: the handshake
+rnc: received 0 bytes in 0.002 s
+rnc: TIME-WAIT 10.0.0.2:59251 10.0.0.1:5001 wscale:7,7 rto:1000 backoff:0 rtt:0.352/0.446 mss:1448 snd_wnd:65280 rcv_wnd:262016 unacked:0 segs_out:4 segs_in:2 retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0 ts sack cubic cwnd:10
+1796026829.857228 IP 10.0.0.2.59251 > 10.0.0.1.5001: Flags [S], seq 1552969079, win 65535, options [mss 1460,sackOK,TS val 3533526354 ecr 0,nop,wscale 7], length 0
+1796026829.857268 IP 10.0.0.1.5001 > 10.0.0.2.59251: Flags [S.], seq 1474669984, ack 1552969080, win 65160, options [mss 1460,sackOK,TS val 3501475936 ecr 3533526354,nop,wscale 7], length 0
+1796026829.857328 IP 10.0.0.2.59251 > 10.0.0.1.5001: Flags [.], ack 1474669985, win 2048, options [nop,nop,TS val 3533526354 ecr 3501475936], length 0
+1796026829.857511 IP 10.0.0.2.59251 > 10.0.0.1.5001: Flags [FP.], seq 1552969080:1552969086, ack 1474669985, win 2048, options [nop,nop,TS val 3533526354 ecr 3501475936], length 6
+== 2: four losses in one window, rnet sends 300 kB, 10 ms
+-- sack=on, run 1
+sink: 10.0.0.2:52319 300000 bytes in 0.073 s = 32.9 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796026833.011198000	10.0.0.2	1983215589	1448
+1796026833.011268000	10.0.0.2	1983218485	1448
+1796026833.011272000	10.0.0.2	1983221381	1448
+1796026833.011274000	10.0.0.2	1983224277	1448
+-- sack=on, run 2
+sink: 10.0.0.2:62765 300000 bytes in 0.072 s = 33.3 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 -- sack=on, run 3
+sink: 10.0.0.2:51379 300000 bytes in 0.092 s = 26.0 Mbit/s
+retrans:5 timeouts:0 fast_retrans:1 -- sack=off, run 1
+sink: 10.0.0.2:56895 300000 bytes in 0.093 s = 25.7 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 1796026836.916386000	10.0.0.2	2105046029	1448
+1796026836.926709000	10.0.0.2	2105048925	1448
+1796026836.936990000	10.0.0.2	2105051821	1448
+1796026836.947262000	10.0.0.2	2105054717	1448
+-- sack=off, run 2
+sink: 10.0.0.2:52425 300000 bytes in 0.093 s = 25.8 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 -- sack=off, run 3
+sink: 10.0.0.2:51494 300000 bytes in 0.093 s = 25.9 Mbit/s
+retrans:4 timeouts:0 fast_retrans:1 == 7a: the last of 5 segments lost three times, timestamps on and off
+-- timestamps=off
+sink: 10.0.0.2:64005 7240 bytes in 7.016 s = 0.0 Mbit/s
+retrans:3 timeouts:3 fast_retrans:0 rto:8000 backoff:3 rtt:16.123/8.559
+-- timestamps=on
+sink: 10.0.0.2:60187 7240 bytes in 7.015 s = 0.0 Mbit/s
+retrans:3 timeouts:3 fast_retrans:0 rto:1000 backoff:0 rtt:15.515/7.728
+== 7b: PAWS, an old segment replayed into the window
+-- rnet, timestamps=on
+saved the frame of A: seq 377505150, TS (4003144914, 569712412)
+replayed it with seq 377505350
+rnc received: A*100 B*100 C*100
+  tcp_paws_rejected              1
+-- rnet, timestamps=off
+saved the frame of A: seq 62739178, TS None
+replayed it with seq 62739378
+rnc received: A*100 B*100 A*100
+  tcp_out_of_window              2
+-- the kernel on both ends, net.ipv4.tcp_timestamps=1
+saved the frame of A: seq 3937824240, TS (1889230825, 1328871137)
+replayed it with seq 3937824440
+cat: 300 bytes: A*100 B*100 C*100
+TcpExtPAWSEstab                 1                  0.0
+-- the kernel on both ends, net.ipv4.tcp_timestamps=0
+saved the frame of A: seq 4226311097, TS None
+replayed it with seq 4226311297
+cat: 300 bytes: A*100 B*100 A*100
+TcpExtDelayedACKLost            1                  0.0
+# exit status 0 end 08:21:17 UTC

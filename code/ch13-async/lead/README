@@ -1,0 +1,40 @@
+Chapter 13, final rerun: one bug in run.rs, which chapter 13 leaves
+alone (run.rs is chapter 14's code). See results/raw/warstories-ch13.md, story 5, and
+results/raw/ch13-txroom.txt.
+
+rx-batch.patch: RX_BATCH 64 -> 256.
+
+The driver (rnet::run and the executor's DevDriver) reads at most
+RX_BATCH = 64 frames per turn and then lets TCP fill the TAP's transmit
+queue, 256 frames, all written in the same turn. Every frame written to
+the TAP is received by the kernel inside our write(2), and the kernel's
+TCP answers it (an ACK for every second segment) into the TAP's queue in
+the other direction, a ring of txqueuelen = 1000 frames. With 50
+connections each fetching 1 MiB from rhttpd (txroom.sh), rnet writes up
+to 256 frames and reads 64 per turn, the answers pile up and the kernel
+drops what does not fit: tap0's TX "dropped" counter and bpftrace's
+kfree_skb reason FULL_RING in tun_net_xmit. The lost ACKs cost rnet
+retransmission timeouts and wrk timeouts.
+
+Reading at least as many frames per turn as one flush can write keeps
+the queues balanced. A batch of 256 changes nothing for small loads (the
+read stops at EAGAIN), and the AF_XDP device reads what its ring holds
+up to the same budget, so chapter 14 should rerun chapter 14's
+measurements after applying it.
+
+Apply from code/rnet:
+  patch -p1 < ../ch13-async/lead/rx-batch.patch
+Checked on tcp4 with a patched copy of rnet outside ~/code (BIN=... sh
+txroom.sh): results/raw/ch13-txroom-patched.txt.
+
+Result with the patch (ch13-txroom-patched.txt): no drop on tap0 in any of
+the three runs, no retransmission in rnet, 5 to 8% more throughput. But
+wrk still saw timeouts (14 at 16 KiB, 1 and 3 at 1 MiB) with no
+retransmission at all, and tcp_tx_queue_full rose from 151 to 178,271 at
+16 KiB. Likely (not proven): Stack::tcp_poll (stack/tcp.rs) walks the
+sockets in the same order every turn, so with a full queue the first
+sockets always go and the last wait. A round-robin starting point there
+would be the second half of the fix.
+
+rx-batch.patch: run.rs already has RX_BATCH = 256 (checked
+2026-11-30); nothing to apply.

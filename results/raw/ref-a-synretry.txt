@@ -1,0 +1,46 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 12:54 UTC
+net.ipv4.tcp_syn_retries = 6
+net.ipv4.tcp_syn_linear_timeouts = 4
+net.ipv4.tcp_synack_retries = 5
+
+$ tc -n b qdisc add dev vb handle ffff: ingress
+
+$ tc -n b filter add dev vb parent ffff: protocol ip flower ip_proto tcp dst_port 5002 action drop
+
+$ ip netns exec a reftool.py connect 10.0.3.2 5002 syn
+[ 133.722] client: connect failed after 133.722 s: ETIMEDOUT
+
+$ tcpdump -n -tt -r a-synretry.pcap
+1795956860.013087 IP 10.0.3.1.42996 > 10.0.3.2.5002: Flags [S], seq 1389122698, win 64240, options [mss 1460,sackOK,TS val 416156350 ecr 0,nop,wscale 10], length 0
+1795956861.062927 IP 10.0.3.1.42996 > 10.0.3.2.5002: Flags [S], seq 1389122698, win 64240, options [mss 1460,sackOK,TS val 416157400 ecr 0,nop,wscale 10], length 0
+1795956862.086949 IP 10.0.3.1.42996 > 10.0.3.2.5002: Flags [S], seq 1389122698, win 64240, options [mss 1460,sackOK,TS val 416158424 ecr 0,nop,wscale 10], length 0
+1795956863.110941 IP 10.0.3.1.42996 > 10.0.3.2.5002: Flags [S], seq 1389122698, win 64240, options [mss 1460,sackOK,TS val 416159448 ecr 0,nop,wscale 10], length 0
+1795956864.134924 IP 10.0.3.1.42996 > 10.0.3.2.5002: Flags [S], seq 1389122698, win 64240, options [mss 1460,sackOK,TS val 416160472 ecr 0,nop,wscale 10], length 0
+1795956865.158938 IP 10.0.3.1.42996 > 10.0.3.2.5002: Flags [S], seq 1389122698, win 64240, options [mss 1460,sackOK,TS val 416161496 ecr 0,nop,wscale 10], length 0
+1795956867.206959 IP 10.0.3.1.42996 > 10.0.3.2.5002: Flags [S], seq 1389122698, win 64240, options [mss 1460,sackOK,TS val 416163544 ecr 0,nop,wscale 10], length 0
+1795956871.238915 IP 10.0.3.1.42996 > 10.0.3.2.5002: Flags [S], seq 1389122698, win 64240, options [mss 1460,sackOK,TS val 416167576 ecr 0,nop,wscale 10], length 0
+1795956879.558950 IP 10.0.3.1.42996 > 10.0.3.2.5002: Flags [S], seq 1389122698, win 64240, options [mss 1460,sackOK,TS val 416175896 ecr 0,nop,wscale 10], length 0
+1795956895.942974 IP 10.0.3.1.42996 > 10.0.3.2.5002: Flags [S], seq 1389122698, win 64240, options [mss 1460,sackOK,TS val 416192280 ecr 0,nop,wscale 10], length 0
+1795956928.199006 IP 10.0.3.1.42996 > 10.0.3.2.5002: Flags [S], seq 1389122698, win 64240, options [mss 1460,sackOK,TS val 416224536 ecr 0,nop,wscale 10], length 0
+  (tcpdump) 11 packets captured
+  (tcpdump) 11 packets received by filter
+  (tcpdump) 0 packets dropped by kernel
+
+$ gaps between SYNs (from the capture)
+SYN 0 at +0.000 s
+SYN 1 at +1.050 s, 1.050 s after the previous one
+SYN 2 at +2.074 s, 1.024 s after the previous one
+SYN 3 at +3.098 s, 1.024 s after the previous one
+SYN 4 at +4.122 s, 1.024 s after the previous one
+SYN 5 at +5.146 s, 1.024 s after the previous one
+SYN 6 at +7.194 s, 2.048 s after the previous one
+SYN 7 at +11.226 s, 4.032 s after the previous one
+SYN 8 at +19.546 s, 8.320 s after the previous one
+SYN 9 at +35.930 s, 16.384 s after the previous one
+SYN 10 at +68.186 s, 32.256 s after the previous one
+
+$ tc -n b -s filter show dev vb ingress
+filter parent ffff: protocol ip pref 49152 flower chain 0 
+filter parent ffff: protocol ip pref 49152 flower chain 0 handle 0x1 
+  dst_port 5002
+	Sent 660 bytes 11 pkt (dropped 11, overlimits 0 requeues 0) 

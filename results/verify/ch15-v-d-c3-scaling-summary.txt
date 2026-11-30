@@ -1,0 +1,16 @@
+# chapter 15 scaling (http): median (min-max) of the rounds; server CPUs = busy share summed over all its CPUs
+ N mode    n requests/s                     p50 us             p99 us                 server CPUs          us/request           client CPUs (of all)    
+ 1 nginx   1 205,859                        1,940              2,070                  1.01                 4.88                 3.10 (of 16)
+ 1 rnet    1 506,309                        770                860                    1.01                 1.99                 4.94 (of 16)
+ 2 nginx   1 363,313                        1,100              1,180                  2.01                 5.53                 5.39 (of 16)
+ 2 rnet    1 1,043,953                      361                544                    2.01                 1.92                 11.01 (of 16)
+ 4 nginx   1 674,769                        595                704                    4.01                 5.94                 9.21 (of 16)
+ 4 rnet    1 1,259,243                      263                550                    4.01                 3.19                 13.41 (of 16)
+
+== per run: requests/s, server CPUs, us/request, busiest client CPU, server CPUs busy/softirq
+N=1 nginx 1: 205,859 rps, 1.01, 4.88 us, client top 30%; 0=100/24 1=0/0 2=0/0 3=0/0 4=0/0 5=0/0 6=0/0 7=0/0
+N=1 rnet 1: 506,309 rps, 1.01, 1.99 us, client top 41%; 0=100/11 1=0/0 2=0/0 3=0/0 4=0/0 5=0/0 6=0/0 7=0/0
+N=2 nginx 1: 363,313 rps, 2.01, 5.53 us, client top 51%; 0=100/32 1=100/34 2=0/0 3=0/0 4=0/0 5=0/0 6=0/0 7=0/0
+N=2 rnet 1: 1,043,953 rps, 2.01, 1.92 us, client top 94%; 0=100/11 1=100/11 2=0/0 3=0/0 4=0/0 5=0/0 6=0/0 7=0/0
+N=4 nginx 1: 674,769 rps, 4.01, 5.94 us, client top 87%; 0=100/27 1=100/29 2=100/32 3=100/27 4=0/0 5=0/0 6=0/0 7=0/0
+N=4 rnet 1: 1,259,243 rps, 4.01, 3.19 us, client top 100%; 0=100/11 1=100/10 2=100/14 3=100/13 4=0/0 5=0/0 6=0/0 7=0/0

@@ -1,0 +1,63 @@
+# VM tcp3, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 19:51 UTC
+== 3: four losses in one window, the kernel sends 300 kB to rnet
+-- rnet sack=on
+received 300000 bytes in 0.053 s
+
+		oif "tap0" tcp dport 5002 ip length > 100 numgen inc mod 100000 { 40, 42, 44, 46 } counter packets 4 bytes 6000 drop
+[   0.054] client: sendall(300000) returned after 0.032 s
+[   0.074] client: EOF from server, 0.052 s after the first byte
+-- rnet sack=off
+received 300000 bytes in 0.053 s
+
+		oif "tap0" tcp dport 5002 ip length > 100 numgen inc mod 100000 { 40, 42, 44, 46 } counter packets 4 bytes 6000 drop
+[   0.053] client: sendall(300000) returned after 0.032 s
+[   0.074] client: EOF from server, 0.053 s after the first byte
+== 5: random loss on what the kernel sends to rnet: 2 MB, 10 ms
+-- loss 1%, rnet sack=on, run 1
+received 2000000 bytes in 1.122 s
+TcpRetransSegs 14 0.0;TcpExtTCPSackRecovery 12 0.0;TcpExtTCPFastRetrans 14 0.0;TcpExtTCPSackMerged 215 0.0;TcpExtTCPSackShiftFallback 14 0.0;
+-- loss 1%, rnet sack=on, run 2
+received 2000000 bytes in 1.210 s
+TcpRetransSegs 18 0.0;TcpExtTCPSackRecovery 15 0.0;TcpExtTCPLostRetransmit 1 0.0;TcpExtTCPFastRetrans 18 0.0;TcpExtTCPSackMerged 291 0.0;TcpExtTCPSackShiftFallback 17 0.0;
+-- loss 1%, rnet sack=on, run 3
+received 2000000 bytes in 1.249 s
+TcpRetransSegs 17 0.0;TcpExtTCPSackRecovery 15 0.0;TcpExtTCPLostRetransmit 1 0.0;TcpExtTCPFastRetrans 17 0.0;TcpExtTCPSackMerged 335 0.0;TcpExtTCPSackShiftFallback 16 0.0;
+-- loss 1%, rnet sack=off, run 1
+received 2000000 bytes in 0.889 s
+TcpRetransSegs 11 0.0;TcpExtTCPRenoRecovery 10 0.0;TcpExtTCPFastRetrans 11 0.0;
+-- loss 1%, rnet sack=off, run 2
+received 2000000 bytes in 1.548 s
+TcpRetransSegs 20 0.0;TcpExtTCPRenoRecovery 18 0.0;TcpExtTCPFastRetrans 20 0.0;
+-- loss 1%, rnet sack=off, run 3
+received 2000000 bytes in 1.521 s
+TcpRetransSegs 17 0.0;TcpExtTCPRenoRecovery 15 0.0;TcpExtTCPFastRetrans 17 0.0;
+-- loss 5%, rnet sack=on, run 1
+received 2000000 bytes in 3.682 s
+TcpRetransSegs 60 0.0;TcpExtTCPSackRecovery 50 0.0;TcpExtTCPFastRetrans 60 0.0;TcpExtTCPSackMerged 227 0.0;TcpExtTCPSackShiftFallback 57 0.0;
+-- loss 5%, rnet sack=on, run 2
+received 2000000 bytes in 3.920 s
+TcpRetransSegs 70 0.0;TcpExtTCPSackRecovery 46 0.0;TcpExtTCPLostRetransmit 4 0.0;TcpExtTCPFastRetrans 67 0.0;TcpExtTCPTimeouts 2 0.0;TcpExtTCPSackRecoveryFail 1 0.0;TcpExtTCPSackMerged 303 0.0;TcpExtTCPSackShiftFallback 59 0.0;
+-- loss 5%, rnet sack=on, run 3
+received 2000000 bytes in 3.097 s
+TcpRetransSegs 60 0.0;TcpExtTCPSackRecovery 44 0.0;TcpExtTCPLostRetransmit 1 0.0;TcpExtTCPFastRetrans 60 0.0;TcpExtTCPSackMerged 303 0.0;TcpExtTCPSackShiftFallback 57 0.0;
+-- loss 5%, rnet sack=on, run 4
+received 2000000 bytes in 4.155 s
+TcpRetransSegs 73 0.0;TcpExtTCPSackRecovery 53 0.0;TcpExtTCPLostRetransmit 3 0.0;TcpExtTCPFastRetrans 68 0.0;TcpExtTCPTimeouts 3 0.0;TcpExtTCPSackRecoveryFail 2 0.0;TcpExtTCPSackMerged 237 0.0;TcpExtTCPSackShiftFallback 66 0.0;
+-- loss 5%, rnet sack=on, run 5
+received 2000000 bytes in 4.528 s
+TcpRetransSegs 89 0.0;TcpExtTCPSackRecovery 65 0.0;TcpExtTCPLostRetransmit 4 0.0;TcpExtTCPFastRetrans 88 0.0;TcpExtTCPTimeouts 1 0.0;TcpExtTCPSackRecoveryFail 1 0.0;TcpExtTCPSackMerged 247 0.0;TcpExtTCPSackShiftFallback 79 0.0;
+-- loss 5%, rnet sack=off, run 1
+received 2000000 bytes in 4.572 s
+TcpRetransSegs 217 0.0;TcpExtTCPRenoRecovery 30 0.0;TcpExtTCPLostRetransmit 39 0.0;TcpExtTCPFastRetrans 42 0.0;TcpExtTCPTimeouts 7 0.0;TcpExtTCPRenoRecoveryFail 6 0.0;
+-- loss 5%, rnet sack=off, run 2
+received 2000000 bytes in 7.073 s
+TcpRetransSegs 99 0.0;TcpExtTCPRenoRecovery 50 0.0;TcpExtTCPLostRetransmit 9 0.0;TcpExtTCPFastRetrans 65 0.0;TcpExtTCPTimeouts 13 0.0;TcpExtTCPRenoRecoveryFail 9 0.0;
+-- loss 5%, rnet sack=off, run 3
+received 2000000 bytes in 6.566 s
+TcpRetransSegs 88 0.0;TcpExtTCPRenoRecovery 52 0.0;TcpExtTCPLostRetransmit 2 0.0;TcpExtTCPFastRetrans 67 0.0;TcpExtTCPTimeouts 9 0.0;TcpExtTCPRenoRecoveryFail 6 0.0;
+-- loss 5%, rnet sack=off, run 4
+received 2000000 bytes in 2.725 s
+TcpRetransSegs 57 0.0;TcpExtTCPRenoRecovery 23 0.0;TcpExtTCPLostRetransmit 1 0.0;TcpExtTCPFastRetrans 45 0.0;TcpExtTCPTimeouts 4 0.0;TcpExtTCPRenoRecoveryFail 2 0.0;
+-- loss 5%, rnet sack=off, run 5
+received 2000000 bytes in 7.881 s
+TcpRetransSegs 105 0.0;TcpExtTCPRenoRecovery 43 0.0;TcpExtTCPLostRetransmit 8 0.0;TcpExtTCPFastRetrans 53 0.0;TcpExtTCPTimeouts 15 0.0;TcpExtTCPRenoRecoveryFail 8 0.0;

@@ -1,0 +1,160 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 13:19 UTC
+
+$ nproc
+2
+
+$ ip netns exec c taskset -c 1 wrk -t1 -c10 -d10s [-H "Connection: close"] http://10.0.9.1/
+RUN mode=keepalive run=1 requests=217828 rps=21782 latency_avg=454.57us (no socket errors)
+  both CPUs: per request   76.0 us busy = user  23.8 + system  38.8 + softirq  13.4 + irq  0.0; kernel share 68.6%
+  cpu0     : per request   45.9 us busy = user  15.7 + system  21.2 + softirq   9.0 + irq  0.0; kernel share 65.9%
+  cpu1     : per request   30.1 us busy = user   8.1 + system  17.6 + softirq   4.3 + irq  0.0; kernel share 73.0%
+  softirqs per request: NET_RX 2.00, NET_TX 0.00
+  TIME-WAIT sockets on the server side now: 243
+RUN mode=keepalive run=2 requests=221197 rps=22118 latency_avg=447.64us (no socket errors)
+  both CPUs: per request   75.0 us busy = user  23.6 + system  37.8 + softirq  13.5 + irq  0.0; kernel share 68.5%
+  cpu0     : per request   45.3 us busy = user  15.5 + system  20.8 + softirq   9.0 + irq  0.0; kernel share 65.7%
+  cpu1     : per request   29.8 us busy = user   8.1 + system  17.1 + softirq   4.6 + irq  0.0; kernel share 72.7%
+  softirqs per request: NET_RX 2.00, NET_TX 0.00
+  TIME-WAIT sockets on the server side now: 430
+RUN mode=keepalive run=3 requests=221596 rps=21940 latency_avg=451.28us (no socket errors)
+  both CPUs: per request   75.8 us busy = user  24.2 + system  37.9 + softirq  13.8 + irq  0.0; kernel share 68.1%
+  cpu0     : per request   45.6 us busy = user  15.6 + system  20.8 + softirq   9.3 + irq  0.0; kernel share 65.8%
+  cpu1     : per request   30.1 us busy = user   8.6 + system  17.1 + softirq   4.5 + irq  0.0; kernel share 71.6%
+  softirqs per request: NET_RX 2.00, NET_TX 0.00
+  TIME-WAIT sockets on the server side now: 648
+RUN mode=close run=1 requests=93374 rps=9337 latency_avg=479.24us (no socket errors)
+  both CPUs: per request  187.5 us busy = user  40.2 + system  99.0 + softirq  48.4 + irq  0.0; kernel share 78.6%
+  cpu0     : per request   80.4 us busy = user  24.4 + system  45.0 + softirq  11.0 + irq  0.0; kernel share 69.6%
+  cpu1     : per request  107.3 us busy = user  15.7 + system  54.1 + softirq  37.5 + irq  0.0; kernel share 85.3%
+  softirqs per request: NET_RX 6.02, NET_TX 0.00
+  TIME-WAIT sockets on the server side now: 14038
+RUN mode=close run=2 requests=94472 rps=9354 latency_avg=478.97us (no socket errors)
+  both CPUs: per request  188.0 us busy = user  40.3 + system  98.3 + softirq  49.3 + irq  0.0; kernel share 78.5%
+  cpu0     : per request   81.0 us busy = user  24.5 + system  44.4 + softirq  12.2 + irq  0.0; kernel share 69.8%
+  cpu1     : per request  106.9 us busy = user  15.9 + system  54.0 + softirq  37.0 + irq  0.0; kernel share 85.1%
+  softirqs per request: NET_RX 6.02, NET_TX 0.00
+  TIME-WAIT sockets on the server side now: 13982
+RUN mode=close run=3 requests=93355 rps=9243 latency_avg=486.67us (no socket errors)
+  both CPUs: per request  188.8 us busy = user  40.1 + system 100.2 + softirq  48.6 + irq  0.0; kernel share 78.8%
+  cpu0     : per request   80.8 us busy = user  24.4 + system  45.1 + softirq  11.2 + irq  0.0; kernel share 69.8%
+  cpu1     : per request  108.2 us busy = user  15.7 + system  55.1 + softirq  37.4 + irq  0.0; kernel share 85.4%
+  softirqs per request: NET_RX 6.02, NET_TX 0.00
+  TIME-WAIT sockets on the server side now: 13927
+
+$ wrk output of the first run of each mode
+Running 10s test @ http://10.0.9.1/
+  1 threads and 10 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   454.57us   38.65us   1.46ms   83.51%
+    Req/Sec    21.91k     0.95k   22.92k    79.00%
+  217828 requests in 10.00s, 179.07MB read
+Requests/sec:  21781.70
+Transfer/sec:     17.91MB
+Running 10s test @ http://10.0.9.1/
+  1 threads and 10 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   479.24us  233.81us   6.68ms   69.70%
+    Req/Sec     9.38k   395.88     9.82k    83.00%
+  93374 requests in 10.00s, 76.31MB read
+Requests/sec:   9336.55
+Transfer/sec:      7.63MB
+
+$ traced run, keepalive: bpftrace count.bt and perf stat -a during wrk -d5s
+TRACE mode=keepalive requests=81120 (rps under tracing 15905)
+  nginx system calls: 7.12 per request
+    close                           1.00
+    recvfrom                        1.00
+    pread64                         1.00
+    newfstat                        1.00
+    openat                          1.00
+    newfstatat                      1.00
+    writev                          1.00
+    epoll_wait                      0.11
+  wrk system calls: 5.00 per request
+    epoll_ctl                       2.00
+    epoll_wait                      1.99
+    read                            1.00
+  kernel functions (all processes): 28.10 per request
+    tcp_v4_rcv                      2.01
+    __dev_queue_xmit                2.01
+    veth_xmit                       2.01
+    ip_rcv                          2.01
+    __ip_queue_xmit                 2.01
+    __tcp_transmit_skb              2.01
+    tcp_ack                         2.01
+    net_rx_action                   2.01
+    tcp_rcv_established             2.00
+    ep_poll_callback                2.00
+    sock_def_readable               2.00
+    tcp_write_xmit                  2.00
+    tcp_recvmsg                     2.00
+    tcp_sendmsg                     2.00
+  softirqs (vector 2 = NET_TX, 3 = NET_RX): 2.15 per request
+    3                               2.01
+    7                               0.07
+    1                               0.05
+    9                               0.03
+  perf stat -a, per request:
+    raw_syscalls:sys_enter         13.13
+    irq:softirq_entry               2.05
+    net:net_dev_xmit                2.01
+    net:netif_receive_skb           2.01
+    net:netif_rx                    2.01
+    sched:sched_switch              1.94
+
+$ traced run, close: bpftrace count.bt and perf stat -a during wrk -d5s
+TRACE mode=close requests=31983 (rps under tracing 6396)
+  nginx system calls: 11.29 per request
+    close                           2.00
+    epoll_wait                      1.29
+    accept4                         1.00
+    recvfrom                        1.00
+    epoll_ctl                       1.00
+    openat                          1.00
+    pread64                         1.00
+    newfstat                        1.00
+    newfstatat                      1.00
+    writev                          1.00
+  wrk system calls: 13.39 per request
+    epoll_ctl                       6.00
+    fcntl                           2.00
+    close                           1.00
+    connect                         1.00
+    socket                          1.00
+    setsockopt                      1.00
+    read                            1.00
+    epoll_wait                      0.38
+  kernel functions (all processes): 112.17 per request
+    __dev_queue_xmit               10.03
+    tcp_v4_rcv                     10.03
+    veth_xmit                      10.03
+    ip_rcv                         10.03
+    __ip_queue_xmit                 9.03
+    __tcp_transmit_skb              9.03
+    tcp_ack                         9.03
+    net_rx_action                   6.04
+    tcp_data_queue                  6.00
+    tcp_rcv_state_process           5.05
+    tcp_rcv_established             4.98
+    ep_poll_callback                4.90
+    tcp_write_xmit                  4.00
+    sock_def_readable               3.98
+    tcp_close                       2.00
+    tcp_sendmsg                     2.00
+    tcp_recvmsg                     2.00
+    tcp_time_wait                   1.03
+    tcp_v4_connect                  1.00
+    tcp_conn_request                1.00
+    inet_csk_accept                 1.00
+  softirqs (vector 2 = NET_TX, 3 = NET_RX): 6.90 per request
+    3                               6.04
+    9                               0.52
+    7                               0.18
+    1                               0.17
+  perf stat -a, per request:
+    raw_syscalls:sys_enter         25.70
+    irq:softirq_entry               6.63
+    net:net_dev_xmit               10.03
+    net:netif_receive_skb          10.03
+    net:netif_rx                   10.03
+    sched:sched_switch              0.98

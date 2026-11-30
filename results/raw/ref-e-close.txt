@@ -1,0 +1,294 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 13:01 UTC
+net.ipv4.tcp_fin_timeout = 60
+net.ipv4.tcp_tw_reuse = 2
+net.ipv4.tcp_max_tw_buckets = 32768
+
+== e1: orderly close, client first
+[   0.000] server: listening on 5007, mode echo
+
+$ ip netns exec a reftool.py connect 10.0.3.2 5007 hold 0.2
+[   0.001] client: connected in 0.157 ms
+[   0.502] server: accepted 10.0.3.1:44980
+[   0.001] client: echo b'hello'
+[   0.703] server: EOF
+[   0.201] client: closed
+[   0.703] server: closed
+
+$ tcpdump -n -tt -r e-fin.pcap
+1795957311.086016 IP 10.0.3.1.44980 > 10.0.3.2.5007: Flags [S], seq 1380106576, win 64240, options [mss 1460,sackOK,TS val 3303422911 ecr 0,nop,wscale 10], length 0
+1795957311.086046 IP 10.0.3.2.5007 > 10.0.3.1.44980: Flags [S.], seq 3263468163, ack 1380106577, win 65160, options [mss 1460,sackOK,TS val 2022396598 ecr 3303422911,nop,wscale 10], length 0
+1795957311.086060 IP 10.0.3.1.44980 > 10.0.3.2.5007: Flags [.], ack 1, win 63, options [nop,nop,TS val 3303422911 ecr 2022396598], length 0
+1795957311.086231 IP 10.0.3.1.44980 > 10.0.3.2.5007: Flags [P.], seq 1:6, ack 1, win 63, options [nop,nop,TS val 3303422911 ecr 2022396598], length 5
+1795957311.086244 IP 10.0.3.2.5007 > 10.0.3.1.44980: Flags [.], ack 6, win 64, options [nop,nop,TS val 2022396598 ecr 3303422911], length 0
+1795957311.086331 IP 10.0.3.2.5007 > 10.0.3.1.44980: Flags [P.], seq 1:6, ack 6, win 64, options [nop,nop,TS val 2022396598 ecr 3303422911], length 5
+1795957311.086341 IP 10.0.3.1.44980 > 10.0.3.2.5007: Flags [.], ack 6, win 63, options [nop,nop,TS val 3303422911 ecr 2022396598], length 0
+1795957311.286786 IP 10.0.3.1.44980 > 10.0.3.2.5007: Flags [F.], seq 6, ack 6, win 63, options [nop,nop,TS val 3303423111 ecr 2022396598], length 0
+1795957311.287111 IP 10.0.3.2.5007 > 10.0.3.1.44980: Flags [F.], seq 6, ack 7, win 64, options [nop,nop,TS val 2022396799 ecr 3303423111], length 0
+1795957311.287125 IP 10.0.3.1.44980 > 10.0.3.2.5007: Flags [.], ack 7, win 63, options [nop,nop,TS val 3303423112 ecr 2022396799], length 0
+  (tcpdump) 10 packets captured
+  (tcpdump) 10 packets received by filter
+  (tcpdump) 0 packets dropped by kernel
+
+$ ip netns exec a ss -tino state time-wait, every second until it is gone
++1.0 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,58sec,0)
+	
++2.0 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,57sec,0)
+	
++3.1 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,56sec,0)
+	
++4.1 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,55sec,0)
+	
++5.1 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,54sec,0)
+	
++6.1 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,53sec,0)
+	
++7.1 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,52sec,0)
+	
++8.1 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,51sec,0)
+	
++9.2 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,50sec,0)
+	
++10.2 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,49sec,0)
+	
++11.2 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,48sec,0)
+	
++12.2 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,47sec,0)
+	
++13.2 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,46sec,0)
+	
++14.2 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,45sec,0)
+	
++15.3 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,44sec,0)
+	
++16.3 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,43sec,0)
+	
++17.3 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,42sec,0)
+	
++18.3 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,41sec,0)
+	
++19.3 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,40sec,0)
+	
++20.3 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,39sec,0)
+	
++21.3 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,38sec,0)
+	
++22.4 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,37sec,0)
+	
++23.4 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,36sec,0)
+	
++24.4 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,35sec,0)
+	
++25.4 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,34sec,0)
+	
++26.4 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,33sec,0)
+	
++27.4 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,32sec,0)
+	
++28.5 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,31sec,0)
+	
++29.5 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,30sec,0)
+	
++30.5 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,29sec,0)
+	
++31.5 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,28sec,0)
+	
++32.5 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,27sec,0)
+	
++33.5 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,26sec,0)
+	
++34.6 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,25sec,0)
+	
++35.6 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,24sec,0)
+	
++36.6 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,23sec,0)
+	
++37.6 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,22sec,0)
+	
++38.6 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,21sec,0)
+	
++39.6 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,20sec,0)
+	
++40.7 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,19sec,0)
+	
++41.7 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,18sec,0)
+	
++42.7 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,17sec,0)
+	
++43.7 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,16sec,0)
+	
++44.7 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,15sec,0)
+	
++45.7 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,14sec,0)
+	
++46.8 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,13sec,0)
+	
++47.8 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,12sec,0)
+	
++48.8 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,11sec,0)
+	
++49.8 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,10sec,0)
+	
++50.8 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,9.163ms,0)
+	
++51.8 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,8.147ms,0)
+	
++52.8 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,7.131ms,0)
+	
++53.9 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,6.115ms,0)
+	
++54.9 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,5.099ms,0)
+	
++55.9 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,4.084ms,0)
+	
++56.9 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,3.067ms,0)
+	
++57.9 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,2.050ms,0)
+	
++58.9 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,1.033ms,0)
+	
++60.0 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,017ms,0)
+	
++61.0 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,,0)
+	
++62.0 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,,0)
+	
++63.0 s: 0 0 10.0.3.1:44980 10.0.3.2:5007 timer:(timewait,,0)
+	
++64.0 s: no TIME-WAIT socket left
+
+== e2: half-close
+[   0.000] server: listening on 5008, mode halfclose 1
+
+$ ip netns exec a reftool.py connect 10.0.3.2 5008 halfclose 1 --ss=a,b
+[   0.000] client: connected in 0.157 ms
+[   0.502] server: accepted 10.0.3.1:56392
+[   0.008] ss -tino in a (after connect):
+State Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+ESTAB 0      0           10.0.3.1:56392     10.0.3.2:5008
+	 ts sack cubic wscale:10,10 rto:201 rtt:0.047/0.023 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:10 bytes_acked:1 segs_out:2 segs_in:1 send 2464680851bps lastsnd:6 lastrcv:6 lastack:6 pacing_rate 4929361696bps delivered:1 app_limited rcv_space:14480 rcv_ssthresh:64088 minrtt:0.047 snd_wnd:65160
+[   0.016] ss -tino in b (after connect):
+State Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+ESTAB 0      0           10.0.3.2:5008     10.0.3.1:56392
+	 ts sack cubic wscale:10,10 rto:201 rtt:0.027/0.013 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:10 segs_in:2 send 4290370370bps lastsnd:13 lastrcv:13 lastack:13 pacing_rate 8580740736bps delivered:1 app_limited rcv_space:14480 rcv_ssthresh:64088 minrtt:0.027 snd_wnd:64512
+[   0.016] client: sent 1000 bytes, shutdown(SHUT_WR)
+[   0.518] server: EOF after 1000 bytes; still sending for 1 s
+[   0.525] ss -tino in a (client half-closed, server still open):
+State      Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+FIN-WAIT-2 0      0           10.0.3.1:56392     10.0.3.2:5008
+	 ts sack cubic wscale:10,10 rto:206 rtt:5.09/10.099 mss:1448 pmtu:1500 rcvmss:536 advmss:1448 cwnd:10 bytes_sent:1000 bytes_acked:1002 segs_out:4 segs_in:3 data_segs_out:1 send 22758350bps lastsnd:506 lastrcv:522 lastack:465 pacing_rate 45512224bps delivery_rate 286832bps delivered:3 busy:41ms rcv_space:14480 rcv_ssthresh:64088 minrtt:0.047 snd_wnd:66560
+[   0.532] ss -tino in b (client half-closed, server still open):
+State      Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+CLOSE-WAIT 0      0           10.0.3.2:5008     10.0.3.1:56392
+	 ts sack cubic wscale:10,10 rto:201 rtt:0.027/0.013 ato:40 mss:1448 pmtu:1500 rcvmss:1000 advmss:1448 cwnd:10 bytes_received:1001 segs_out:2 segs_in:4 data_segs_in:1 send 4290370370bps lastsnd:529 lastrcv:513 lastack:513 pacing_rate 8580740736bps delivered:1 app_limited rcv_rtt:16 rcv_space:14480 rcv_ssthresh:65564 minrtt:0.027 snd_wnd:64512
+[   1.518] server: sent 2000 bytes, closing
+[   1.519] server: closed
+[   1.017] client: read 2000 bytes, then EOF
+[   1.017] client: closed
+
+$ tcpdump -n -tt -r e-halfclose.pcap
+1795957376.887501 IP 10.0.3.1.56392 > 10.0.3.2.5008: Flags [S], seq 3851108917, win 64240, options [mss 1460,sackOK,TS val 3290004983 ecr 0,nop,wscale 10], length 0
+1795957376.887531 IP 10.0.3.2.5008 > 10.0.3.1.56392: Flags [S.], seq 1371985136, ack 3851108918, win 65160, options [mss 1460,sackOK,TS val 3857793812 ecr 3290004983,nop,wscale 10], length 0
+1795957376.887545 IP 10.0.3.1.56392 > 10.0.3.2.5008: Flags [.], ack 1, win 63, options [nop,nop,TS val 3290004983 ecr 3857793812], length 0
+1795957376.903504 IP 10.0.3.1.56392 > 10.0.3.2.5008: Flags [P.], seq 1:1001, ack 1, win 63, options [nop,nop,TS val 3290004999 ecr 3857793812], length 1000
+1795957376.903539 IP 10.0.3.2.5008 > 10.0.3.1.56392: Flags [.], ack 1001, win 65, options [nop,nop,TS val 3857793828 ecr 3290004999], length 0
+1795957376.903571 IP 10.0.3.1.56392 > 10.0.3.2.5008: Flags [F.], seq 1001, ack 1, win 63, options [nop,nop,TS val 3290004999 ecr 3857793828], length 0
+1795957376.943941 IP 10.0.3.2.5008 > 10.0.3.1.56392: Flags [.], ack 1002, win 65, options [nop,nop,TS val 3857793869 ecr 3290004999], length 0
+1795957377.903929 IP 10.0.3.2.5008 > 10.0.3.1.56392: Flags [.], seq 1:1449, ack 1002, win 65, options [nop,nop,TS val 3857794829 ecr 3290004999], length 1448
+1795957377.904001 IP 10.0.3.1.56392 > 10.0.3.2.5008: Flags [.], ack 1449, win 66, options [nop,nop,TS val 3290006000 ecr 3857794829], length 0
+1795957377.904006 IP 10.0.3.2.5008 > 10.0.3.1.56392: Flags [P.], seq 1449:2001, ack 1002, win 65, options [nop,nop,TS val 3857794829 ecr 3290004999], length 552
+1795957377.904013 IP 10.0.3.1.56392 > 10.0.3.2.5008: Flags [.], ack 2001, win 69, options [nop,nop,TS val 3290006000 ecr 3857794829], length 0
+1795957377.904131 IP 10.0.3.2.5008 > 10.0.3.1.56392: Flags [F.], seq 2001, ack 1002, win 65, options [nop,nop,TS val 3857794829 ecr 3290006000], length 0
+1795957377.904137 IP 10.0.3.1.56392 > 10.0.3.2.5008: Flags [.], ack 2002, win 69, options [nop,nop,TS val 3290006000 ecr 3857794829], length 0
+  (tcpdump) 13 packets captured
+  (tcpdump) 13 packets received by filter
+  (tcpdump) 0 packets dropped by kernel
+0      0           10.0.3.1:56392     10.0.3.2:5008 timer:(timewait,58sec,0)
+	
+
+== e3: server close() with unread data
+[   0.000] server: listening on 5010, mode unread 0.5
+
+$ ip netns exec a reftool.py connect 10.0.3.2 5010 readreset
+[   0.000] client: connected in 0.164 ms
+[   0.499] server: accepted 10.0.3.1:48156
+[   0.001] client: sent 1000 bytes, reading
+[   0.999] server: close() with unread data in the receive queue
+[   1.000] server: closed
+[   0.501] client: ECONNRESET ([Errno 104] Connection reset by peer)
+[   0.501] client: closed
+
+$ tcpdump -n -tt -r e-unread.pcap
+1795957380.493326 IP 10.0.3.1.48156 > 10.0.3.2.5010: Flags [S], seq 871867477, win 64240, options [mss 1460,sackOK,TS val 2382275666 ecr 0,nop,wscale 10], length 0
+1795957380.493355 IP 10.0.3.2.5010 > 10.0.3.1.48156: Flags [S.], seq 3718066507, ack 871867478, win 65160, options [mss 1460,sackOK,TS val 3252665871 ecr 2382275666,nop,wscale 10], length 0
+1795957380.493368 IP 10.0.3.1.48156 > 10.0.3.2.5010: Flags [.], ack 1, win 63, options [nop,nop,TS val 2382275666 ecr 3252665871], length 0
+1795957380.493659 IP 10.0.3.1.48156 > 10.0.3.2.5010: Flags [P.], seq 1:1001, ack 1, win 63, options [nop,nop,TS val 2382275666 ecr 3252665871], length 1000
+1795957380.493672 IP 10.0.3.2.5010 > 10.0.3.1.48156: Flags [.], ack 1001, win 65, options [nop,nop,TS val 3252665871 ecr 2382275666], length 0
+1795957380.994020 IP 10.0.3.2.5010 > 10.0.3.1.48156: Flags [R.], seq 1, ack 1001, win 65, options [nop,nop,TS val 3252666372 ecr 2382275666], length 0
+  (tcpdump) 6 packets captured
+  (tcpdump) 6 packets received by filter
+  (tcpdump) 0 packets dropped by kernel
+
+== e4: client SO_LINGER {1, 0} then close()
+[   0.000] server: listening on 5011, mode sink
+
+$ ip netns exec a reftool.py connect 10.0.3.2 5011 linger0
+[   0.000] client: connected in 0.158 ms
+[   0.503] server: accepted 10.0.3.1:54904
+[   0.201] client: SO_LINGER {1, 0}, close()
+[   0.201] client: closed
+[   0.703] server: ECONNRESET ([Errno 104] Connection reset by peer)
+[   0.703] server: closed
+
+$ tcpdump -n -tt -r e-linger0.pcap
+1795957383.580582 IP 10.0.3.1.54904 > 10.0.3.2.5011: Flags [S], seq 3296500487, win 64240, options [mss 1460,sackOK,TS val 2744061765 ecr 0,nop,wscale 10], length 0
+1795957383.580610 IP 10.0.3.2.5011 > 10.0.3.1.54904: Flags [S.], seq 3170497471, ack 3296500488, win 65160, options [mss 1460,sackOK,TS val 1765442551 ecr 2744061765,nop,wscale 10], length 0
+1795957383.580625 IP 10.0.3.1.54904 > 10.0.3.2.5011: Flags [.], ack 1, win 63, options [nop,nop,TS val 2744061765 ecr 1765442551], length 0
+1795957383.580771 IP 10.0.3.1.54904 > 10.0.3.2.5011: Flags [P.], seq 1:1001, ack 1, win 63, options [nop,nop,TS val 2744061765 ecr 1765442551], length 1000
+1795957383.580784 IP 10.0.3.2.5011 > 10.0.3.1.54904: Flags [.], ack 1001, win 65, options [nop,nop,TS val 1765442551 ecr 2744061765], length 0
+1795957383.781164 IP 10.0.3.1.54904 > 10.0.3.2.5011: Flags [R.], seq 1001, ack 1, win 63, options [nop,nop,TS val 2744061966 ecr 1765442551], length 0
+  (tcpdump) 6 packets captured
+  (tcpdump) 6 packets received by filter
+  (tcpdump) 0 packets dropped by kernel
+
+$ ip netns exec a nstat (counters changed since the start)
+#kernel
+IpInReceives                    15                 0.0
+IpInDelivers                    15                 0.0
+IpOutRequests                   20                 0.0
+IpOutTransmits                  20                 0.0
+TcpActiveOpens                  4                  0.0
+TcpEstabResets                  2                  0.0
+TcpInSegs                       15                 0.0
+TcpOutSegs                      20                 0.0
+TcpOutRsts                      1                  0.0
+TcpExtTW                        2                  0.0
+TcpExtTCPPureAcks               5                  0.0
+TcpExtTCPAbortOnData            1                  0.0
+TcpExtTCPRcvCoalesce            1                  0.0
+TcpExtTCPOrigDataSent           6                  0.0
+TcpExtTCPDelivered              10                 0.0
+IpExtInOctets                   2817               0.0
+IpExtOutOctets                  4077               0.0
+IpExtInNoECTPkts                15                 0.0
+
+$ ip netns exec b nstat (counters changed since the start)
+#kernel
+IpInReceives                    20                 0.0
+IpInDelivers                    20                 0.0
+IpOutRequests                   14                 0.0
+IpOutTransmits                  14                 0.0
+TcpPassiveOpens                 4                  0.0
+TcpEstabResets                  2                  0.0
+TcpInSegs                       20                 0.0
+TcpOutSegs                      15                 0.0
+TcpOutRsts                      1                  0.0
+TcpExtDelayedACKs               1                  0.0
+TcpExtTCPPureAcks               7                  0.0
+TcpExtTCPHPAcks                 1                  0.0
+TcpExtTCPBacklogCoalesce        1                  0.0
+TcpExtTCPAbortOnClose           1                  0.0
+TcpExtTCPOrigDataSent           5                  0.0
+TcpExtTCPDelivered              5                  0.0
+IpExtInOctets                   4077               0.0
+IpExtOutOctets                  2765               0.0
+IpExtInNoECTPkts                20                 0.0

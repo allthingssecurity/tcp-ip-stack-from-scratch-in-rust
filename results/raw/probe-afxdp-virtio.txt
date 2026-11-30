@@ -1,0 +1,16 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 12:30 UTC
+xsk built with Ubuntu rustc 1.97.1, aya 0.14.0, aya-ebpf 0.2.1
+== driver: virtio_net, queues: rx n/a tx n/a combined 2 (current)
+none    bind ens4 queue 0 zc frame 2048: FAILED: Invalid argument (os error 22) (errno 22) 
+none    bind ens4 queue 0 zc frame 4096: FAILED: Invalid argument (os error 22) (errno 22) 
+none    bind ens4 queue 0 copy frame 2048: ok, zero-copy no 
+none    bind ens4 queue 0 copy frame 4096: ok, zero-copy no 
+native  Error: "attach ens4 in native mode: XdpError(NetlinkError(NetlinkError(Error { messages: [\"virtio_net: XDP expects header/data in single page, any_header_sg required\"], source: Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" } })))" 
+native  Error: "attach ens4 in native mode: XdpError(NetlinkError(NetlinkError(Error { messages: [\"virtio_net: XDP expects header/data in single page, any_header_sg required\"], source: Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" } })))" 
+native  Error: "attach ens4 in native mode: XdpError(NetlinkError(NetlinkError(Error { messages: [\"virtio_net: XDP expects header/data in single page, any_header_sg required\"], source: Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" } })))" 
+native  Error: "attach ens4 in native mode: XdpError(NetlinkError(NetlinkError(Error { messages: [\"virtio_net: XDP expects header/data in single page, any_header_sg required\"], source: Os { code: 22, kind: InvalidInput, message: \"Invalid argument\" } })))" 
+skb     steer attached to ens4 in skb mode, target 10.255.255.254 bind ens4 queue 0 copy frame 2048: ok, zero-copy no 
+skb     steer attached to ens4 in skb mode, target 10.255.255.254 bind ens4 queue 0 copy frame 4096: ok, zero-copy no 
+== dmesg
+== xdp left on ens4: 0
+DONE

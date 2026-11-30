@@ -1,0 +1,31 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 15:11 UTC
+== window 1, run 1
+udpbench: 10.128.0.47:7 64-byte requests, window 1, 5.00 s: sent 18770 received 18770 lost 0 stray 0
+udpbench: 3754 req/s, rtt us p50 252.3 p90 369.4 p99 516.9 p999 710.6 max 2852.1
+== window 1, run 2
+udpbench: 10.128.0.47:7 64-byte requests, window 1, 5.00 s: sent 17956 received 17956 lost 0 stray 0
+udpbench: 3591 req/s, rtt us p50 265.8 p90 376.1 p99 509.1 p999 638.4 max 2919.9
+== window 1, run 3
+udpbench: 10.128.0.47:7 64-byte requests, window 1, 5.00 s: sent 16215 received 16215 lost 0 stray 0
+udpbench: 3243 req/s, rtt us p50 294.9 p90 410.1 p99 550.0 p999 720.3 max 1176.1
+== window 1, run 4
+udpbench: 10.128.0.47:7 64-byte requests, window 1, 5.00 s: sent 15530 received 15530 lost 0 stray 0
+udpbench: 3106 req/s, rtt us p50 307.8 p90 422.9 p99 564.0 p999 701.5 max 1800.0
+== window 1, run 5
+udpbench: 10.128.0.47:7 64-byte requests, window 1, 5.00 s: sent 17560 received 17560 lost 0 stray 0
+udpbench: 3512 req/s, rtt us p50 272.7 p90 374.6 p99 507.2 p999 668.9 max 7119.5
+== window 32, run 1
+udpbench: 10.128.0.47:7 64-byte requests, window 32, 5.00 s: sent 593037 received 593006 lost 0 stray 0
+udpbench: 118600 req/s, rtt us p50 238.3 p90 398.0 p99 587.6 p999 766.2 max 1812.6
+== window 32, run 2
+udpbench: 10.128.0.47:7 64-byte requests, window 32, 5.14 s: sent 538631 received 538535 lost 96 stray 0
+udpbench: 104756 req/s, rtt us p50 239.2 p90 391.4 p99 565.5 p999 737.8 max 1311.6
+== window 32, run 3
+udpbench: 10.128.0.47:7 64-byte requests, window 32, 5.19 s: sent 800 received 0 lost 800 stray 0
+udpbench: 0 req/s, rtt us p50 0.0 p90 0.0 p99 0.0 p999 0.0 max 0.0
+== window 32, run 4
+udpbench: 10.128.0.47:7 64-byte requests, window 32, 5.20 s: sent 800 received 0 lost 800 stray 0
+udpbench: 0 req/s, rtt us p50 0.0 p90 0.0 p99 0.0 p999 0.0 max 0.0
+== window 32, run 5
+udpbench: 10.128.0.47:7 64-byte requests, window 32, 5.20 s: sent 800 received 0 lost 800 stray 0
+udpbench: 0 req/s, rtt us p50 0.0 p90 0.0 p99 0.0 p999 0.0 max 0.0

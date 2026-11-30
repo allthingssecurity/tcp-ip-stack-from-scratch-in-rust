@@ -1,0 +1,16 @@
+# VM tcp2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:24 UTC
+# sh frag.sh
+-- a 3,000-byte ping (3 fragments), nothing else going on
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+-- 4 first fragments from 10.0.0.1 that never complete, then the ping
+frag.py: 4 first fragments sent
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+-- 10 s later
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+-- 30 s after the fragments
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+  frag_rx                       16
+  frag_reassembled               2
+  frag_dropped                   6
+  frag_timeouts                  4
+  frag_tx                        6

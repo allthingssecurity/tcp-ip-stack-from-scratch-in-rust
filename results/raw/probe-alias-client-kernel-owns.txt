@@ -1,0 +1,21 @@
+# VM tcp-micro1, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-29 11:58 UTC
+== ping -c 3 10.128.0.43 (kernel on tcp-n2 owns the alias)
+PING 10.128.0.43 (10.128.0.43) 56(84) bytes of data.
+64 bytes from 10.128.0.43: icmp_seq=1 ttl=64 time=0.929 ms
+64 bytes from 10.128.0.43: icmp_seq=2 ttl=64 time=0.246 ms
+64 bytes from 10.128.0.43: icmp_seq=3 ttl=64 time=0.221 ms
+
+--- 10.128.0.43 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2010ms
+rtt min/avg/max/mdev = 0.221/0.465/0.929/0.328 ms
+== nc -z -v -w 2 10.128.0.43 7000 (closed port)
+== nc -z -v -w 2 10.128.0.43 22
+nc: connect to 10.128.0.43 port 7000 (tcp) failed: Connection refused
+== ip route; ip neigh
+Connection to 10.128.0.43 22 port [tcp/ssh] succeeded!
+default via 10.128.0.1 dev ens4 proto dhcp src 10.128.0.41 metric 100 
+10.0.0.0/24 dev tap0 proto kernel scope link src 10.0.0.1 linkdown 
+10.128.0.1 dev ens4 proto dhcp scope link src 10.128.0.41 metric 100 
+169.254.169.254 via 10.128.0.1 dev ens4 proto dhcp src 10.128.0.41 metric 100 
+10.0.0.2 dev tap0 FAILED 
+10.128.0.1 dev ens4 lladdr 42:01:0a:80:00:01 REACHABLE 

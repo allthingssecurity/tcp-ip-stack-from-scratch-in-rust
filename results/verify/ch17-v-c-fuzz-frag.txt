@@ -1,0 +1,40 @@
+# VM v-c, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-30 08:45 UTC
+# sh fuzz.sh, then sh frag.sh, by job-c.sh under the VM lock (no clang on this VM)
+== ch17-fuzz from 08:16:17
+== ch17-fuzz exit 0 after 1329 s
+== ch17-frag from 08:38:26
+== ch17-frag exit 0 after 51 s
+clang: not installed
+inline 14912016 target/inline/release/rfuzz
+== eth, 60 s
+RESULT engine=rfuzz target=eth secs=60 execs=2630912 eps=43848 edges=19 total=11076 corpus=3 bugs=0 cov=inline-8bit-counters
+== arp, 60 s
+RESULT engine=rfuzz target=arp secs=60 execs=2512896 eps=41881 edges=30 total=11076 corpus=6 bugs=0 cov=inline-8bit-counters
+== ipv4, 60 s
+RESULT engine=rfuzz target=ipv4 secs=60 execs=2492416 eps=41540 edges=45 total=11076 corpus=11 bugs=0 cov=inline-8bit-counters
+== icmp, 60 s
+RESULT engine=rfuzz target=icmp secs=60 execs=983552 eps=16392 edges=49 total=11076 corpus=25 bugs=0 cov=inline-8bit-counters
+== udp, 60 s
+RESULT engine=rfuzz target=udp secs=60 execs=1136384 eps=18940 edges=30 total=11076 corpus=17 bugs=0 cov=inline-8bit-counters
+== tcp, 60 s
+RESULT engine=rfuzz target=tcp secs=60 execs=1291264 eps=21521 edges=97 total=11076 corpus=98 bugs=0 cov=inline-8bit-counters
+== trace, 60 s
+RESULT engine=rfuzz target=trace secs=60 execs=752896 eps=12548 edges=286 total=11076 corpus=81 bugs=0 cov=inline-8bit-counters
+== frag, 300 s
+RESULT engine=rfuzz target=frag secs=300 execs=257024 eps=857 edges=306 total=11076 corpus=193 bugs=0 cov=inline-8bit-counters
+== stack, 300 s
+RESULT engine=rfuzz target=stack secs=300 execs=174080 eps=580 edges=2120 total=11076 corpus=706 bugs=0 cov=inline-8bit-counters
+-- a 3,000-byte ping (3 fragments), nothing else going on
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+-- 4 first fragments from 10.0.0.1 that never complete, then the ping
+frag.py: 4 first fragments sent
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+-- 10 s later
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+-- 30 s after the fragments
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+  frag_rx                       16
+  frag_reassembled               2
+  frag_dropped                   6
+  frag_timeouts                  4
+  frag_tx                        6

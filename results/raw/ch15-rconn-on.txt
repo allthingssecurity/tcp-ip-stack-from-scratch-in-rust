@@ -1,0 +1,91 @@
+# VM tcp-c3, c3-standard-8, kernel 7.0.0-1018-gcp, 2026-11-30 02:01 UTC
+steer attached to ens3 (Driver), frames for 10.128.0.53 go to
+the AF_XDP socket on their queue; pins in /sys/fs/bpf/rnet/ens3
+== rconn on queues 0-3, CPUs 0,1,2,3
+rss: ens3 key 11:89:6f:5e:4d:3c:2b:1a:22:12:df:bc:9a:78:56:34:33:9b:4e:1b:e8:b4:81:4e:44:24:be:79:35:f1:ac:68:55:ad:2d:d8:82:2d:d8:82 (40 bytes), table of 128 entries over queues [0, 1, 2, 3]
+xsk: ens3 queue 1, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+xsk: ens3 queue 2, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+xsk: ens3 queue 3, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+xsk: ens3 queue 0, zero-copy (XDP_OPTIONS zero-copy: yes), 4096 frames of 2048 bytes, fill/TX rings 4096, RX/completion 2048, need_wakeup
+rconn[2]: 250 connections, 250 answered (median 2076 us); replies hashed to queue 2: 250, of them answered 250
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                      1000
+  ip_rx                       1000
+  ip_tx                       1250
+  tcp_rx                      1000
+  tcp_tx                      1250
+  tcp_active_opens             250
+xsk counters (ens3 queue 2):
+  rx_frames                         1000
+  rx_batches                         878
+  tx_frames                         1250
+  tx_kicks                           662
+  completions                       1250
+  fill_ring_now                     1026
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs             3112
+rconn[0]: 250 connections, 250 answered (median 2119 us); replies hashed to queue 0: 250, of them answered 250
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                      1000
+  ip_rx                       1000
+  ip_tx                       1250
+  tcp_rx                      1000
+  tcp_tx                      1250
+  tcp_active_opens             250
+xsk counters (ens3 queue 0):
+  rx_frames                         1000
+  rx_batches                         862
+  tx_frames                         1250
+  tx_kicks                           648
+  completions                       1250
+  fill_ring_now                     1026
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs             3059
+rconn[1]: 250 connections, 250 answered (median 2137 us); replies hashed to queue 1: 250, of them answered 250
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                      1000
+  ip_rx                       1000
+  ip_tx                       1250
+  tcp_rx                      1000
+  tcp_tx                      1250
+  tcp_active_opens             250
+xsk counters (ens3 queue 1):
+  rx_frames                         1000
+  rx_batches                         865
+  tx_frames                         1250
+  tx_kicks                           656
+  completions                       1250
+  fill_ring_now                     1026
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs             3027
+rconn[3]: 250 connections, 250 answered (median 2092 us); replies hashed to queue 3: 250, of them answered 250
+arp cache:
+  10.128.0.1      42:01:0a:80:00:01  static
+counters:
+  eth_rx                      1000
+  ip_rx                       1000
+  ip_tx                       1250
+  tcp_rx                      1000
+  tcp_tx                      1250
+  tcp_active_opens             250
+xsk counters (ens3 queue 3):
+  rx_frames                         1000
+  rx_batches                         877
+  tx_frames                         1250
+  tx_kicks                           664
+  completions                       1250
+  fill_ring_now                     1026
+  tx_free_frames_now                2048
+  k_tx_ring_empty_descs             3092
+rconn: 4 queues, 1000 of 1000 connections answered
+ens3: steer attached, target 10.128.0.53
+  redirected to AF_XDP             4000
+  passed, not ours                    4
+  passed, no socket                   0
+steer detached from ens3

@@ -1,0 +1,111 @@
+# VM tcp4, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 01:07 UTC
+== 1: curl against rhttpd on rnet
+-- curl -si http://10.0.0.2/
+HTTP/1.1 200 OK
+Server: rhttpd
+Date: Mon, 30 Nov 2026 01:06:11 GMT
+Content-Type: text/plain
+Content-Length: 13
+
+hello, world
+-- curl -sI http://10.0.0.2/1k
+HTTP/1.1 200 OK
+Server: rhttpd
+Date: Mon, 30 Nov 2026 01:06:11 GMT
+Content-Type: text/plain
+Content-Length: 1024
+
+-- curl -s -o /dev/null -w '%{http_code} %{size_download}' http://10.0.0.2/nope
+404 9
+-- curl -sv http://10.0.0.2/ http://10.0.0.2/1k (two requests, one connection)
+* Connected to 10.0.0.2 (10.0.0.2) port 80
+< HTTP/1.1 200 OK
+< Content-Length: 13
+* Connection #0 to host 10.0.0.2 left intact
+* Re-using existing connection with host 10.0.0.2
+< HTTP/1.1 200 OK
+< Content-Length: 1024
+* Connection #0 to host 10.0.0.2 left intact
+-- 1 MiB: sha256 of what came, and of what should have come
+f52a0b325139ea9e4538ab4f8ad93956d6dde7cfddc18b91b2b039b3e818eb6e  -
+f52a0b325139ea9e4538ab4f8ad93956d6dde7cfddc18b91b2b039b3e818eb6e  -
+== 2: three requests in one segment
+HTTP/1.1 200 OK
+Content-Length: 13
+HTTP/1.1 200 OK
+Content-Length: 1024
+HTTP/1.1 404 Not Found
+Content-Length: 9
+Connection: close
+1796000772.787972 IP 10.0.0.1.44976 > 10.0.0.2.80: Flags [S], seq 4172742379, win 64240, options [mss 1460,sackOK,TS val 4026704075 ecr 0,nop,wscale 10], length 0
+1796000772.788127 IP 10.0.0.2.80 > 10.0.0.1.44976: Flags [S.], seq 3107442764, ack 4172742380, win 65535, options [mss 1460,sackOK,TS val 844862639 ecr 4026704075,nop,wscale 7], length 0
+1796000772.788317 IP 10.0.0.1.44976 > 10.0.0.2.80: Flags [.], ack 3107442765, win 63, options [nop,nop,TS val 4026704076 ecr 844862639], length 0
+1796000772.788408 IP 10.0.0.1.44976 > 10.0.0.2.80: Flags [P.], seq 4172742380:4172742486, ack 3107442765, win 63, options [nop,nop,TS val 4026704076 ecr 844862639], length 106: HTTP: GET / HTTP/1.1
+1796000772.788423 IP 10.0.0.1.44976 > 10.0.0.2.80: Flags [F.], seq 4172742486, ack 3107442765, win 63, options [nop,nop,TS val 4026704076 ecr 844862639], length 0
+1796000772.788484 IP 10.0.0.2.80 > 10.0.0.1.44976: Flags [.], ack 4172742487, win 2047, options [nop,nop,TS val 844862639 ecr 4026704076], length 0
+1796000772.788506 IP 10.0.0.2.80 > 10.0.0.1.44976: Flags [FP.], seq 3107442765:3107444192, ack 4172742487, win 2047, options [nop,nop,TS val 844862639 ecr 4026704076], length 1427: HTTP: HTTP/1.1 200 OK
+1796000772.788515 IP 10.0.0.1.44976 > 10.0.0.2.80: Flags [.], ack 3107444193, win 66, options [nop,nop,TS val 4026704076 ecr 844862639], length 0
+== 3: requests rhttpd refuses
+HTTP/1.1 400 Bad Request
+HTTP/1.1 501 Not Implemented
+== 4: h2load (HTTP/1.1, 16 pipelined per connection) and wrk
+finished in 57.14ms, 350035.88 req/s, 43.73MB/s
+requests: 20000 total, 20000 started, 20000 done, 20000 succeeded, 0 failed, 0 errored, 0 timeout
+status codes: 20000 2xx, 0 3xx, 0 4xx, 0 5xx
+  172324 requests in 2.10s, 21.53MB read
+Requests/sec:  82045.41
+rhttpd: listening on 10.0.0.2:80
+rhttpd: 29 connections, 192342 requests
+executor: turns 49881 waits 49863 polls 174778 io_wakes 174747 timer_wakes 1 spawned 29
+arp cache:
+  10.0.0.1        02:00:00:00:00:01  expires in 30s
+counters:
+  eth_rx                    175088
+  arp_rx                         1
+  arp_requests_answered          1
+  ip_rx                     175087
+  ip_tx                     175638
+  tcp_rx                    175087
+  tcp_tx                    175638
+  tcp_rst_rx                     7
+  tcp_passive_opens             29
+== 5: redis-cli and redis-benchmark against kvring on rnet
+$ redis-cli -h 10.0.0.2 PING
+PONG
+$ redis-cli -h 10.0.0.2 SET greeting hello
+OK
+$ redis-cli -h 10.0.0.2 GET greeting
+hello
+$ redis-cli -h 10.0.0.2 INCR visits
+1
+$ redis-cli -h 10.0.0.2 INCR visits
+2
+$ redis-cli -h 10.0.0.2 DEL greeting
+1
+$ redis-cli -h 10.0.0.2 GET greeting
+
+$ redis-cli -h 10.0.0.2 GET visits
+2
+PING_INLINE: 52493.44 requests per second, p50=0.103 msec
+PING_MBULK: 52770.45 requests per second, p50=0.103 msec
+SET: 52770.45 requests per second, p50=0.103 msec
+GET: 53050.40 requests per second, p50=0.103 msec
+INCR: 53475.93 requests per second, p50=0.103 msec
+== 6: *99999999999999 (a count kvcore believed)
+-ERR too many arguments
+PONG
+kvring: listening on 10.0.0.2:6379
+kvring: 62 clients, 100012 commands, 3 keys
+executor: turns 81691 waits 81664 polls 100179 io_wakes 100115 timer_wakes 0 spawned 62
+arp cache:
+  10.0.0.1        02:00:00:00:00:01  expires in 56s
+counters:
+  eth_rx                    100319
+  arp_rx                         1
+  arp_requests_answered          1
+  ip_rx                     100318
+  ip_tx                     100225
+  tcp_rx                    100318
+  tcp_tx                    100225
+  tcp_passive_opens             62
+== ch13-async: exit 0 after 35 s

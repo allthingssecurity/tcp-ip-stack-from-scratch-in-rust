@@ -1,0 +1,16 @@
+# VM v-a, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-30 08:11 UTC
+== after run.sh
+gso_max_segs 65535
+generic-segmentation-offload: on
+generic-receive-offload: on
+== after a chapter 8-style change
+gso_max_segs 1
+generic-segmentation-offload: off
+generic-receive-offload: off
+link/ether 02:00:00:00:00:01
+tun type tap pi off vnet_hdr off persist on user user
+    inet 10.0.0.1/24 scope global tap0
+== after tap-up.sh again
+gso_max_segs 65535
+generic-segmentation-offload: on
+generic-receive-offload: on

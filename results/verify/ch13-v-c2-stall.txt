@@ -1,0 +1,56 @@
+# VM v-c2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 07:59 UTC
+# run by job-c2.sh under the VM lock, at the times in /home/user/vout/progress.txt
+== stall from 07:48:02
+== stall exit 0 at 07:49:28
+-- rhttpd --tcp nagle=on,delayed_ack=40ms; h2load --h1 -n 20000 -c 10 -m 16
+finished in 57.21ms, 349577.01 req/s, 43.67MB/s
+status codes: 20000 2xx, 0 3xx, 0 4xx, 0 5xx
+time for request:       87us       824us       429us        86us    72.42%
+rhttpd: 10 connections, 20000 requests
+  arp_requests_answered          1
+-- rhttpd --tcp nagle=off,delayed_ack=40ms; h2load --h1 -n 20000 -c 10 -m 16
+finished in 57.79ms, 346092.61 req/s, 43.24MB/s
+status codes: 20000 2xx, 0 3xx, 0 4xx, 0 5xx
+time for request:      122us       930us       436us        97us    76.80%
+rhttpd: 10 connections, 20000 requests
+  arp_requests_answered          1
+-- rhttpd --tcp nagle=on,delayed_ack=off; h2load --h1 -n 20000 -c 10 -m 16
+finished in 56.25ms, 355555.56 req/s, 44.42MB/s
+status codes: 20000 2xx, 0 3xx, 0 4xx, 0 5xx
+time for request:      151us       993us       428us        77us    75.18%
+rhttpd: 10 connections, 20000 requests
+  arp_requests_answered          1
+-- rhttpd --tcp nagle=off,delayed_ack=off; h2load --h1 -n 20000 -c 10 -m 16
+finished in 54.74ms, 365363.54 req/s, 45.65MB/s
+status codes: 20000 2xx, 0 3xx, 0 4xx, 0 5xx
+time for request:      165us       734us       419us        66us    73.52%
+rhttpd: 10 connections, 20000 requests
+  arp_requests_answered          1
+-- rhttpd --tcp nagle=on; pipecheck.py 10.0.0.2 2000 10 16
+10 connections x 2000 requests, 16 in flight: 20000 responses parsed, 0 bytes left over, 14 reads ended inside a status line
+rhttpd: 10 connections, 20000 requests
+-- rhttpd --tcp nagle=off; pipecheck.py 10.0.0.2 2000 10 16
+10 connections x 2000 requests, 16 in flight: 20000 responses parsed, 0 bytes left over, 25 reads ended inside a status line
+rhttpd: 10 connections, 20000 requests
+-- one connection, 64 requests 16 deep, 10 runs; --tcp nagle=off,delayed_ack=40ms
+1.35ms, 1.34ms, 1.29ms, 1.32ms, 1.25ms, 1.56ms, 1.26ms, 1.22ms, 1.22ms, 1.23ms, 
+-- one connection, 64 requests 16 deep, 10 runs; --tcp nagle=on,delayed_ack=40ms
+42.81ms, 1.51ms, 43.08ms, 42.78ms, 1.39ms, 42.76ms, 1.48ms, 1.39ms, 1.46ms, 42.94ms, 
+-- gaps over 30 ms in the capture, with the segment before each
+ 00:00:00.000041 IP 10.0.0.2.80 > 10.0.0.1.33098: Flags [P.], seq 83101259:83102700, ack 1932471205, win 2039, options [nop,nop,TS val 2420007146 ecr 
+ 00:00:00.040781 IP 10.0.0.1.33098 > 10.0.0.2.80: Flags [.], ack 83102700, win 83, options [nop,nop,TS val 1308872109 ecr 2420007146], length 0
+ 00:00:00.000036 IP 10.0.0.2.80 > 10.0.0.1.33118: Flags [P.], seq 3410683699:3410685140, ack 3353297912, win 2039, options [nop,nop,TS val 1320523812 
+ 00:00:00.041100 IP 10.0.0.1.33118 > 10.0.0.2.80: Flags [.], ack 3410685140, win 83, options [nop,nop,TS val 724136035 ecr 1320523812], length 0
+ 00:00:00.000027 IP 10.0.0.2.80 > 10.0.0.1.33120: Flags [P.], seq 421790184:421791625, ack 2848815781, win 2039, options [nop,nop,TS val 3899880471 ec
+ 00:00:00.040987 IP 10.0.0.1.33120 > 10.0.0.2.80: Flags [.], ack 421791625, win 83, options [nop,nop,TS val 3560823365 ecr 3899880471], length 0
+ 00:00:00.000049 IP 10.0.0.2.80 > 10.0.0.1.33124: Flags [P.], seq 2523759729:2523761170, ack 2005311766, win 2039, options [nop,nop,TS val 1922287349 
+ 00:00:00.040649 IP 10.0.0.1.33124 > 10.0.0.2.80: Flags [.], ack 2523761170, win 83, options [nop,nop,TS val 1105685586 ecr 1922287349], length 0
+ 00:00:00.000032 IP 10.0.0.2.80 > 10.0.0.1.33154: Flags [P.], seq 4007152565:4007154006, ack 1341713382, win 2039, options [nop,nop,TS val 2721458900 
+ 00:00:00.041041 IP 10.0.0.1.33154 > 10.0.0.2.80: Flags [.], ack 4007154006, win 83, options [nop,nop,TS val 2807378562 ecr 2721458900], length 0
+-- h2load's status counter: 100 requests, status line in two pieces
+cut after 14 bytes: b'HTTP/1.1 200 O'
+requests: 100 total, 100 started, 100 done, 100 succeeded, 0 failed, 0 errored, 0 timeout
+status codes: 200 2xx, 0 3xx, 0 4xx, 0 5xx
+cut after 10 bytes: b'HTTP/1.1 2'
+requests: 100 total, 100 started, 100 done, 100 succeeded, 0 failed, 0 errored, 0 timeout
+status codes: 100 2xx, 0 3xx, 0 4xx, 0 5xx

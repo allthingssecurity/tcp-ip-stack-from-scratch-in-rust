@@ -1,0 +1,45 @@
+# VM v-c2, e2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-30 07:59 UTC
+# run by job-c2.sh under the VM lock, at the times in /home/user/vout/progress.txt
+== txroom from 07:47:10
+== txroom exit 0 at 07:48:02
+-- wrk -t1 -c50 -d10s http://10.0.0.2/16k, tap0 txqueuelen 1000
+tap0 before: kernel rx 0 frames, dropped 0; kernel tx 0 frames, dropped 0
+  125633 requests in 10.00s, 1.93GB read
+Requests/sec:  12561.30
+Transfer/sec:    197.72MB
+tap0 after: kernel rx 1508281 frames, dropped 0; kernel tx 589664 frames, dropped 0
+kernel drop reasons (kfree_skb):
+@other_reason[31]: 28
+@other_reason[3]: 357
+rhttpd: 51 connections, 125682 requests
+  ip_tx                    1508280
+  tcp_tx                   1508280
+  tcp_tx_queue_full         170727
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m, tap0 txqueuelen 1000
+tap0 before: kernel rx 1508281 frames, dropped 0; kernel tx 589664 frames, dropped 0
+  2101 requests in 10.00s, 2.05GB read
+Requests/sec:    210.08
+Transfer/sec:    210.18MB
+tap0 after: kernel rx 3044075 frames, dropped 0; kernel tx 1215620 frames, dropped 0
+kernel drop reasons (kfree_skb):
+@other_reason[47]: 1
+@other_reason[41]: 2
+@other_reason[31]: 38
+@other_reason[3]: 4898
+rhttpd: 51 connections, 2151 requests
+  ip_tx                    1535793
+  tcp_tx                   1535793
+  tcp_tx_queue_full         403426
+-- wrk -t1 -c50 -d10s http://10.0.0.2/1m, tap0 txqueuelen 10000
+tap0 before: kernel rx 3044075 frames, dropped 0; kernel tx 1215620 frames, dropped 0
+  2117 requests in 10.00s, 2.07GB read
+Requests/sec:    211.67
+Transfer/sec:    211.84MB
+tap0 after: kernel rx 4591643 frames, dropped 0; kernel tx 1853461 frames, dropped 0
+kernel drop reasons (kfree_skb):
+@other_reason[31]: 38
+@other_reason[3]: 4844
+rhttpd: 51 connections, 2167 requests
+  ip_tx                    1547567
+  tcp_tx                   1547567
+  tcp_tx_queue_full         406336

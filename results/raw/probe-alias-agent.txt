@@ -1,0 +1,17 @@
+# VM tcp-n2, n2-standard-2, kernel 7.0.0-1018-gcp, 2026-11-29 11:58 UTC
+== ip route show table local (alias 10.128.0.43 added 10+ s ago)
+local 10.128.0.42 dev ens4 proto kernel scope host src 10.128.0.42 
+local 10.128.0.43 dev ens4 proto 66 scope host 
+local 127.0.0.0/8 dev lo proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo proto kernel scope link src 127.0.0.1 
+== ip -4 addr show ens4
+2: ens4: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1460 qdisc mq state UP group default qlen 1000
+    altname enp0s4
+    inet 10.128.0.42/32 metric 100 scope global dynamic ens4
+       valid_lft 2364sec preferred_lft 2364sec
+== guest agent log
+Changing forwarded IPs for 42:01:0a:80:00:2a from [] to ["10.128.0.43"] by adding ["10.128.0.43"]
+Completed adding/removing routes for aliases, forwarded IP and target-instance IPs
+Getting current interface state and routes
+Currently present IP routes:

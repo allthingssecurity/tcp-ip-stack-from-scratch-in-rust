@@ -1,0 +1,25 @@
+--- a/src/tcp/tcb.rs
++++ b/src/tcp/tcb.rs
+@@ -854,6 +854,21 @@
+             if self.rcv_wnd() == 0 && h.seq == self.rcv_nxt && h.has(ACK) {
+                 self.ack_field(now, cfg, h, data.len(), stats);
+             }
++            // A copy of data we already took, ending exactly at RCV.NXT:
++            // the sender timed out because our ACK was lost. Echo this
++            // copy's timestamp (R3), or the sender's RTT sample runs from
++            // the first copy and includes its timeout, and every lost ACK
++            // makes the next RTO longer (RFC 7323 Appendix H (f)(1);
++            // Linux's tcp_sequence() keeps such a segment in the window).
++            if self.ts_ok
++                && seg_len > 0
++                && h.seq + seg_len == self.rcv_nxt
++                && let Some((val, _)) = h.options.timestamps
++                && !ts_before(val, self.ts_recent)
++            {
++                self.ts_recent = val;
++                self.ts_recent_at = Some(now);
++            }
+             if self.state == State::TimeWait && h.has(FIN) {
+                 // The peer did not get our ACK of its FIN: ACK it again
+                 // and wait the full time again (3.10.7.4, eighth step).
+

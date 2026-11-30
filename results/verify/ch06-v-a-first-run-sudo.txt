@@ -1,0 +1,229 @@
+# VM v-a, e2-micro, kernel 7.0.0-1018-gcp, 2026-11-30 08:28 UTC
+$ cd ~/code/ch06-handshake && sudo ./run.sh   (as shipped, only rnet and ch06-handshake pushed; stopped by set -e in section 7)
+== 1: nc 10.0.0.2 7 (recho -t)
+-- (echo hello; sleep 1) | nc -N 10.0.0.2 7
+hello
+-- ss -tino dst 10.0.0.2 (the kernel's side, while connected)
+State Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+ESTAB 0      0           10.0.0.1:45218     10.0.0.2:7   
+	 cubic rto:201 rtt:0.563/0.323 ato:40 mss:1460 pmtu:1500 rcvmss:536 advmss:1460 cwnd:10 bytes_sent:6 bytes_acked:7 bytes_received:6 segs_out:4 segs_in:2 data_segs_out:1 data_segs_in:1 send 207460036bps lastsnd:502 lastrcv:502 lastack:502 pacing_rate 414459968bps delivery_rate 149743584bps delivered:2 app_limited rcv_space:14600 rcv_ssthresh:64076 minrtt:0.078 snd_wnd:65535
+-- recho -t -v
+recho: echoing UDP on 10.0.0.2:7
+recho: echoing TCP on 10.0.0.2:7
+1796026564.489014 --- 10.0.0.2.7 > 0.0.0.0.0: CLOSED -> LISTEN
+1796026564.990242 In  ARP, Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+1796026564.990242 Out ARP, Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1796026564.990500 In  IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [S], seq 3396805217, win 64240, options [mss 1460,sackOK,TS val 2773504662 ecr 0,nop,wscale 7], length 0
+1796026564.990500 --- 10.0.0.2.7 > 10.0.0.1.45218: LISTEN -> SYN-RECEIVED
+1796026564.990500 Out IP 10.0.0.2.7 > 10.0.0.1.45218: Flags [S.], seq 1016407972, ack 3396805218, win 65535, options [mss 1460], length 0
+1796026564.990725 In  IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [.], ack 1016407973, win 64240, length 0
+1796026564.990725 --- 10.0.0.2.7 > 10.0.0.1.45218: SYN-RECEIVED -> ESTABLISHED
+recho: TCP connection from 10.0.0.1:45218
+1796026564.990898 In  IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [P.], seq 3396805218:3396805224, ack 1016407973, win 64240, length 6
+recho: 6 bytes on TCP
+1796026564.990898 Out IP 10.0.0.2.7 > 10.0.0.1.45218: Flags [P.], seq 1016407973:1016407979, ack 3396805224, win 65535, length 6
+1796026564.991001 In  IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [.], ack 1016407979, win 64234, length 0
+1796026565.989765 In  IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [F.], seq 3396805224, ack 1016407979, win 64234, length 0
+1796026565.989765 --- 10.0.0.2.7 > 10.0.0.1.45218: ESTABLISHED -> CLOSE-WAIT
+1796026565.989765 Out IP 10.0.0.2.7 > 10.0.0.1.45218: Flags [.], ack 3396805225, win 65535, length 0
+1796026565.989765 --- 10.0.0.2.7 > 10.0.0.1.45218: CLOSE-WAIT -> LAST-ACK
+1796026565.989765 Out IP 10.0.0.2.7 > 10.0.0.1.45218: Flags [F.], seq 1016407979, ack 3396805225, win 65535, length 0
+1796026565.989917 In  IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [.], ack 1016407980, win 64233, length 0
+1796026565.989917 --- 10.0.0.2.7 > 10.0.0.1.45218: LAST-ACK -> CLOSED
+recho: echoed 0 datagrams
+-- bpftrace states.bt (the kernel's state changes)
+1796026564.989915 kernel 10.0.0.1.0 > 10.0.0.2.7: CLOSED -> SYN-SENT
+1796026564.990614 kernel 10.0.0.1.45218 > 10.0.0.2.7: SYN-SENT -> ESTABLISHED
+1796026565.989528 kernel 10.0.0.1.45218 > 10.0.0.2.7: ESTABLISHED -> FIN-WAIT-1
+1796026565.989862 kernel 10.0.0.1.45218 > 10.0.0.2.7: FIN-WAIT-1 -> FIN-WAIT-2
+1796026565.989900 kernel 10.0.0.1.45218 > 10.0.0.2.7: FIN-WAIT-2 -> CLOSED
+-- tcpdump -n -tt -S -r ch06-echo.pcap
+1796026564.990427 IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [S], seq 3396805217, win 64240, options [mss 1460,sackOK,TS val 2773504662 ecr 0,nop,wscale 7], length 0
+1796026564.990582 IP 10.0.0.2.7 > 10.0.0.1.45218: Flags [S.], seq 1016407972, ack 3396805218, win 65535, options [mss 1460], length 0
+1796026564.990673 IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [.], ack 1016407973, win 64240, length 0
+1796026564.990869 IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [P.], seq 3396805218:3396805224, ack 1016407973, win 64240, length 6
+1796026564.990933 IP 10.0.0.2.7 > 10.0.0.1.45218: Flags [P.], seq 1016407973:1016407979, ack 3396805224, win 65535, length 6
+1796026564.990952 IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [.], ack 1016407979, win 64234, length 0
+1796026565.989560 IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [F.], seq 3396805224, ack 1016407979, win 64234, length 0
+1796026565.989830 IP 10.0.0.2.7 > 10.0.0.1.45218: Flags [.], ack 3396805225, win 65535, length 0
+1796026565.989877 IP 10.0.0.2.7 > 10.0.0.1.45218: Flags [F.], seq 1016407979, ack 3396805225, win 65535, length 0
+1796026565.989888 IP 10.0.0.1.45218 > 10.0.0.2.7: Flags [.], ack 1016407980, win 64233, length 0
+== 2: curl http://10.0.0.2:8080/ (rnc -l 8080 --http)
+* Connected to 10.0.0.2 (10.0.0.2) port 8080
+> GET / HTTP/1.1
+> Host: 10.0.0.2:8080
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Server: rnc
+< Content-Type: text/plain
+< Content-Length: 16
+< Connection: close
+< 
+{ [16 bytes data]
+* Closing connection
+hello from rnet
+rnc: listening on 10.0.0.2:8080
+1796026570.653698 --- 10.0.0.2.8080 > 0.0.0.0.0: CLOSED -> LISTEN
+1796026571.088144 In  ARP, Request who-has 10.0.0.2 tell 10.0.0.1, length 28
+1796026571.088144 Out ARP, Reply 10.0.0.2 is-at 02:00:00:00:00:02, length 46
+1796026571.088254 In  IP 10.0.0.1.59552 > 10.0.0.2.8080: Flags [S], seq 1916979645, win 64240, options [mss 1460,sackOK,TS val 86376558 ecr 0,nop,wscale 7], length 0
+1796026571.088254 --- 10.0.0.2.8080 > 10.0.0.1.59552: LISTEN -> SYN-RECEIVED
+1796026571.088254 Out IP 10.0.0.2.8080 > 10.0.0.1.59552: Flags [S.], seq 2946101532, ack 1916979646, win 65535, options [mss 1460], length 0
+1796026571.088338 In  IP 10.0.0.1.59552 > 10.0.0.2.8080: Flags [.], ack 2946101533, win 64240, length 0
+1796026571.088338 --- 10.0.0.2.8080 > 10.0.0.1.59552: SYN-RECEIVED -> ESTABLISHED
+rnc: connection from 10.0.0.1:59552
+1796026571.088523 In  IP 10.0.0.1.59552 > 10.0.0.2.8080: Flags [P.], seq 1916979646:1916979722, ack 2946101533, win 64240, length 76
+rnc: request "GET / HTTP/1.1"
+1796026571.088523 --- 10.0.0.2.8080 > 10.0.0.1.59552: ESTABLISHED -> FIN-WAIT-1
+1796026571.088523 Out IP 10.0.0.2.8080 > 10.0.0.1.59552: Flags [FP.], seq 2946101533:2946101646, ack 1916979722, win 65535, length 113
+1796026571.089075 In  IP 10.0.0.1.59552 > 10.0.0.2.8080: Flags [F.], seq 1916979722, ack 2946101647, win 64126, length 0
+1796026571.089075 --- 10.0.0.2.8080 > 10.0.0.1.59552: FIN-WAIT-1 -> FIN-WAIT-2
+1796026571.089075 --- 10.0.0.2.8080 > 10.0.0.1.59552: FIN-WAIT-2 -> TIME-WAIT
+1796026571.089075 Out IP 10.0.0.2.8080 > 10.0.0.1.59552: Flags [.], ack 1916979723, win 65535, length 0
+rnc: TIME-WAIT 10.0.0.2:8080 10.0.0.1:59552 rto:1000 backoff:0 rtt:0.143/0.148 mss:1460 snd_wnd:64126 rcv_wnd:65535 unacked:0 segs_out:3 segs_in:3 retrans:0 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0
+1796026571.088240 IP 10.0.0.1.59552 > 10.0.0.2.8080: Flags [S], seq 1916979645, win 64240, options [mss 1460,sackOK,TS val 86376558 ecr 0,nop,wscale 7], length 0
+1796026571.088307 IP 10.0.0.2.8080 > 10.0.0.1.59552: Flags [S.], seq 2946101532, ack 1916979646, win 65535, options [mss 1460], length 0
+1796026571.088333 IP 10.0.0.1.59552 > 10.0.0.2.8080: Flags [.], ack 2946101533, win 64240, length 0
+1796026571.088519 IP 10.0.0.1.59552 > 10.0.0.2.8080: Flags [P.], seq 1916979646:1916979722, ack 2946101533, win 64240, length 76: HTTP: GET / HTTP/1.1
+1796026571.088565 IP 10.0.0.2.8080 > 10.0.0.1.59552: Flags [FP.], seq 2946101533:2946101646, ack 1916979722, win 65535, length 113: HTTP: HTTP/1.1 200 OK
+1796026571.089073 IP 10.0.0.1.59552 > 10.0.0.2.8080: Flags [F.], seq 1916979722, ack 2946101647, win 64126, length 0
+1796026571.089310 IP 10.0.0.2.8080 > 10.0.0.1.59552: Flags [.], ack 1916979723, win 65535, length 0
+== 3: rnc 10.0.0.1 80 (nginx on the kernel's side)
+rnc: connected to 10.0.0.1:80
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Mon, 30 Nov 2026 08:16:13 GMT
+Content-Type: text/html
+Content-Length: 615
+Last-Modified: Mon, 30 Nov 2026 07:45:22 GMT
+Connection: close
+ETag: "6b0d2992-267"
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+...
+1796026573.423118 --- 10.0.0.2.55163 > 10.0.0.1.80: CLOSED -> SYN-SENT
+1796026573.423118 Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1796026573.423284 In  ARP, Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1796026573.423284 Out IP 10.0.0.2.55163 > 10.0.0.1.80: Flags [S], seq 78925820, win 65535, options [mss 1460], length 0
+1796026573.423357 In  IP 10.0.0.1.80 > 10.0.0.2.55163: Flags [S.], seq 508818506, ack 78925821, win 64240, options [mss 1460], length 0
+1796026573.423357 --- 10.0.0.2.55163 > 10.0.0.1.80: SYN-SENT -> ESTABLISHED
+1796026573.423357 Out IP 10.0.0.2.55163 > 10.0.0.1.80: Flags [.], ack 508818507, win 65535, length 0
+1796026573.425536 --- 10.0.0.2.55163 > 10.0.0.1.80: ESTABLISHED -> FIN-WAIT-1
+1796026573.425536 Out IP 10.0.0.2.55163 > 10.0.0.1.80: Flags [FP.], seq 78925821:78925874, ack 508818507, win 65535, length 53
+1796026573.447358 In  IP 10.0.0.1.80 > 10.0.0.2.55163: Flags [FP.], seq 508818507:508819364, ack 78925875, win 64186, length 857
+1796026573.447358 --- 10.0.0.2.55163 > 10.0.0.1.80: FIN-WAIT-1 -> FIN-WAIT-2
+1796026573.447358 --- 10.0.0.2.55163 > 10.0.0.1.80: FIN-WAIT-2 -> TIME-WAIT
+1796026573.447358 Out IP 10.0.0.2.55163 > 10.0.0.1.80: Flags [.], ack 508819365, win 64678, length 0
+1796026573.423312 IP 10.0.0.2.55163 > 10.0.0.1.80: Flags [S], seq 78925820, win 65535, options [mss 1460], length 0
+1796026573.423350 IP 10.0.0.1.80 > 10.0.0.2.55163: Flags [S.], seq 508818506, ack 78925821, win 64240, options [mss 1460], length 0
+1796026573.423409 IP 10.0.0.2.55163 > 10.0.0.1.80: Flags [.], ack 508818507, win 65535, length 0
+1796026573.425568 IP 10.0.0.2.55163 > 10.0.0.1.80: Flags [FP.], seq 78925821:78925874, ack 508818507, win 65535, length 53: HTTP: GET / HTTP/1.1
+1796026573.447317 IP 10.0.0.1.80 > 10.0.0.2.55163: Flags [FP.], seq 508818507:508819364, ack 78925875, win 64186, length 857: HTTP: HTTP/1.1 200 OK
+1796026573.447555 IP 10.0.0.2.55163 > 10.0.0.1.80: Flags [.], ack 508819365, win 64678, length 0
+== 4: closed ports
+-- rnc 10.0.0.1 9 (nothing listens on the kernel's port 9)
+1796026575.572085 --- 10.0.0.2.58941 > 10.0.0.1.9: CLOSED -> SYN-SENT
+1796026575.572085 Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1796026576.572461 Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1796026576.572536 In  ARP, Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1796026576.572536 Out IP 10.0.0.2.58941 > 10.0.0.1.9: Flags [S], seq 2922370546, win 65535, options [mss 1460], length 0
+1796026576.572601 In  IP 10.0.0.1.9 > 10.0.0.2.58941: Flags [R.], seq 0, ack 2922370547, win 0, length 0
+1796026576.572601 --- 10.0.0.2.58941 > 10.0.0.1.9: SYN-SENT -> CLOSED
+rnc: connection refused
+rnc exit status 1
+-- nc -zv 10.0.0.2 9 (recho listens on 7 only)
+nc: connect to 10.0.0.2 port 9 (tcp) failed: Connection refused
+nc exit status 1
+1796026576.572558 IP 10.0.0.2.58941 > 10.0.0.1.9: Flags [S], seq 2922370546, win 65535, options [mss 1460], length 0
+1796026576.572592 IP 10.0.0.1.9 > 10.0.0.2.58941: Flags [R.], seq 0, ack 2922370547, win 0, length 0
+1796026577.078318 IP 10.0.0.1.56624 > 10.0.0.2.9: Flags [S], seq 2018960653, win 64240, options [mss 1460,sackOK,TS val 1969464324 ecr 0,nop,wscale 7], length 0
+1796026577.078346 IP 10.0.0.2.9 > 10.0.0.1.56624: Flags [R.], seq 0, ack 2018960654, win 0, length 0
+== 5: SYNs that nobody answers
+1796026580.713534137
+1796026580.715431 --- 10.0.0.2.52100 > 10.0.0.1.9999: CLOSED -> SYN-SENT
+1796026580.715431 Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1796026581.716428 Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1796026581.716510 In  ARP, Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1796026581.716510 Out IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026582.716433 Out IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026584.717507 Out IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026588.718063 Out IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026596.718874 Out IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026612.719694 Out IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026644.720524 Out ARP, Request who-has 10.0.0.1 tell 10.0.0.2, length 46
+1796026644.720608 In  ARP, Reply 10.0.0.1 is-at 02:00:00:00:00:01, length 28
+1796026644.720608 Out IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026704.721587 --- 10.0.0.2.52100 > 10.0.0.1.9999: SYN-SENT -> CLOSED
+rnc: connection timed out
+rnc exit status 1
+1796026704.726744139
+1796026581.716535 IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026582.716461 IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026584.717539 IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026588.718093 IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026596.718908 IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026612.719732 IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+1796026644.720649 IP 10.0.0.2.52100 > 10.0.0.1.9999: Flags [S], seq 210572509, win 65535, options [mss 1460], length 0
+== 6: simultaneous open (netem delay 400ms on the kernel's side)
+qdisc netem 8002: root refcnt 2 limit 1000 delay 400ms
+kernel: connected in 400.4 ms
+kernel: read b'rnet says hello\n', then EOF
+1796026711.144510 --- 10.0.0.2.6001 > 10.0.0.1.6000: CLOSED -> SYN-SENT
+1796026711.144510 Out IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [S], seq 1528048134, win 65535, options [mss 1460], length 0
+1796026711.421877 In  IP 10.0.0.1.6000 > 10.0.0.2.6001: Flags [S], seq 1615794211, win 64240, options [mss 1460,sackOK,TS val 465543672 ecr 0,nop,wscale 7], length 0
+1796026711.421877 --- 10.0.0.2.6001 > 10.0.0.1.6000: SYN-SENT -> SYN-RECEIVED
+1796026711.421877 Out IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [S.], seq 1528048134, ack 1615794212, win 65535, options [mss 1460], length 0
+1796026711.544802 In  IP 10.0.0.1.6000 > 10.0.0.2.6001: Flags [S.], seq 1615794211, ack 1528048135, win 64240, options [mss 1460,sackOK,TS val 465543795 ecr 0,nop,wscale 7], length 0
+1796026711.544802 --- 10.0.0.2.6001 > 10.0.0.1.6000: SYN-RECEIVED -> ESTABLISHED
+1796026711.544802 Out IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [.], ack 1615794212, win 65535, length 0
+rnc: connected to 10.0.0.1:6000
+1796026711.544802 --- 10.0.0.2.6001 > 10.0.0.1.6000: ESTABLISHED -> FIN-WAIT-1
+1796026711.544802 Out IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [FP.], seq 1528048135:1528048151, ack 1615794212, win 65535, length 16
+1796026711.822226 In  IP 10.0.0.1.6000 > 10.0.0.2.6001: Flags [.], ack 1528048135, win 502, length 0
+1796026711.822226 In  IP 10.0.0.1.6000 > 10.0.0.2.6001: Flags [P.], seq 1615794212:1615794234, ack 1528048135, win 502, length 22
+hello from the kernel
+1796026711.822226 Out IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [.], ack 1615794234, win 65535, length 0
+1796026711.945239 In  IP 10.0.0.1.6000 > 10.0.0.2.6001: Flags [F.], seq 1615794234, ack 1528048152, win 502, length 0
+1796026711.945239 --- 10.0.0.2.6001 > 10.0.0.1.6000: FIN-WAIT-1 -> FIN-WAIT-2
+1796026711.945239 --- 10.0.0.2.6001 > 10.0.0.1.6000: FIN-WAIT-2 -> TIME-WAIT
+1796026711.945239 Out IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [.], ack 1615794235, win 65535, length 0
+-- the kernel's state changes
+1796026711.021716 kernel 10.0.0.1.6000 > 10.0.0.2.6001: CLOSED -> SYN-SENT
+1796026711.144634 kernel 10.0.0.1.6000 > 10.0.0.2.6001: SYN-SENT -> SYN-RECEIVED
+1796026711.421992 kernel 10.0.0.1.6000 > 10.0.0.2.6001: SYN-RECEIVED -> ESTABLISHED
+1796026711.544948 kernel 10.0.0.1.6000 > 10.0.0.2.6001: ESTABLISHED -> CLOSE-WAIT
+1796026711.545074 kernel 10.0.0.1.6000 > 10.0.0.2.6001: CLOSE-WAIT -> LAST-ACK
+1796026711.945376 kernel 10.0.0.1.6000 > 10.0.0.2.6001: LAST-ACK -> CLOSED
+1796026711.144591 IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [S], seq 1528048134, win 65535, options [mss 1460], length 0
+1796026711.421809 IP 10.0.0.1.6000 > 10.0.0.2.6001: Flags [S], seq 1615794211, win 64240, options [mss 1460,sackOK,TS val 465543672 ecr 0,nop,wscale 7], length 0
+1796026711.421947 IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [S.], seq 1528048134, ack 1615794212, win 65535, options [mss 1460], length 0
+1796026711.544726 IP 10.0.0.1.6000 > 10.0.0.2.6001: Flags [S.], seq 1615794211, ack 1528048135, win 64240, options [mss 1460,sackOK,TS val 465543795 ecr 0,nop,wscale 7], length 0
+1796026711.544898 IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [.], ack 1615794212, win 65535, length 0
+1796026711.544932 IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [FP.], seq 1528048135:1528048151, ack 1615794212, win 65535, length 16
+1796026711.822089 IP 10.0.0.1.6000 > 10.0.0.2.6001: Flags [.], ack 1528048135, win 502, length 0
+1796026711.822161 IP 10.0.0.1.6000 > 10.0.0.2.6001: Flags [P.], seq 1615794212:1615794234, ack 1528048135, win 502, length 22
+1796026711.822304 IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [.], ack 1615794234, win 65535, length 0
+1796026711.945148 IP 10.0.0.1.6000 > 10.0.0.2.6001: Flags [F.], seq 1615794234, ack 1528048152, win 502, length 0
+1796026711.945339 IP 10.0.0.2.6001 > 10.0.0.1.6000: Flags [.], ack 1615794235, win 65535, length 0
+== 7: simultaneous open, then 300000 bytes from rnet
+kernel: connected in 400.3 ms
+kernel: read 300000 bytes, then EOF
+rnc: connected to 10.0.0.1:6002
+rnc: received 22 bytes in 0.959 s
+rnc: TIME-WAIT 10.0.0.2:6003 10.0.0.1:6002 rto:1000 backoff:0 rtt:5.255/10.243 mss:1460 snd_wnd:5457 rcv_wnd:65535 unacked:0 segs_out:360 segs_in:251 retrans:1 timeouts:0 fast_retrans:0 dupacks_in:0 challenge_acks:0
+1796026714.421171 IP 10.0.0.2.6003 > 10.0.0.1.6002: Flags [S], seq 3774789449, win 65535, options [mss 1460], length 0
+1796026714.649432 IP 10.0.0.1.6002 > 10.0.0.2.6003: Flags [S], seq 3961429448, win 64240, options [mss 1460,sackOK,TS val 2268754753 ecr 0,nop,wscale 7], length 0
+1796026714.649569 IP 10.0.0.2.6003 > 10.0.0.1.6002: Flags [S.], seq 3774789449, ack 3961429449, win 65535, options [mss 1460], length 0
+1796026714.821300 IP 10.0.0.1.6002 > 10.0.0.2.6003: Flags [S.], seq 3961429448, ack 3774789450, win 64240, options [mss 1460,sackOK,TS val 2268754925 ecr 0,nop,wscale 7], length 0
+1796026714.822375 IP 10.0.0.2.6003 > 10.0.0.1.6002: Flags [.], ack 3961429449, win 65535, length 0
+1796026714.822410 IP 10.0.0.2.6003 > 10.0.0.1.6002: Flags [.], seq 3774789450:3774790910, ack 3961429449, win 65535, length 1460
+1796026714.822438 IP 10.0.0.2.6003 > 10.0.0.1.6002: Flags [.], seq 3774790910:3774792370, ack 3961429449, win 65535, length 1460
+1796026714.822461 IP 10.0.0.2.6003 > 10.0.0.1.6002: Flags [.], seq 3774792370:3774793830, ack 3961429449, win 65535, length 1460
+1796026714.822472 IP 10.0.0.2.6003 > 10.0.0.1.6002: Flags [.], seq 3774793830:3774795290, ack 3961429449, win 65535, length 1460
+1796026714.822481 IP 10.0.0.2.6003 > 10.0.0.1.6002: Flags [.], seq 3774795290:3774796750, ack 3961429449, win 65535, length 1460
+1796026714.822488 IP 10.0.0.2.6003 > 10.0.0.1.6002: Flags [.], seq 3774796750:3774798210, ack 3961429449, win 65535, length 1460
+1796026714.822495 IP 10.0.0.2.6003 > 10.0.0.1.6002: Flags [.], seq 3774798210:3774799670, ack 3961429449, win 65535, length 1460
+...
