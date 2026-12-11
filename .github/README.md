@@ -42,7 +42,16 @@ captures), and `results/verify/` holds the reruns on fresh VMs.
 
 ## Getting started
 
-You need a Google Cloud project with billing attached and the `gcloud` command line:
+What you need on your own computer, and where the book explains it:
+
+- **A terminal and git**, to fetch this code (on macOS, `xcode-select --install` brings git).
+- **The `gcloud` command line and a Google Cloud project with billing attached**, to create, reach and delete the
+  lab VMs. The free e2-micro covers most chapters; the measuring runs and chapters 14 to 16 use paid machines.
+- **No Rust on your computer.** Everything builds on the VMs with Ubuntu's Rust 1.97, which `code/lab/setup-vm.sh`
+  installs.
+
+The book's "Before you start" section walks through all of this from zero (installing `gcloud`, the project, a
+budget alert, and deleting everything afterwards); chapter 2 builds the lab. In short:
 
 ```
 git clone https://github.com/allthingssecurity/tcp-ip-stack-from-scratch-in-rust
